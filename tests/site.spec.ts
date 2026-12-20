@@ -218,3 +218,33 @@ for (const width of [320, 1440]) {
     },
   );
 }
+
+test("Project titles match the original Framer headings throughout the portfolio", async ({
+  page,
+}) => {
+  const originals = {
+    vision: "AI Vision",
+    webex: "New Cisco Webex brand",
+    agent: "C3 AI Agent",
+    accessibility: "Accessible color palettes for data visualization",
+    grid: "Grid layout system",
+    documentation: "Design system website",
+    mineral: "CA Technologies (Broadcom): Mineral UI",
+    uwp: "Microsoft: Universal Windows Platform (UWP)",
+  };
+  await page.goto("./");
+  for (const [id, title] of Object.entries(originals)) {
+    await expect(
+      page.locator(`:is(#work,.more-work) a[href$="/work/${id}/"]`),
+    ).toContainText(title);
+  }
+  for (const [id, title] of Object.entries(originals)) {
+    await page.goto("work/" + id + "/");
+    await expect(page.locator("h1")).toHaveText(title);
+    const next = page.locator(".case .entry");
+    const slug = (await next.getAttribute("href"))!
+      .split("/")
+      .at(-2) as keyof typeof originals;
+    await expect(next.locator("h2")).toHaveText(originals[slug]);
+  }
+});

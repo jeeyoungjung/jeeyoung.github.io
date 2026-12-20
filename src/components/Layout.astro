@@ -41,8 +41,23 @@ const links = [
     <title>{title} — Jeeyoung Jung</title>
     <meta name="description" content={description} />
     <link rel="icon" href="data:," />
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
     <style is:inline set:html={tokenCSS}></style>
     <script define:vars={{ key, options }}>
+      // Let cross-page fragment links settle before enabling in-page scrolling.
+      addEventListener("pageshow", () => {
+        requestAnimationFrame(() => {
+          document.documentElement.dataset.ready = "";
+        });
+      });
+      addEventListener("pagereveal", (event) => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+          event.viewTransition?.skipTransition();
+      });
       try {
         const storage = JSON.parse(localStorage.getItem(key) || "{}");
         const old = localStorage.getItem("jds-v1");

@@ -46,7 +46,11 @@ const featuredCount = 4;
       <a class="entry" href={url("work/" + project.id + "/")}>
         <div>
           {project.title}
-          <small class="label">{project.company}</small>
+          <small class="label">
+            {project.title.startsWith(project.company + ":")
+              ? project.area
+              : project.company}
+          </small>
         </div>
         <Icon name="arrow" />
       </a>

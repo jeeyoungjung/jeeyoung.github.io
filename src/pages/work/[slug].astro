@@ -13,14 +13,14 @@ export function getStaticPaths() {
 const { p, index } = Astro.props;
 const next = projects[(index + 1) % projects.length];
 const c3 = p.company === "C3 AI";
-const webex = p.company.startsWith("Cisco");
+const webex = p.company === "Cisco Webex";
 const role = c3
   ? "Senior Design Manager, Design Systems"
   : p.id === "uwp"
     ? "Product Designer, Developer Experience"
     : "Senior Product Designer, Design Systems";
 const period = c3
-  ? "From 2021"
+  ? "2021 – Current"
   : webex
     ? "2018 – 2021"
     : p.id === "uwp"
@@ -36,12 +36,22 @@ const period = c3
     <h1>{p.title}</h1>
     <p class="lead">{p.intro}</p>
     <div class="facts">
-      <span>{p.company}</span>
+      {(c3 || webex) && (
+        <span>
+          {webex ? "Cisco Webex: Momentum Design Systems" : p.company}
+        </span>
+      )}
       <span>{role}</span>
       <span>{period}</span>
     </div>
-    <div class="case-cover" style={"view-transition-name:cover-" + p.id}>
-      <img src={url("assets/projects/" + p.image)} alt={p.title} />
+    <div class="case-cover">
+      <img
+        src={url("assets/projects/" + p.image)}
+        width={p.width}
+        height={p.height}
+        fetchpriority="high"
+        alt={p.title}
+      />
     </div>
     {(c3 || webex) && (
       <details>

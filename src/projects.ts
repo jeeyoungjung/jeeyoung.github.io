@@ -5,17 +5,21 @@ export const projects = [
     company: "C3 AI",
     area: "Geospatial AI",
     image: "c3-ai/vision/dark-map-console.webp",
+    width: 2800,
+    height: 1840,
     intro:
-      "Bringing live tracking, 3D assets and map controls into one view for teams monitoring events in real time.",
+      "We brought live data into a single interactive 3D map so teams could track assets, locations and events in real time.",
   },
   {
     id: "webex",
-    title: "Webex Momentum",
-    company: "Cisco",
-    area: "Design system",
+    title: "New Cisco Webex brand",
+    company: "Cisco Webex",
+    area: "Momentum Design Systems",
     image: "webex/brand/meeting-window.webp",
+    width: 3840,
+    height: 2204,
     intro:
-      "A shared visual language for more than 200 designers working across desktop, mobile and meeting room hardware.",
+      "I led the visual overhaul of the Webex brand. We worked with five platform teams and a design agency to deliver 500+ icons and eight light and dark themes.",
   },
   {
     id: "agent",
@@ -23,17 +27,21 @@ export const projects = [
     company: "C3 AI",
     area: "AI interactions",
     image: "c3-ai/agent/video-preview.jpg",
+    width: 1280,
+    height: 825,
     intro:
-      "Defining the first patterns for agents that can act on insights, with six weeks to prepare for launch.",
+      "I led a six-week project to define AI Agent interface patterns ahead of C3 AI’s annual conference. We released seven new components.",
   },
   {
     id: "accessibility",
-    title: "Accessible data visualization",
+    title: "Accessible color palettes for data visualization",
     company: "Cisco Webex",
-    area: "Color research",
+    area: "Momentum Design Systems",
     image: "webex/accessibility/chart-types.png",
+    width: 1920,
+    height: 1080,
     intro:
-      "Three rounds of testing with color-blind participants shaped a new set of palettes for Webex charts.",
+      "Three rounds of testing with color-blind users helped us refine three chart palettes for Webex. Success rates ranged from 91.6% to 94.6%.",
   },
   {
     id: "grid",
@@ -41,6 +49,8 @@ export const projects = [
     company: "C3 AI",
     area: "Foundations",
     image: "c3-ai/grid/dashboard-dark.webp",
+    width: 3776,
+    height: 2096,
     intro:
       "We built a shared grid to keep layouts consistent across C3 AI applications. Moving to the new design token system cut UI bug tickets by 70%.",
   },
@@ -50,25 +60,31 @@ export const projects = [
     company: "C3 AI",
     area: "Developer experience",
     image: "c3-ai/design-system/dark-mode-screens.webp",
+    width: 3840,
+    height: 2160,
     intro:
-      "Connecting design guidelines with component APIs so teams can find reliable implementation details.",
+      "We connected component documentation with API details and trained designers to maintain Markdown pages in GitHub.",
   },
   {
     id: "mineral",
-    title: "Mineral UI",
+    title: "CA Technologies (Broadcom): Mineral UI",
     company: "CA Technologies (Broadcom)",
     area: "Design system",
     image: "mineral-ui/website.jpg",
+    width: 4032,
+    height: 2268,
     intro:
-      "Building an enterprise design system from scratch to bring more than 100 products together.",
+      "We built Mineral UI from scratch to unify 100+ products, with accessibility, usability and internationalization as priorities.",
   },
   {
     id: "uwp",
-    title: "Universal Windows Platform",
+    title: "Microsoft: Universal Windows Platform (UWP)",
     company: "Microsoft",
     area: "Developer experience",
     image: "microsoft-uwp/tablet-field-use.webp",
+    width: 1920,
+    height: 1080,
     intro:
-      "Helping third-party developers adapt Windows apps across devices through workshops and a hands-on guide.",
+      "I published a guide and led workshops to help partners adapt their apps to the Universal Windows Platform across devices.",
   },
 ];

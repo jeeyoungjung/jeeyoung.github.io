@@ -10,10 +10,12 @@ const { project: p, index } = Astro.props;
 ---
 
 <a class="project" href={url("work/" + p.id + "/")}>
-  <div class={"cover " + p.id} style={"view-transition-name:cover-" + p.id}>
+  <div class={"cover " + p.id}>
     <img
       loading={index < 2 ? "eager" : "lazy"}
       src={url("assets/projects/" + p.image)}
+      width={p.width}
+      height={p.height}
       alt=""
     />
   </div>

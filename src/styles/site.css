@@ -7,7 +7,6 @@
   background: var(--paper);
   font-size: var(--type-scale, 100%);
   scroll-padding-top: 96px;
-  scroll-behavior: smooth;
 }
 [data-theme="dark"] {
   color-scheme: dark;
@@ -484,26 +483,33 @@ details a {
     gap: 6px;
   }
 }
-@view-transition {
-  navigation: auto;
-}
-/* Keep the sticky header at full opacity while page content crossfades. */
-::view-transition-old(site-header) {
-  display: none;
-}
-::view-transition-new(site-header),
-::view-transition-group(site-header) {
-  animation: none;
-  mix-blend-mode: normal;
-}
+/* Keep the prior page opaque until the incoming page covers it.
+   A single fade avoids stretching covers between cards and full-width layouts. */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: var(--time-fast);
+  :root[data-ready] {
+    scroll-behavior: smooth;
   }
-  ::view-transition-group(*) {
-    animation-duration: var(--duration);
-    animation-timing-function: var(--ease);
+  ::view-transition-group(root),
+  ::view-transition-group(site-header),
+  ::view-transition-old(root),
+  ::view-transition-new(site-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: page-in var(--time-page) ease-in-out both;
+  }
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
