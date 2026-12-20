@@ -1,10 +1,3 @@
-@font-face {
-  font-family: "Futuriora";
-  src: url("../fonts/Futuriora.woff2") format("woff2");
-  font-weight: 300 700;
-  font-stretch: 100% 118%;
-  font-display: swap;
-}
 @media (min-width: 761px) {
   :root {
     scrollbar-gutter: stable;
@@ -35,8 +28,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: var(--weight-book) var(--size-body)/var(--leading-normal) var(--body);
-  font-stretch: var(--type-width);
-  font-kerning: normal;
+  letter-spacing: -0.018em;
   transition:
     color var(--duration),
     background-color var(--duration);
@@ -92,7 +84,7 @@ h2,
 h3,
 h4 {
   line-height: var(--leading-tight);
-  letter-spacing: var(--type-tracking-heading);
+  letter-spacing: -0.05em;
   font-weight: var(--weight-heading);
   text-wrap: balance;
 }
@@ -149,8 +141,7 @@ nav {
   gap: 14px;
   align-items: center;
   font: var(--weight-bold) 1.09rem/1 var(--sans);
-  font-stretch: var(--type-width);
-  letter-spacing: var(--type-tracking-heading);
+  letter-spacing: -0.045em;
   margin-right: auto;
 }
 nav .brand {
@@ -265,7 +256,6 @@ html[data-theme="dark"] #theme svg:last-child {
   justify-content: center;
   gap: 12px;
   font: 520 var(--size-label)/1.4 var(--sans);
-  font-stretch: var(--type-width);
   min-height: calc(var(--control) + 6px);
 }
 .button {
@@ -296,7 +286,7 @@ html[data-theme="dark"] #theme svg:last-child {
   padding-block: var(--gap);
   border-bottom: var(--divider);
   font-size: 1.25rem;
-  letter-spacing: var(--type-tracking-heading);
+  letter-spacing: -0.035em;
 }
 .entry small {
   display: block;
@@ -360,6 +350,7 @@ html[data-theme="dark"] #theme svg:last-child {
 .article {
   font-size: 1.09rem;
   line-height: var(--leading-reading);
+  letter-spacing: -0.01em;
 }
 .article h1 {
   font-size: clamp(2.1rem, 4vw, 3.4rem);
@@ -395,7 +386,6 @@ details a {
 }
 .article > p:first-child {
   font-family: var(--mono);
-  font-stretch: normal;
   font-size: 0.86rem;
   color: var(--muted);
 }
@@ -405,7 +395,7 @@ details a {
   line-height: 1.5;
   color: var(--muted);
   margin: var(--gap) 0 var(--space-xl);
-  letter-spacing: var(--type-tracking-heading);
+  letter-spacing: -0.03em;
 }
 .case {
   max-width: 1160px;
@@ -456,6 +446,7 @@ details a {
 }
 .summary h2 {
   font-size: 1.2rem;
+  letter-spacing: -0.025em;
 }
 .summary ul {
   padding-left: 20px;

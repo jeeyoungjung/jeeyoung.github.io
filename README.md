@@ -30,10 +30,6 @@ For browser tests, run `npx playwright install chromium` once, then `npm test`. 
 
 The original Framer migration remains on the portfolio-framer branch.
 
-### Typography
-
-The portfolio serves Futuriora from `src/fonts/Futuriora.woff2`. Astro fingerprints this file and uses the same URL for the preload and the font face. Set the width in `src/system/tokens.json` under `type.width` (106% by default, available range 100–118%). Weight tokens use the same variable font. Geist Mono remains in use for labels and code. Check the type specimen under Settings and the weight samples under Foundations when updating the file.
-
 ### Settings reference
 
 Settings opens on the appearance controls. Link to a panel with `/settings/#foundations`, `#tokens`, `#themes`, `#components` or `#accessibility`. Arrow keys, Home and End move between tabs. The tab name determines the fragment, so keep links in sync if a tab changes.

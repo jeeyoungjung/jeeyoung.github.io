@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readdirSync } from "node:fs";
-import tokens from "../src/system/tokens.json" with { type: "json" };
 test.beforeEach(async ({ page }) => {
   await page.route("https://player.vimeo.com/**", (r) => r.abort());
 });
@@ -31,50 +30,6 @@ for (const width of [390, 1440]) {
     expect(issues).toEqual([]);
   });
 }
-test("Futuriora loads from the site and responds to both variable axes", async ({
-  page,
-}) => {
-  await page.goto("./");
-  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute(
-    "href",
-    /\/Futuriora\..+\.woff2$/,
-  );
-  const metrics = await page.evaluate(async () => {
-    const faces = await document.fonts.load("500 64px Futuriora");
-    const probe = document.createElement("span");
-    probe.textContent = "Jeeyoung Jung";
-    probe.style.cssText =
-      "display:inline-block;font-size:64px;white-space:nowrap";
-    document.body.append(probe);
-    probe.style.setProperty("font-stretch", "100%");
-    const normal = probe.offsetWidth;
-    probe.style.setProperty("font-stretch", "118%");
-    const wide = probe.offsetWidth;
-    probe.textContent = "iiii";
-    probe.style.fontWeight = "300";
-    const light = probe.offsetWidth;
-    probe.style.fontWeight = "700";
-    const bold = probe.offsetWidth;
-    probe.remove();
-    return { loaded: faces.length, normal, wide, light, bold };
-  });
-  expect(metrics.loaded).toBe(1);
-  expect(metrics.wide).toBeGreaterThan(metrics.normal);
-  expect(metrics.bold).toBeGreaterThan(metrics.light);
-  for (const selector of ["nav .brand", ".hero h1", "nav button"]) {
-    await expect(page.locator(selector)).toHaveCSS("font-family", /Futuriora/);
-    await expect(page.locator(selector)).toHaveCSS(
-      "font-stretch",
-      tokens.type.width,
-    );
-  }
-  await page.goto("settings/");
-  await expect(page.locator(".specimen")).toContainText("Futuriora");
-  await expect(page.locator(".specimen code").first()).toHaveCSS(
-    "font-family",
-    /Geist Mono/,
-  );
-});
 test("Navigation, theme persistence and inspector", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("h1")).toHaveText(
@@ -458,4 +413,39 @@ test("Lab previews and links to individual artifacts", async ({ page }) => {
     await lab.click();
     await expect(page.locator("h1")).toHaveText("Lab");
   }
+});
+
+test("Inter is the primary font across the portfolio and Settings", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute(
+    "href",
+    /inter-latin-wght-normal.*\.woff2$/,
+  );
+  expect(
+    await page.evaluate(
+      async () =>
+        (await document.fonts.load('500 64px "Inter Variable"')).length,
+    ),
+  ).toBeGreaterThan(0);
+  for (const selector of ["body", "nav .brand", ".hero h1", "nav button"]) {
+    await expect(page.locator(selector)).toHaveCSS(
+      "font-family",
+      /Inter Variable/,
+    );
+  }
+  await page.goto("settings/");
+  await expect(page.locator(".specimen")).toContainText("Inter Variable");
+  await expect(page.locator(".specimen code").first()).toHaveCSS(
+    "font-family",
+    /Geist Mono/,
+  );
+  expect(
+    await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .some((r) => /Futuriora/i.test(r.name)),
+    ),
+  ).toBe(false);
 });

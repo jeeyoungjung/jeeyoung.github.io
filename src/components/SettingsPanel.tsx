@@ -77,28 +77,26 @@ export default function SettingsPanel({
       <div className="sample">
         <div className="specimen">
           <div className="poster-title">
-            <strong>Futuriora</strong>
-            <code>
-              {tokens.weight.book} – {tokens.weight.bold} · {tokens.type.width}
-            </code>
+            <strong>Inter Variable</strong>
+            <code>400 – 640</code>
           </div>
           <svg
             viewBox="0 0 500 210"
             role="img"
-            aria-label="Futuriora letterforms, uppercase and lowercase A"
+            aria-label="Inter letterforms, uppercase and lowercase A"
           >
             <path
-              d="M0 37H500 M0 76H500 M0 180H500 M115 0V210 M385 0V210"
+              d="M0 32H500 M0 71H500 M0 180H500 M118 0V210 M376 0V210"
               stroke="currentColor"
               opacity=".4"
               strokeDasharray="3 3"
             />
             <text
-              x="248"
+              x="240"
               y="180"
               fontSize="204"
               fontWeight="500"
-              letterSpacing="-4"
+              letterSpacing="-16"
               textAnchor="middle"
               fill="currentColor"
             >

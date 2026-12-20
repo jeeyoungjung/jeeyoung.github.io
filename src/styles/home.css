@@ -15,7 +15,7 @@
 .hero :is(h1, h3) {
   font-size: var(--size-display);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--type-tracking-display);
+  letter-spacing: -0.065em;
   line-height: 1.06;
   text-wrap: balance;
 }
@@ -121,6 +121,7 @@
 }
 .caption h3 {
   font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  letter-spacing: -0.042em;
 }
 .caption p {
   margin-top: 5px;
