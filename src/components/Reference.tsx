@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import tokens from "../system/tokens.json";
 import { activeRoles, components, primitives, themes } from "../system/theme";
 import { save, type Settings } from "../system/preferences";
@@ -10,13 +10,17 @@ function ColorStrip({ names }: { names: (keyof typeof tokens.color)[] }) {
       {names.map((name) => (
         <div key={name} title={name}>
           <div style={{ background: tokens.color[name] }} />
-          <code>{tokens.color[name]}</code>
+          <code>
+            {name}
+            <br />
+            {tokens.color[name]}
+          </code>
         </div>
       ))}
     </div>
   );
 }
-export function Foundations() {
+export function Foundations({ icons }: { icons: ReactNode }) {
   return (
     <div className="reference">
       <section>
@@ -55,6 +59,14 @@ export function Foundations() {
           Inter carries headings and body copy. Geist Mono distinguishes values
           and labels.
         </p>
+        {entries(tokens.font).map(([k, v]) => (
+          <div key={k} className="scale">
+            <code>--font-{k}</code>
+            <span style={{ fontFamily: v }}>
+              {v.split(",")[0].replaceAll("'", "")} · Aa 0123
+            </span>
+          </div>
+        ))}
         {entries(tokens.size)
           .reverse()
           .map(([name, value]) => (
@@ -77,6 +89,37 @@ export function Foundations() {
           ))}
       </section>
       <section>
+        <h2>Weight and line height</h2>
+        {entries(tokens.weight).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>
+              {k} · {v}
+            </code>
+            <span style={{ fontWeight: v }}>Design systems</span>
+          </div>
+        ))}
+        {entries(tokens.leading).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>
+              {k} · {v}
+            </code>
+            <span style={{ lineHeight: v }}>
+              One shared library
+              <br />
+              across product teams.
+            </span>
+          </div>
+        ))}
+      </section>
+      <section>
+        <h2>Icons</h2>
+        <p>
+          Navigation, theme and layout controls use a 24-unit grid and a
+          1.7-unit stroke.
+        </p>
+        {icons}
+      </section>
+      <section>
         <h2>Spacing</h2>
         {entries(tokens.space).map(([name, value]) => (
           <div className="scale" key={name}>
@@ -96,9 +139,43 @@ export function Foundations() {
           screens.
         </p>
         <div className="grid-demo" aria-hidden="true">
-          {Array.from({ length: 12 }, (_, i) => (
-            <i key={i} />
-          ))}
+          <i />
+          <i />
+        </div>
+        <p>
+          Navigation switches to two rows at 620px. Case studies stack the
+          summary above the media at 950px.
+        </p>
+        {entries(tokens.layout).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>--layout-{k}</code>
+            <span>{v}</span>
+          </div>
+        ))}
+      </section>
+      <section>
+        <h2>Controls and strokes</h2>
+        {entries(tokens.control).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>
+              --control-{k} · {v}
+            </code>
+            <span className="control-sample" style={{ height: v }}>
+              Control
+            </span>
+          </div>
+        ))}
+        {entries(tokens.stroke).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>
+              --stroke-{k} · {v}
+            </code>
+            <span style={{ borderTop: v + " solid var(--ink)" }} />
+          </div>
+        ))}
+        <div className="scale">
+          <code>--focus-ring</code>
+          <span className="control-sample focus-sample">Keyboard focus</span>
         </div>
       </section>
       <section>
@@ -110,13 +187,30 @@ export function Foundations() {
         <div className="shapes">
           {entries(tokens.curve).map(([k, v]) => (
             <code key={k} style={{ borderRadius: v }}>
-              {v}
+              {k} · {v}
             </code>
           ))}
         </div>
       </section>
       <section>
+        <h2>Shadows</h2>
+        {entries(tokens.shadow).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>--shadow-{k}</code>
+            <code className="shadow-sample" style={{ boxShadow: v }}>
+              {v}
+            </code>
+          </div>
+        ))}
+      </section>
+      <section>
         <h2>Motion</h2>
+        {entries(tokens.ease).map(([k, v]) => (
+          <div className="scale" key={k}>
+            <code>--ease-{k}</code>
+            <code>{v}</code>
+          </div>
+        ))}
         <p>
           Hover or focus a row to compare timings. Reduced motion follows the
           device setting.
@@ -276,8 +370,8 @@ export function Accessibility() {
         <h2>Keyboard</h2>
         <p>
           Tab to the skip link to bypass navigation. Use arrow keys within the
-          Lab tabs, Enter to activate a link and Escape to close an image. Focus
-          should return to the image.
+          Settings tabs, Enter to activate a link and Escape to close an image.
+          Focus should return to the image.
         </p>
       </section>
       <section>

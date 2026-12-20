@@ -19,7 +19,7 @@
   flex: none;
   width: 1em;
 }
-.hero h1 {
+.hero :is(h1, h3) {
   font-size: var(--size-display);
   font-weight: var(--weight-medium);
   letter-spacing: -0.065em;
@@ -171,7 +171,7 @@
   .hero {
     padding-block: 36px;
   }
-  .hero h1 {
+  .hero :is(h1, h3) {
     font-size: clamp(2rem, 8.6vw, 3rem);
   }
   .hero br {

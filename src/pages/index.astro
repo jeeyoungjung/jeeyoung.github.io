@@ -1,4 +1,7 @@
 ---
+import ProjectRow from "../components/ProjectRow.astro";
+import Hero from "../components/Hero.astro";
+import ViewSwitch from "../components/ViewSwitch.astro";
 import Layout from "../components/Layout.astro";
 import Heading from "../components/Heading.astro";
 import Icon from "../components/Icon.astro";
@@ -11,28 +14,10 @@ const featuredCount = 4;
 ---
 
 <Layout title="Design systems and AI">
-  <div class="hero">
-    <h1>
-      I led the team behind C3 AI’s
-      <br /> design system for 60+ apps<span>.</span>
-    </h1>
-    <a href={url("work/grid/")}>
-      70% fewer P3/P4 bug tickets <Icon name="arrow" />
-    </a>
-  </div>
+  <Hero />
   <section id="work">
     <Heading title="Selected work">
-      <div class="views" role="group" aria-label="Work layout">
-        {(["grid", "list"] as const).map((mode) => (
-          <button
-            data-mode={mode}
-            aria-label={mode === "grid" ? "Grid view" : "List view"}
-            aria-pressed={mode === "grid"}
-          >
-            <Icon name={mode} />
-          </button>
-        ))}
-      </div>
+      <ViewSwitch />
     </Heading>
     <div class="projects">
       {projects.slice(0, featuredCount).map((project, index) => (
@@ -43,17 +28,7 @@ const featuredCount = 4;
   <section class="more-work">
     <Heading title="More work" />
     {projects.slice(featuredCount).map((project) => (
-      <a class="entry" href={url("work/" + project.id + "/")}>
-        <div>
-          {project.title}
-          <small class="label">
-            {project.title.startsWith(project.company + ":")
-              ? project.area
-              : project.company}
-          </small>
-        </div>
-        <Icon name="arrow" />
-      </a>
+      <ProjectRow project={project} />
     ))}
   </section>
   <section class="writing">
@@ -67,7 +42,8 @@ const featuredCount = 4;
 </Layout>
 <script>
   function initWork() {
-    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>("#work [data-mode]");
     if (!buttons.length) return;
     function layout(mode: string) {
       document

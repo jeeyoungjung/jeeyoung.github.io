@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+import { url } from "../system/routes";
+const { level: Title = "h1" } = Astro.props as { level?: "h1" | "h3" };
+---
+
+<div class="hero">
+  <Title>
+    I led the team behind C3 AI’s
+    <br /> design system for 60+ apps<span>.</span>
+  </Title>
+  <a href={url("work/grid/")}>
+    70% fewer P3/P4 bug tickets <Icon name="arrow" />
+  </a>
+</div>

@@ -6,7 +6,8 @@ import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff
 import "@fontsource-variable/geist-mono";
 import { url } from "../system/routes";
 import { tokenCSS } from "../system/theme";
-import { key, options } from "../system/preferences";
+import { defaults, key, options } from "../system/preferences";
+import FooterLinks from "./FooterLinks.astro";
 import Icon from "./Icon.astro";
 interface Props {
   title: string;
@@ -23,12 +24,12 @@ const links = [
   ["Work", "#work"],
   ["Writing", "writing/"],
   ["About", "about/"],
-  ["Lab", "lab/"],
+  ["Settings", "settings/"],
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={defaults.theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,9 +48,6 @@ const links = [
     <script define:vars={{ key, options }}>
       try {
         const storage = JSON.parse(localStorage.getItem(key) || "{}");
-        const old = localStorage.getItem("jds-v1");
-        if (old && !storage.theme && JSON.parse(old)?.theme === "dark")
-          storage.theme = "dark";
         for (const [name, choices] of Object.entries(options)) {
           if (Object.hasOwn(choices, storage[name]))
             document.documentElement.dataset[name] = storage[name];
@@ -61,7 +59,7 @@ const links = [
     <a class="skip" href="#main">
       Skip to content
     </a>
-    {reading && <div id="progress"></div>}
+    {reading && <div id="progress" class="reading-progress"></div>}
     <header transition:persist="site-header">
       <nav aria-label="Primary">
         <a class="brand" href={url()} aria-label="Jeeyoung Jung home">
@@ -93,14 +91,7 @@ const links = [
       <slot />
     </main>
     <footer class="wrap">
-      <div class="foot">
-        <a href={url()} class="brand">
-          Jeeyoung Jung
-        </a>
-        <a href="https://www.linkedin.com/in/jeeyoungjung/">LinkedIn</a>
-        <a href="https://github.com/jeeyoungjung">GitHub</a>
-        <a href="#top">Top ↑</a>
-      </div>
+      <FooterLinks />
     </footer>
     <script>
       import { read, save } from "../system/preferences";
@@ -126,7 +117,7 @@ const links = [
       });
 
       function progress() {
-        const bar = document.querySelector<HTMLElement>("#progress");
+        const bar = document.querySelector<HTMLElement>(".reading-progress");
         if (bar)
           bar.style.transform =
             "scaleX(" +

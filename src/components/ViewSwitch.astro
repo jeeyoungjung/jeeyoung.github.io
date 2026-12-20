@@ -1,0 +1,15 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="views" role="group" aria-label="Work layout">
+  {(["grid", "list"] as const).map((mode) => (
+    <button
+      data-mode={mode}
+      aria-label={mode === "grid" ? "Grid view" : "List view"}
+      aria-pressed={mode === "grid"}
+    >
+      <Icon name={mode} />
+    </button>
+  ))}
+</div>

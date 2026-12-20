@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+import { url } from "../system/routes";
+import type { projects } from "../projects";
+interface Props {
+  project: (typeof projects)[number];
+}
+const { project: next } = Astro.props;
+---
+
+<a class="entry" href={url("work/" + next.id + "/")}>
+  <div>
+    <small class="label">Next project</small>
+    <h2>{next.title}</h2>
+  </div>
+  <Icon name="arrow" />
+</a>

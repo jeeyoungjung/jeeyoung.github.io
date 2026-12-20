@@ -309,9 +309,11 @@ html[data-theme="dark"] #theme svg:last-child {
   translate: 3px -3px;
 }
 #progress {
-  transform: scaleX(0);
   position: fixed;
   inset: 0 0 auto;
+}
+.reading-progress {
+  transform: scaleX(0);
   height: 3px;
   transform-origin: left;
   z-index: 12;

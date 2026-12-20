@@ -1,0 +1,406 @@
+---
+import Heading from "../components/Heading.astro";
+import ViewSwitch from "../components/ViewSwitch.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import Hero from "../components/Hero.astro";
+import CaseIntro from "../components/CaseIntro.astro";
+import NextProject from "../components/NextProject.astro";
+import Entries from "../components/Entries.astro";
+import Content from "../components/Content.astro";
+import FooterLinks from "../components/FooterLinks.astro";
+import Layout from "../components/Layout.astro";
+import SettingsPanel from "../components/SettingsPanel";
+import Example from "../components/Example.astro";
+import Card from "../components/ProjectCard.astro";
+import Icon from "../components/Icon.astro";
+import { projects } from "../projects";
+import { url } from "../system/routes";
+import "../styles/home.css";
+import "../styles/media.css";
+import "../styles/settings.css";
+const image = url("assets/projects/" + projects[0].image);
+---
+
+<Layout
+  title="Settings · Jeeyoung Design System"
+  description="Explore the type, colors, tokens and interactive components behind Jeeyoung Jung’s portfolio."
+>
+  <section class="settings">
+    <p class="label">Jeeyoung Design System</p>
+    <h1>
+      Settings<span>.</span>
+    </h1>
+    <SettingsPanel client:load>
+      <div slot="icons" class="examples">
+        {(["grid", "list", "arrow", "sun", "moon"] as const).map((name) => (
+          <div class="glyph">
+            <Icon name={name} />
+            <code>{name}</code>
+          </div>
+        ))}
+      </div>
+      <label class="browse">
+        Jump to a component
+        <select class="field" id="component-index">
+          <option value="">All components</option>
+        </select>
+      </label>
+      <Example
+        title="Buttons and links"
+        note="Use one primary action. Try hover, keyboard focus and press. Unavailable actions stay disabled."
+        tokens="--button-bg · --button-fg · --button-radius"
+        code={
+          '<a class="button" href="' +
+          url("#work") +
+          '">Projects</a>\n<button class="button secondary">Preview</button>\n<button class="button" disabled>Save</button>'
+        }
+      >
+        <div class="examples">
+          <a class="button" href={url("#work")}>
+            Projects
+          </a>
+          <button class="button secondary" id="preview">
+            Preview
+          </button>
+          <button class="button" disabled>
+            Save
+          </button>
+          <a class="textlink" href={url("about/")}>
+            About <Icon name="arrow" />
+          </a>
+        </div>
+      </Example>
+      <Example
+        title="Icon button and tooltip"
+        note="Focus or hover for a hint. Press Escape to hide it. The icon switches the portfolio theme."
+        tokens="--tooltip-bg · --tooltip-fg · --control"
+        code={
+          '<span class="hint">\n  <button class="icon-button" aria-label="Change theme" aria-describedby="tip">◐</button>\n  <span role="tooltip" id="tip">Switch theme</span>\n</span>'
+        }
+      >
+        <div class="examples">
+          <span class="hint">
+            <button
+              class="icon-button"
+              aria-label="Change theme"
+              aria-describedby="tip"
+            >
+              <Icon name="moon" />
+            </button>
+            <span role="tooltip" id="tip">
+              Switch theme
+            </span>
+          </span>
+        </div>
+      </Example>
+      <Example
+        title="Navigation and tabs"
+        note="Use the header to switch pages. Tab from the top of the page to reveal Skip to content. Use Left, Right, Home and End in the Settings tabs."
+        tokens="--ink · --accent · --focus-ring"
+        code={
+          '<Tabs id="docs" label="Library" panels={{Type: <Type/>, Color: <Color/>}} />'
+        }
+      >
+        <div class="examples">
+          <a class="navlink" href={url("#work")}>
+            Work
+          </a>
+          <a class="navlink" href={url("writing/")}>
+            Writing
+          </a>
+          <a class="navlink" href={url("about/")}>
+            About
+          </a>
+          <a class="navlink" aria-current="page" href="#components">
+            Settings
+          </a>
+        </div>
+      </Example>
+      <Example
+        title="Form controls"
+        note="Search the two projects below, filter by company or change the layout. These choices stay in this example."
+        tokens="--field-bg · --field-fg · --segment-radius"
+        code={
+          '<label>Project <input class="field" type="search"></label>\n<label><input type="checkbox"> C3 AI only</label>'
+        }
+      >
+        <div class="examples" id="filters">
+          <label>
+            Project{" "}
+            <input class="field" placeholder="AI Vision" type="search" />
+          </label>
+          <label>
+            View{" "}
+            <select class="field">
+              <option>Gallery</option>
+              <option>List</option>
+            </select>
+          </label>
+          <label>
+            <input type="checkbox" /> C3 AI only
+          </label>
+        </div>
+      </Example>
+      <Example
+        title="Project cards and lists"
+        note="Use the layout switch in the section heading to try the grid and list. Each card opens one project."
+        tokens="--card-radius · --card-shadow"
+        code={
+          '<div class="projects list">\n  <Card project={projects[0]} index={2} />\n</div>'
+        }
+      >
+        <Heading title="Selected work">
+          <ViewSwitch />
+        </Heading>
+        <div class="projects" id="results">
+          {projects.slice(0, 2).map((project, i) => (
+            <Card project={project} index={i + 2} />
+          ))}
+        </div>
+        <p role="status" id="matches"></p>
+      </Example>
+      <Example
+        title="Accordion"
+        note="Keep essential facts visible. Group supporting details so only one opens at a time."
+        tokens="--gap · --divider"
+        code={
+          '<details name="context">\n  <summary>My role</summary>\n  Design systems lead\n</details>'
+        }
+      >
+        <details name="context">
+          <summary>My role</summary>Design systems lead
+        </details>
+        <details name="context">
+          <summary>Tools</summary>Figma, Astro and React
+        </details>
+      </Example>
+      <Example
+        title="Media viewer and dialog"
+        note="Select the image or press Enter to enlarge it. Close with Escape to return focus."
+        tokens="--card-radius · --focus-ring"
+        code={
+          '<img src={image} alt="AI Vision map console" />\n<script>import "../media.js"</' +
+          "script>"
+        }
+      >
+        <img
+          id="viewer-demo"
+          src={image}
+          alt="AI Vision map console"
+          loading="lazy"
+        />
+      </Example>
+      <Example
+        title="Project row"
+        note="More work uses a text link and a short label for each project."
+        tokens="--gap · --divider · --mono"
+        code={"<ProjectRow project={projects[4]} />"}
+      >
+        <ProjectRow project={projects[4]} />
+      </Example>
+      <Example
+        title="Hero"
+        note="One static headline and a direct link to supporting evidence."
+        tokens="--size-display · --accent"
+        code={"<Hero />"}
+      >
+        <Hero level="h3" />
+      </Example>
+      <Example
+        title="Case study introduction"
+        note="Show the project name, headline, short introduction, role, dates and cover together."
+        tokens="--size-title · --muted · --card-radius"
+        code={"<CaseIntro project={projects[0]} />"}
+      >
+        <div class="case">
+          <CaseIntro project={projects[0]} preview />
+        </div>
+      </Example>
+      <Example
+        title="Case study summary"
+        note="Short sections describe a design decision alongside the project media."
+        tokens="--body · --leading-normal"
+        code={'<Content name="work/vision" sample="summary" />'}
+      >
+        <Content name="work/vision" sample="summary" />
+      </Example>
+      <Example
+        title="Next project"
+        note="Connect the end of one case study to the next project."
+        tokens="--divider · --gap"
+        code={"<NextProject project={projects[1]} />"}
+      >
+        <div class="case">
+          <NextProject project={projects[1]} />
+        </div>
+      </Example>
+      <Example
+        title="Writing list"
+        note="Each row links the article title and its publication details."
+        tokens="--gap · --size-caption"
+        code={"<Entries limit={2} />"}
+      >
+        <Entries limit={2} />
+      </Example>
+      <Example
+        title="Article and portrait"
+        note="The reading layout pairs a short measure with generous line spacing. Open About for the full profile."
+        tokens="--leading-reading · --body"
+        code={
+          '<article class="article"><img class="portrait" alt="Jeeyoung Jung" src={portrait} /><p>…</p></article>'
+        }
+      >
+        <article class="article">
+          <img
+            class="portrait"
+            src={url("assets/about/jeeyoung-jung.png")}
+            alt="Jeeyoung Jung"
+            loading="lazy"
+            width="1024"
+            height="1024"
+          />
+          <p>
+            I’m Jeeyoung Jung, a design systems lead with over a decade in
+            product design. <a href={url("about/")}>About me</a>
+          </p>
+        </article>
+      </Example>
+      <Example
+        title="Reading progress"
+        note="Scroll this page to see the article progress indicator update."
+        tokens="--progress-fill"
+        code={'<Layout title="About" reading>…</Layout>'}
+      >
+        <div class="progress-track">
+          <div class="reading-progress"></div>
+        </div>
+      </Example>
+      <Example
+        title="Gallery"
+        note="Swipe, choose a dot or use the arrow keys. Select a slide to enlarge it."
+        tokens="--radius · --focus-ring"
+        code={'<Content name="work/grid" sample="gallery" />'}
+      >
+        <Content name="work/grid" sample="gallery" />
+      </Example>
+      <Example
+        title="Before and after"
+        note="Drag the divider or focus it and use the arrow keys to compare the layouts."
+        tokens="--radius · --focus-ring"
+        code={'<Content name="work/grid" sample="comparison" />'}
+      >
+        <Content name="work/grid" sample="comparison" />
+      </Example>
+      <Example
+        title="Video"
+        note="Load the C3 AI Agent player on demand. The external link remains available if playback is blocked."
+        tokens="--radius"
+        code={'<Content name="work/agent" sample="video" />'}
+      >
+        <Content name="work/agent" sample="video" />
+        <button class="textlink" id="load-video">
+          Load video
+        </button>
+      </Example>
+      <Example
+        title="Footer"
+        note="The home link, social profiles and return to top are shared across pages."
+        tokens="--gap · --divider"
+        code={"<FooterLinks />"}
+      >
+        <FooterLinks />
+      </Example>
+    </SettingsPanel>
+  </section>
+</Layout>
+<script>
+  import "../media.js";
+  function initSettings() {
+    const filters = document.querySelector<HTMLElement>("#filters");
+    if (!filters) return;
+    const results = document.querySelector<HTMLElement>("#results")!;
+    const index =
+      document.querySelector<HTMLSelectElement>("#component-index")!;
+    const examples = document.querySelectorAll<HTMLElement>(".example");
+    examples.forEach((example, i) => {
+      const heading = example.querySelector("h2")!;
+      index.add(new Option(heading.textContent!, String(i)));
+      heading.tabIndex = -1;
+    });
+    index.onchange = () => {
+      if (index.value === "") return;
+      const target = examples[Number(index.value)];
+      target.querySelector("h2")!.focus({ preventScroll: true });
+      target.scrollIntoView();
+      index.value = "";
+    };
+    const video = document.querySelector<HTMLIFrameElement>(".demo iframe")!;
+    document.querySelector<HTMLButtonElement>("#load-video")!.onclick = (
+      event,
+    ) => {
+      video.src = video.dataset.src!;
+      (event.currentTarget as HTMLButtonElement).hidden = true;
+    };
+    const view = filters.querySelector("select")!;
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>(".demo [data-mode]");
+    buttons.forEach(
+      (button) =>
+        (button.onclick = () => {
+          view.value = button.dataset.mode === "list" ? "List" : "Gallery";
+          view.dispatchEvent(new Event("input", { bubbles: true }));
+        }),
+    );
+    filters.oninput = () => {
+      buttons.forEach((button) =>
+        button.setAttribute(
+          "aria-pressed",
+          String((button.dataset.mode === "list") === (view.value === "List")),
+        ),
+      );
+
+      const q = filters
+        .querySelector<HTMLInputElement>("[type=search]")!
+        .value.trim()
+        .toLowerCase();
+      const only =
+        filters.querySelector<HTMLInputElement>("[type=checkbox]")!.checked;
+      results.classList.toggle(
+        "list",
+        filters.querySelector("select")!.value === "List",
+      );
+      let count = 0;
+      for (const card of results.querySelectorAll<HTMLElement>(".project")) {
+        const text = card.textContent!.toLowerCase();
+        card.hidden = !text.includes(q) || (only && !text.includes("c3 ai"));
+        if (!card.hidden) count++;
+      }
+      document.querySelector("#matches")!.textContent =
+        count === 0
+          ? "No matches. Try a different search or clear the filter."
+          : count === 1
+            ? "1 project"
+            : "2 projects";
+    };
+    document.querySelector<HTMLButtonElement>("#preview")!.onclick = () =>
+      document.querySelector<HTMLImageElement>("#viewer-demo")!.click();
+    const hint = document.querySelector<HTMLElement>(".hint")!;
+    hint.querySelector("button")!.onclick = () =>
+      document.querySelector<HTMLButtonElement>("#theme")!.click();
+    hint.onpointerenter = () => delete hint.dataset.dismissed;
+    hint.addEventListener("focusin", () => delete hint.dataset.dismissed);
+    const listener = new AbortController();
+    document.addEventListener("astro:before-swap", () => listener.abort(), {
+      once: true,
+    });
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape") hint.dataset.dismissed = "";
+      },
+      { signal: listener.signal },
+    );
+  }
+  initSettings();
+  document.addEventListener("astro:after-swap", initSettings);
+</script>

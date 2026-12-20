@@ -131,8 +131,10 @@ function initMedia() {
       removeEventListener("message", ready);
     }
     addEventListener("message", ready, { signal: listeners.signal });
-    frame.addEventListener("load", () => send("ping"));
-    send("ping");
+    frame.addEventListener("load", () => {
+      if (frame.hasAttribute("src")) send("ping");
+    });
+    if (frame.hasAttribute("src")) send("ping");
     let paused = reduced.matches;
     function update() {
       control.textContent = paused ? "Play" : "Pause";

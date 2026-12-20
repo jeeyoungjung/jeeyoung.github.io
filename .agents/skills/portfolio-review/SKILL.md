@@ -20,7 +20,7 @@ For featured work, explain the constraint, the choice Jeeyoung made, and why a d
 
 ## Respect the project decisions
 
-- Preserve a static hero with no repeated name or logo. Keep the writing direct and make the evidence easy to open. Use International Orange, Light and Dark and the shared primitive, semantic and component tokens. Keep Lab examples consistent with production.
+- Preserve a static hero with no repeated name or logo. Keep the writing direct and make the evidence easy to open. Use International Orange, Light and Dark and the shared primitive, semantic and component tokens. Keep Settings examples consistent with production.
 - Keep the full-width sticky header free of dividers. Reserve label widths, use regular inactive links and clearly mark the active section. Maintain 44px touch targets, stable page transitions and reduced-motion support.
 - Organize local media by project with descriptive filenames. Check references before retiring files. Preserve deep links and dimensions.
 - Follow the user's latest direction when preferences change. Keep edits on the requested branch and leave the live site and Framer source alone unless publication or source edits are requested.

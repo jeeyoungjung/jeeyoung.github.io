@@ -1,6 +1,6 @@
 # Jeeyoung Design System
 
-Astro builds a static portfolio. The Lab uses a React island. Other pages use native HTML, CSS and browser APIs. The system borrows the separation of theme, token and component responsibilities from Astryx. There is no Astryx runtime dependency.
+Astro builds a static portfolio. Settings uses a React island. Other pages use native HTML, CSS and browser APIs. The system borrows the separation of theme, token and component responsibilities from Astryx. There is no Astryx runtime dependency.
 
 ## Run and verify
 
@@ -26,14 +26,20 @@ For browser tests, run `npx playwright install chromium` once, then `npm test`. 
 1. Define primitive colors, typography, spacing, corners, timing and control sizes in `src/system/tokens.json`.
 2. Map primitives to Light and Dark roles in `src/system/theme.ts`. Use International Orange (`#FF4F00`) for the primary action with dark text. Links and focus rings use a shade selected for each background.
 3. Reuse component tokens for buttons, cards, dividers, selection and focus. Add shared variants to `src/system/preferences.ts` and test both themes.
-4. Use `/lab/` to try theme, text size, spacing and corners. Select a swatch to inspect its value. Preferences use local storage key `jds-v2`. Motion follows the operating system.
+4. Use `/settings/` to try theme, text size, spacing and corners. Select a swatch to inspect its value. Preferences use local storage key `jds-v2`. Motion follows the operating system.
 
 The original Framer migration remains on the portfolio-framer branch.
 
-### Lab reference
+### Settings reference
 
-The Lab opens on the interactive playground. Link to a panel with `/lab/#foundations`, `#tokens`, `#themes`, `#components` or `#accessibility`. Arrow keys, Home and End move between tabs. The tab name determines the fragment, so keep links in sync if a tab changes.
+Settings opens on the appearance controls. Link to a panel with `/settings/#foundations`, `#tokens`, `#themes`, `#components` or `#accessibility`. Arrow keys, Home and End move between tabs. The tab name determines the fragment, so keep links in sync if a tab changes.
 
-- **Token flow** — `tokens.json` defines raw values. In `theme.ts`, `themes` maps color roles, `roles` provides shared aliases and `overrides` maps settings to semantic values. The `components` object declares component properties. For example, `--button-bg` uses `--action`, which uses `--accent`. The Lab builds its searchable reference from these same exports.
-- **Adding examples** — Put a production component inside `Example.astro` in `src/pages/lab.astro`. Provide usage guidance, token names and a short code sample. Examples show the relevant markup and assume the site's CSS and handlers. The project filters are local to the example. Only the site preferences persist.
+- **Token flow** — `tokens.json` defines raw values. In `theme.ts`, `themes` maps color roles, `roles` provides shared aliases and `overrides` maps settings to semantic values. The `components` object declares component properties. For example, `--button-bg` uses `--action`, which uses `--accent`. Settings builds its searchable reference from these same exports.
+- **Adding examples** — Put a production component inside `Example.astro` in `src/pages/settings.astro`. Provide usage guidance, token names and a short code sample. Examples show the relevant markup and assume the site's CSS and handlers. The project filters are local to the example. Only the site preferences persist.
 - **Verification** — Run the build and browser tests after adding a panel. Check the new page at narrow and full widths. The contrast table calculates WCAG relative luminance from opaque six-digit hex colors. It covers the listed text pairs only. Test focus, images and overlays separately.
+
+### Settings coverage
+
+Light is the default and Reset restores it. An explicit choice in `jds-v2` persists across pages. The former `/lab/` address forwards to `/settings/` with the original search parameters and tab fragment.
+
+The Components panel shares Astro components with the home, project and writing pages. Gallery, comparison, video and summary examples read the corresponding HTML between paired `<!--sample:name-->` markers in the original project fragments. Keep both markers around the intended block when editing those fragments. The build checks each marked example. The example video waits for Load video before contacting Vimeo.

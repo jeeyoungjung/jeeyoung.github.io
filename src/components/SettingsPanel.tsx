@@ -24,7 +24,13 @@ const swatches = {
   accent: "International Orange",
 };
 type Role = keyof typeof swatches;
-export default function Lab({ children }: { children: ReactNode }) {
+export default function SettingsPanel({
+  children,
+  icons,
+}: {
+  children: ReactNode;
+  icons?: ReactNode;
+}) {
   const [prefs, setPrefs] = useState(defaults);
   const [token, setToken] = useState<{ name: Role; value: string } | null>(
     null,
@@ -40,6 +46,34 @@ export default function Lab({ children }: { children: ReactNode }) {
   }, []);
   const overview = (
     <div className="bench">
+      <div className="controls">
+        <div className="control-head">
+          <h2>Appearance</h2>
+          <button className="reset" onClick={() => save(defaults)}>
+            Reset
+          </button>
+        </div>
+        {(Object.keys(labels) as (keyof Settings)[]).map((key) => (
+          <fieldset key={key}>
+            <legend>{labels[key]}</legend>
+            <div className="options">
+              {Object.entries(options[key]).map(([value, label]) => (
+                <button
+                  key={value}
+                  aria-pressed={prefs[key] === value}
+                  onClick={() => save({ ...prefs, [key]: value })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <p>
+          Light is the default. Changes apply across the portfolio and are saved
+          in this browser.
+        </p>
+      </div>
       <div className="sample">
         <div className="specimen">
           <div className="poster-title">
@@ -103,40 +137,15 @@ export default function Lab({ children }: { children: ReactNode }) {
           View work
         </a>
       </div>
-      <div className="controls">
-        <div className="control-head">
-          <h2>Playground</h2>
-          <button className="reset" onClick={() => save(defaults)}>
-            Reset
-          </button>
-        </div>
-        {(Object.keys(labels) as (keyof Settings)[]).map((key) => (
-          <fieldset key={key}>
-            <legend>{labels[key]}</legend>
-            <div className="options">
-              {Object.entries(options[key]).map(([value, label]) => (
-                <button
-                  key={value}
-                  aria-pressed={prefs[key] === value}
-                  onClick={() => save({ ...prefs, [key]: value })}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        <p>Changes apply across the portfolio and stay in this browser.</p>
-      </div>
     </div>
   );
   return (
     <Tabs
-      id="lab"
+      id="settings"
       label="Design system"
       panels={{
         Overview: overview,
-        Foundations: <Foundations />,
+        Foundations: <Foundations icons={icons} />,
         Tokens: <Tokens prefs={prefs} />,
         Themes: <Themes prefs={prefs} />,
         Components: children,

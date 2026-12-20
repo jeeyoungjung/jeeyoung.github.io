@@ -1,0 +1,45 @@
+---
+import { url } from "../system/routes";
+import type { projects } from "../projects";
+interface Props {
+  project: (typeof projects)[number];
+  preview?: boolean;
+}
+const { project: p, preview = false } = Astro.props;
+const Title = preview ? "h3" : "h1";
+const c3 = p.company === "C3 AI";
+const webex = p.company === "Cisco Webex";
+const role = c3
+  ? "Senior Design Manager, Design Systems"
+  : p.id === "uwp"
+    ? "Product Designer, Developer Experience"
+    : "Senior Product Designer, Design Systems";
+const period = c3
+  ? "2021 – Current"
+  : webex
+    ? "2018 – 2021"
+    : p.id === "uwp"
+      ? "2014 – 2015"
+      : "2017 – 2018";
+---
+
+<p class="label project-name">{p.title}</p>
+<Title>{p.headline}</Title>
+<p class="lead">{p.intro}</p>
+<div class="facts">
+  {(c3 || webex) && (
+    <span>{webex ? "Cisco Webex: Momentum Design Systems" : p.company}</span>
+  )}
+  <span>{role}</span>
+  <span>{period}</span>
+</div>
+<div class="case-cover">
+  <img
+    src={url("assets/projects/" + p.image)}
+    width={p.width}
+    height={p.height}
+    fetchpriority={preview ? "auto" : "high"}
+    loading={preview ? "lazy" : "eager"}
+    alt={p.title}
+  />
+</div>

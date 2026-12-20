@@ -46,7 +46,7 @@ test("Navigation, theme persistence and inspector", async ({ page }) => {
   await page.goBack();
   await page.getByLabel("List view").click();
   await expect(page.locator(".projects")).toHaveClass(/list/);
-  await page.getByRole("link", { name: "Lab", exact: true }).click();
+  await page.getByRole("link", { name: "Settings", exact: true }).click();
   await page.locator("astro-island:not([ssr])").waitFor();
   await expect(page.locator("nav .brand svg")).toHaveCount(0);
   await expect(
@@ -85,7 +85,13 @@ test("Project media controls", async ({ page }) => {
   await expect(page.locator(".compare input")).toHaveValue("51");
 });
 test("Accessibility checks", async ({ page }) => {
-  for (const path of ["./", "lab/", "work/vision/", "writing/", "about/"]) {
+  for (const path of [
+    "./",
+    "settings/",
+    "work/vision/",
+    "writing/",
+    "about/",
+  ]) {
     await page.goto(path);
     const result = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -106,7 +112,7 @@ test("Narrow navigation and retired settings", async ({ page }) => {
       JSON.stringify({ theme: "warm", accent: "green" }),
     ),
   );
-  await page.goto("lab/");
+  await page.goto("settings/");
   await page.locator("astro-island:not([ssr])").waitFor();
   await expect(
     page.getByRole("button", { name: "Light", exact: true }),
@@ -127,8 +133,10 @@ test("Narrow navigation and retired settings", async ({ page }) => {
     .analyze();
   expect(scan.violations.map((v) => v.id)).toEqual([]);
 });
-test("Lab panels, keyboard controls and shared media", async ({ page }) => {
-  await page.goto("lab/#tokens");
+test("Settings panels, keyboard controls and shared media", async ({
+  page,
+}) => {
+  await page.goto("settings/#tokens");
   const tab = (name: string) => page.getByRole("tab", { name, exact: true });
   await expect(tab("Tokens")).toHaveAttribute("aria-selected", "true");
   const search = page.getByRole("searchbox", { name: "Search tokens" });
@@ -159,9 +167,9 @@ test("Lab panels, keyboard controls and shared media", async ({ page }) => {
   await expect(page.locator(".reference:visible .ratio")).toHaveCount(10);
   await expect(page.locator(".reference:visible")).not.toContainText("Review");
 });
-test("Lab panels at narrow width", async ({ page }) => {
+test("Settings panels at narrow width", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("lab/");
+  await page.goto("settings/");
   await page.locator("astro-island:not([ssr])").waitFor();
   await page.getByText("Large", { exact: true }).click();
   await page.getByText("Loose", { exact: true }).click();
@@ -208,7 +216,7 @@ for (const width of [320, 1440]) {
       const baseline = await positions();
       const originalNav = await nav.elementHandle();
       await nav.locator("#theme").click();
-      for (const name of ["Writing", "About", "Lab", "Work"]) {
+      for (const name of ["Writing", "About", "Settings", "Work"]) {
         await nav.getByRole("link", { name, exact: true }).click();
         await expect(nav.locator("[aria-current]")).toHaveText(name);
         await expect(nav.locator("[aria-current]")).toHaveCSS(
@@ -317,4 +325,52 @@ test("Primary navigation spans the viewport and supports touch", async ({
   } finally {
     await page.close();
   }
+});
+
+test("Settings defaults to Light and keeps old panel links", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() =>
+    localStorage.setItem("jds-v1", JSON.stringify({ theme: "dark" })),
+  );
+  await page.goto("lab/?from=bookmark#foundations");
+  await expect(page).toHaveURL(/\/settings\/\?from=bookmark#foundations$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.getByRole("tab", { name: "Foundations" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.locator(".glyph svg")).toHaveCount(5);
+  await page.locator("#theme").click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("tab", { name: "Overview" }).click();
+  await page.locator(".reset").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("Settings includes working portfolio examples", async ({ page }) => {
+  await page.goto("settings/#components");
+  await expect(page.locator("#component-index option")).toHaveCount(20);
+  await page.locator("#component-index").selectOption({ label: "Gallery" });
+  await page.locator(".gallery .next").click();
+  await expect(page.locator(".gallery .dots button").last()).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  await page.locator(".compare input").press("ArrowRight");
+  await expect(page.locator(".compare input")).toHaveValue("51");
+  await page.getByLabel("List view").click();
+  await expect(page.locator("#results")).toHaveClass(/list/);
+  await expect(page.locator(".demo iframe")).not.toHaveAttribute("src", /.+/);
+  await page.locator("#load-video").click();
+  await expect(page.locator(".demo iframe")).toHaveAttribute("src", /vimeo/);
+  await page.locator(".demo .case .entry").click();
+  await expect(page.locator(".project-name")).toHaveText(
+    "New Cisco Webex brand",
+  );
+  await page.locator("nav").getByText("Settings").click();
+  await page.getByRole("tab", { name: "Components" }).click();
+  await expect(page.locator("#component-index option")).toHaveCount(20);
 });
