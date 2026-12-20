@@ -22,7 +22,7 @@ export function Tabs({
   }, []);
   function activate(name: string) {
     select(name);
-    history.replaceState(null, "", "#" + name.toLowerCase());
+    history.replaceState(history.state, "", "#" + name.toLowerCase());
   }
   return (
     <>

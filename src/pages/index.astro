@@ -66,21 +66,26 @@ const featuredCount = 4;
   </section>
 </Layout>
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
-  function layout(mode: string) {
-    document
-      .querySelector(".projects")!
-      .classList.toggle("list", mode === "list");
-    buttons.forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.mode === mode)),
+  function initWork() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
+    if (!buttons.length) return;
+    function layout(mode: string) {
+      document
+        .querySelector(".projects")!
+        .classList.toggle("list", mode === "list");
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.mode === mode)),
+      );
+    }
+    buttons.forEach(
+      (b) =>
+        (b.onclick = () => {
+          layout(b.dataset.mode!);
+          sessionStorage.setItem("layout", b.dataset.mode!);
+        }),
     );
+    layout(sessionStorage.getItem("layout") || "grid");
   }
-  buttons.forEach(
-    (b) =>
-      (b.onclick = () => {
-        layout(b.dataset.mode!);
-        sessionStorage.setItem("layout", b.dataset.mode!);
-      }),
-  );
-  layout(sessionStorage.getItem("layout") || "grid");
+  initWork();
+  document.addEventListener("astro:after-swap", initWork);
 </script>

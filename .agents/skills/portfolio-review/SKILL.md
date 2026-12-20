@@ -14,6 +14,10 @@ Before editing, explain in your own words who will use the result, what they nee
 3. Keep the original label and slug for navigation. Give the case study a concise headline that describes a decision or problem. Use the lead for the constraint, personal contribution where supported and outcome. Link relevant research. Preserve original media, awards and attribution. Check cards, lists, next links, browser titles, hero and article links together.
 4. For an audit, record each project's current name, issue, recommendation and missing evidence. Distinguish source facts from editorial judgment. For advice-only requests, present recommendations without changing the site.
 
+## Show design judgment
+
+For featured work, explain the constraint, the choice Jeeyoung made, and why a documented alternative fell short. Ask for missing alternatives. Where none are confirmed, show the work and reasoning the evidence supports. For the design system website, Mineral UI and UWP, Jeeyoung prefers short descriptions of the work.
+
 ## Respect the project decisions
 
 - Preserve a static hero with no repeated name or logo. Keep the writing direct and make the evidence easy to open. Use International Orange, Light and Dark and the shared primitive, semantic and component tokens. Keep Lab examples consistent with production.

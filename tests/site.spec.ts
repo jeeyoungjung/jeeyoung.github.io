@@ -39,10 +39,10 @@ test("Navigation, theme persistence and inspector", async ({ page }) => {
   await expect(
     page.locator(':is(#work, .more-work) a[href*="/work/"]'),
   ).toHaveCount(8);
-  await page
-    .getByRole("link", { name: "70% fewer P3/P4 bug tickets" })
-    .click();
-  await expect(page.getByText("70% fewer P3/P4 bug tickets")).toBeVisible();
+  await page.getByRole("link", { name: "70% fewer P3/P4 bug tickets" }).click();
+  await expect(
+    page.locator(".case").getByText("70% fewer P3/P4 bug tickets"),
+  ).toBeVisible();
   await page.goBack();
   await page.getByLabel("List view").click();
   await expect(page.locator(".projects")).toHaveClass(/list/);
@@ -62,6 +62,7 @@ test("Navigation, theme persistence and inspector", async ({ page }) => {
   await page.getByText("Square", { exact: true }).click();
   await expect(page.locator(".specimen")).toHaveCSS("border-radius", "0px");
   await page.getByText("View work", { exact: false }).click();
+  await expect(page.locator("#work")).toBeInViewport();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator("html")).toHaveAttribute("data-corners", "square");
   await page.goBack();
@@ -205,6 +206,8 @@ for (const width of [320, 1440]) {
         );
       };
       const baseline = await positions();
+      const originalNav = await nav.elementHandle();
+      await nav.locator("#theme").click();
       for (const name of ["Writing", "About", "Lab", "Work"]) {
         await nav.getByRole("link", { name, exact: true }).click();
         await expect(nav.locator("[aria-current]")).toHaveText(name);
@@ -216,6 +219,15 @@ for (const width of [320, 1440]) {
           nav.locator(".navlink:not([aria-current])").first(),
         ).toHaveCSS("font-weight", "400");
         expect(await positions(), name).toEqual(baseline);
+        expect(
+          await originalNav!.evaluate(
+            (el) => el === document.querySelector("header nav"),
+          ),
+        ).toBe(true);
+        await expect(page.locator("html")).toHaveAttribute(
+          "data-theme",
+          "dark",
+        );
       }
     },
   );

@@ -8,14 +8,14 @@ Framer의 프로젝트명은 홈 카드, 목록, 상세 페이지 상단 라벨�
 
 | Framer 프로젝트명 | 적용한 상세 제목 | 본문 판단과 다음에 보강할 증거 |
 | --- | --- | --- |
-| AI Vision | Tracking live assets on one 3D map | 분산된 데이터를 한 화면에서 추적하는 과정을 설명했다. 시간 단축과 위험 감소는 측정 근거가 없어 제외했다. 다음에는 지도 레이어와 시간 필터를 함께 사용하는 실제 예시를 추가한다. |
-| New Cisco Webex brand | Bringing one Webex brand to five platforms | Momentum은 상위 시스템이다. 5개 플랫폼 팀의 적용 방식, 8개 테마, 에이전시와 함께 만든 아이콘 500개 이상을 구분했다. 플랫폼 간 의견 충돌을 해결한 사례가 있으면 추가한다. |
-| C3 AI Agent | Designing AI agent interactions in six weeks | 6주는 패턴을 정의한 기간이다. 본인이 이끈 설계와 팀이 출시한 컴포넌트 7개를 분리했다. 탈락한 시안과 선택 근거가 있으면 보강한다. |
-| Accessible color palettes for data visualization | Making Webex chart colors easier to tell apart | 색상 식별 실험의 비교 대상을 명시했다. 전 세계 색각 이상 인구를 실제 제품 사용자 수로 해석하지 않았다. 실험별 참가자 수와 과제를 함께 보여주면 좋다. |
-| Grid layout system | Reducing UI bugs without rebuilding the component library | 전면 재구축과 개별 수정의 위험을 비교하고 그리드와 기존 컴포넌트 개선을 함께 설명했다. 비교 분기와 원래 티켓 건수가 확인되면 추가한다. |
-| Design system website | Helping teams find the right component settings | API 설정을 찾는 문제와 GitHub에서 문서를 유지하는 과정을 연결했다. 문서 검색에 걸린 시간을 확인하기 전까지 속도 개선 수치는 쓰지 않는다. |
-| CA Technologies (Broadcom): Mineral UI | Building one design system for 100+ products | 100개 이상은 제품 수다. 공통 컴포넌트와 접근성 색상 설계에 집중했다. 직접 정의한 색상 규칙 하나를 제품 화면과 연결하면 좋다. |
-| Microsoft: Universal Windows Platform (UWP) | Helping partners adapt Windows apps across devices | 파트너 대상 가이드, 워크숍, Qt 앱 이전과 출시 전 검토를 구분했다. 파트너 앱에서 실제로 달라진 화면이 있으면 추가한다. |
+| AI Vision | Building a reusable 3D map library for AI Vision | 디자인 방향, 지도와 3D 자산 라이브러리 구축, 실제 앱 적용까지 맡았다는 본인 설명을 반영했다. 다른 지도 방식의 탈락 사유는 확인되지 않았다. |
+| New Cisco Webex brand | Bringing one Webex brand to five platforms | 브랜드 색에 맞춘 따뜻한 회색, 테마별 회색, 공통 중립 회색을 비교했다. 고객별 강조색과 구현 여건을 고려한 초기 버전의 선택을 설명했다. |
+| C3 AI Agent | Designing AI agent interactions in six weeks | 6주는 패턴을 정의한 기간이다. 각 에이전트의 워크플로우를 파악한 뒤 패턴을 정의한 과정과 팀이 출시한 컴포넌트 7개를 구분했다. 구체적인 탈락 시안은 확인되지 않았다. |
+| Accessible color palettes for data visualization | Making Webex chart colors easier to tell apart | AppDynamics 팔레트를 도입하자는 제안을 검토한 과정과 색각 이상 참가자의 식별 실험을 구분했다. 85%와 93.6%는 같은 Momentum D의 변경 전후 수치다. |
+| Grid layout system | Reducing UI bugs without rebuilding the component library | 개별 패치의 위험, 3개월간 설계 23개와 구현 5개에 그친 전면 재구축 시범 작업, 기존 컴포넌트에 새 토큰을 적용한 결정을 연결했다. |
+| Design system website | Helping teams find the right component settings | 본인 요청에 따라 문서 구조와 API 연결, GitHub 교육만 간단히 소개했다. |
+| CA Technologies (Broadcom): Mineral UI | Building one design system for 100+ products | 본인 요청에 따라 공통 컴포넌트와 색상 체계 구축 중심으로 정리했다. 100개 이상은 제품 수다. |
+| Microsoft: Universal Windows Platform (UWP) | Helping partners adapt Windows apps across devices | 본인 요청에 따라 가이드, 워크숍, Qt 앱 이전과 출시 전 검토를 간략히 소개했다. |
 
 ## 수치와 출처
 
@@ -23,4 +23,4 @@ Framer의 프로젝트명은 홈 카드, 목록, 상세 페이지 상단 라벨�
 - [Webex 색상 연구](../src/content/writing/designing-accessible-color-palettes-for-data-visualization.html)의 세 번째 실험에서 Momentum D의 평균 성공률은 기존 85.00%, 수정안 93.60%였다. 차이는 8.6%포인트다. Framer 요약의 91.6–94.6% 범위와 경쟁사 대비 7–15% 우위는 동일 조건으로 재구성할 수 없어 제외했다.
 - [Webex 브랜드 관련 글](../src/content/writing/building-a-new-color-system-to-unify-the-webex-experience.html)은 색상 시스템의 설계 배경을 설명한다. 전체 브랜드 개편과 개별 색상 실험의 성과를 구분했다.
 
-기준 자료는 이전에 Framer Portfolio에서 추출하고 대조한 홈 문안, [기존 원고](https://github.com/jeeyoungjung/jeeyoung.github.io/tree/12d5207/src/content/work), 상세 글이다. 별도의 실험 원자료나 사내 이슈 관리 기록은 검토하지 않았다. 회사별 재직 기간은 원문 표기이며 개별 프로젝트 소요 기간과 구분한다.
+기준 자료는 이전에 Framer Portfolio에서 추출하고 대조한 홈 문안, [기존 원고](https://github.com/jeeyoungjung/jeeyoung.github.io/tree/12d5207/src/content/work), 상세 글과 본인의 추가 설명이다. 별도의 실험 원자료나 사내 이슈 관리 기록은 검토하지 않았다. 회사별 재직 기간은 원문 표기이며 개별 프로젝트 소요 기간과 구분한다.

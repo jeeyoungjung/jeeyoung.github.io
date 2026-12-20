@@ -7,9 +7,9 @@ export const projects = [
     image: "c3-ai/vision/dark-map-console.webp",
     width: 2800,
     height: 1840,
-    headline: "Tracking live assets on one 3D map",
+    headline: "Building a reusable 3D map library for AI Vision",
     intro:
-      "Teams had to piece together data from several sources. We brought assets, events and time controls into one map so teams could follow changes as they happened.",
+      "I set the design direction for AI Vision and led the library from design through implementation. I worked with product teams to bring the library into their applications.",
   },
   {
     id: "webex",
@@ -21,7 +21,7 @@ export const projects = [
     height: 2204,
     headline: "Bringing one Webex brand to five platforms",
     intro:
-      "I led the Webex visual redesign across mobile, web, desktop, devices and Control Hub. We gave each team a shared set of icons, themes and patterns they could adopt within their existing products.",
+      "I led the Webex visual redesign across mobile, web, desktop, devices and Control Hub. One decision affected every screen. Which shade of gray would work with every customer’s brand?",
   },
   {
     id: "agent",
@@ -33,7 +33,7 @@ export const projects = [
     height: 825,
     headline: "Designing AI agent interactions in six weeks",
     intro:
-      "I led the effort to define how an AI agent could help people act on insights. Ahead of C3 AI’s annual conference, we tested prototypes and agreed on patterns for the first release.",
+      "I led the design system work for C3 AI Agent. I mapped each agent’s workflow to understand how people move from an insight to an action.",
   },
   {
     id: "accessibility",
@@ -45,7 +45,7 @@ export const projects = [
     height: 1080,
     headline: "Making Webex chart colors easier to tell apart",
     intro:
-      "After three rounds of testing with color-blind participants, we chose new palettes for Webex charts. I documented the color tokens so designers and developers could apply them consistently.",
+      "A stakeholder wanted to adopt the AppDynamics palette for Webex charts. I compared its pastel colors with other systems and found that several colors fell below a 3∶1 contrast ratio.",
   },
   {
     id: "grid",
@@ -57,7 +57,7 @@ export const projects = [
     height: 2096,
     headline: "Reducing UI bugs without rebuilding the component library",
     intro:
-      "Custom CSS had pushed production screens away from their Figma designs. We paired a shared grid with updated design tokens for existing components. P3/P4 bug tickets fell 70% year over year.",
+      "Teams were patching inconsistent layouts with custom CSS. I audited the existing components and worked with engineering and product leads to agree on which problems to tackle first.",
   },
   {
     id: "documentation",
@@ -69,7 +69,7 @@ export const projects = [
     height: 2160,
     headline: "Helping teams find the right component settings",
     intro:
-      "Designers and engineers struggled to check which options a component supported. We connected design guidance to API documentation and taught designers to maintain it in GitHub.",
+      "We brought design guidance and API references together so designers and engineers could check how to configure each component.",
   },
   {
     id: "mineral",
@@ -81,7 +81,7 @@ export const projects = [
     height: 2268,
     headline: "Building one design system for 100+ products",
     intro:
-      "We built Mineral UI from the ground up at CA Technologies. Shared components and color rules gave teams a common starting point for accessibility and internationalization.",
+      "I helped build Mineral UI at CA Technologies, defining shared design principles, core components and the visual direction.",
   },
   {
     id: "uwp",
@@ -93,6 +93,6 @@ export const projects = [
     height: 1080,
     headline: "Helping partners adapt Windows apps across devices",
     intro:
-      "I wrote a guide and led workshops for third-party developers moving to the Universal Windows Platform. I also reviewed partner apps and gave teams feedback before launch.",
+      "I wrote a guide and led workshops for developers moving their apps to the Universal Windows Platform.",
   },
 ];

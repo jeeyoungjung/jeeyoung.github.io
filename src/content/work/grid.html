@@ -1,32 +1,28 @@
 <section class="row">
   <div class="side">
     <div class="summary">
-      <h2>Why we kept the library</h2>
+      <h2>Why we stopped the rebuild</h2>
       <p>
-        Fixing components one at a time could break local CSS overrides.
-        Replacing the entire library would force every team to migrate. We
-        reviewed recurring tickets, interviewed teams and chose a smaller set of
-        changes.
+        Patching individual components risked breaking teams’ CSS overrides. We
+        tried building a new library. Three months in, we had designed 23
+        components and implemented five. A full replacement could take over a
+        year.
       </p>
-      <h2>What changed</h2>
+      <h2>A gradual rollout</h2>
       <p>
-        The grid aligned cards within each row and handled nested layouts,
-        margins and backgrounds. We updated existing components to use shared
-        tokens for spacing, color and type, then matched Figma libraries to
-        TypeScript settings.
+        We kept the existing components. I mapped inconsistencies to the new
+        design tokens and worked with engineers to update the code. Teams could
+        adopt the new grid when ready and keep their old layouts until then.
       </p>
       <h2>What we measured</h2>
       <p>
         We recorded <strong>70% fewer P3/P4 bug tickets</strong> than in the
-        same quarter a year earlier. In a follow-up survey one quarter after
-        launch, the System Usability Scale score rose 37% from the previous
-        survey.
-      </p>
-      <p>
+        same quarter a year earlier. One quarter after launch, the System
+        Usability Scale score rose 37% from the previous survey.
         <a
           href="@base/writing/elevating-design-systems:-ensuring-quality-while-minimizing-regressions/"
-          >Read the full study on UI regressions</a
-        >
+          >Read the full study</a
+        >.
       </p>
     </div>
   </div>

@@ -1,5 +1,6 @@
 ---
 import "../styles/site.css";
+import { ClientRouter } from "astro:transitions";
 import "@fontsource-variable/inter";
 import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "@fontsource-variable/geist-mono";
@@ -41,23 +42,9 @@ const links = [
     <title>{title} — Jeeyoung Jung</title>
     <meta name="description" content={description} />
     <link rel="icon" href="data:," />
-    <style is:inline>
-      @view-transition {
-        navigation: auto;
-      }
-    </style>
+    <ClientRouter fallback="swap" />
     <style is:inline set:html={tokenCSS}></style>
     <script define:vars={{ key, options }}>
-      // Let cross-page fragment links settle before enabling in-page scrolling.
-      addEventListener("pageshow", () => {
-        requestAnimationFrame(() => {
-          document.documentElement.dataset.ready = "";
-        });
-      });
-      addEventListener("pagereveal", (event) => {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches)
-          event.viewTransition?.skipTransition();
-      });
       try {
         const storage = JSON.parse(localStorage.getItem(key) || "{}");
         const old = localStorage.getItem("jds-v1");
@@ -75,7 +62,7 @@ const links = [
       Skip to content
     </a>
     {reading && <div id="progress"></div>}
-    <header>
+    <header transition:persist="site-header">
       <nav aria-label="Primary">
         <a class="brand" href={url()} aria-label="Jeeyoung Jung home">
           Jeeyoung Jung
@@ -121,17 +108,35 @@ const links = [
         const p = read();
         save({ ...p, theme: p.theme === "dark" ? "light" : "dark" });
       });
-      const bar = document.querySelector<HTMLElement>("#progress");
-      if (bar) {
-        const update = () =>
-          (bar.style.transform =
+      // The header survives navigation. Only the selected section changes.
+      document.addEventListener("astro:before-swap", (event) => {
+        const incoming = event.newDocument;
+        Object.assign(incoming.documentElement.dataset, read());
+        const current = incoming.querySelector("nav [aria-current]");
+        for (const link of document.querySelectorAll("nav .navlink")) {
+          if (link.getAttribute("href") === current?.getAttribute("href")) {
+            link.setAttribute(
+              "aria-current",
+              current.getAttribute("aria-current")!,
+            );
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        }
+      });
+
+      function progress() {
+        const bar = document.querySelector<HTMLElement>("#progress");
+        if (bar)
+          bar.style.transform =
             "scaleX(" +
             scrollY /
               Math.max(1, document.documentElement.scrollHeight - innerHeight) +
-            ")");
-        addEventListener("scroll", update, { passive: true });
-        update();
+            ")";
       }
+      addEventListener("scroll", progress, { passive: true });
+      document.addEventListener("astro:after-swap", progress);
+      progress();
     </script>
   </body>
 </html>

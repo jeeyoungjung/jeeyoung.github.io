@@ -117,8 +117,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(16px);
+  background: var(--paper);
 }
 nav,
 .foot,
@@ -190,7 +189,9 @@ nav .navlink[aria-current] {
   scale: 0 1;
   transition: scale var(--duration);
 }
-.navlink:hover:after,
+.navlink:not([aria-current]):hover {
+  color: var(--link-color);
+}
 .navlink[aria-current]:after {
   scale: 1;
 }
@@ -498,7 +499,7 @@ details a {
 /* Keep the prior page opaque until the incoming page covers it.
    A single fade avoids stretching covers between cards and full-width layouts. */
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-ready] {
+  :root:not([data-astro-transition]) {
     scroll-behavior: smooth;
   }
   ::view-transition-group(root),
@@ -525,6 +526,9 @@ details a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*) {
+    display: none;
+  }
   :root {
     scroll-behavior: auto;
     --duration: 0ms !important;
