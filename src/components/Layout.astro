@@ -1,6 +1,7 @@
 ---
 import "../styles/site.css";
 import "@fontsource-variable/inter";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "@fontsource-variable/geist-mono";
 import { url } from "../system/routes";
 import { tokenCSS } from "../system/theme";
@@ -16,6 +17,7 @@ const {
   description = "Jeeyoung Jung designs enterprise design systems and AI experiences. Selected work, writing and interactive experiments.",
   reading,
 } = Astro.props;
+const current = Astro.url.pathname.slice(url().length).split("/")[0] || "work";
 const links = [
   ["Work", "#work"],
   ["Writing", "writing/"],
@@ -29,6 +31,13 @@ const links = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={inter}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <title>{title} — Jeeyoung Jung</title>
     <meta name="description" content={description} />
     <link rel="icon" href="data:," />
@@ -61,10 +70,15 @@ const links = [
             class="navlink"
             href={url(path)}
             aria-current={
-              Astro.url.pathname.startsWith(url(path)) ? "page" : undefined
+              current === name.toLowerCase()
+                ? Astro.url.pathname === url(path)
+                  ? "page"
+                  : "location"
+                : undefined
             }
           >
-            {name}
+            <span aria-hidden="true" data-label={name}></span>
+            <span>{name}</span>
           </a>
         ))}
         <button id="theme" aria-label="Toggle dark mode">

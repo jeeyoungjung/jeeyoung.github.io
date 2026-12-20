@@ -184,3 +184,37 @@ test("Lab panels at narrow width", async ({ page }) => {
       .toEqual([]);
   }
 });
+for (const width of [320, 1440]) {
+  test(
+    "Header stays aligned through page transitions at " + width,
+    async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await page.setViewportSize({ width, height: 840 });
+      await page.goto("work/grid/");
+      await expect(page.locator("h1")).toHaveText("Grid layout system");
+      const nav = page.locator("header nav");
+      const positions = async () => {
+        await page.evaluate(() => document.fonts.ready);
+        return nav.locator("a, button").evaluateAll((links) =>
+          links.map((el) => {
+            const { x, y, width, height } = el.getBoundingClientRect();
+            return [x, y, width, height];
+          }),
+        );
+      };
+      const baseline = await positions();
+      for (const name of ["Writing", "About", "Lab", "Work"]) {
+        await nav.getByRole("link", { name, exact: true }).click();
+        await expect(nav.locator("[aria-current]")).toHaveText(name);
+        await expect(nav.locator("[aria-current]")).toHaveCSS(
+          "font-weight",
+          "640",
+        );
+        await expect(
+          nav.locator(".navlink:not([aria-current])").first(),
+        ).toHaveCSS("font-weight", "400");
+        expect(await positions(), name).toEqual(baseline);
+      }
+    },
+  );
+}

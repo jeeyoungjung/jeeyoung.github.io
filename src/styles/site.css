@@ -1,4 +1,10 @@
+@media (min-width: 761px) {
+  :root {
+    scrollbar-gutter: stable;
+  }
+}
 :root {
+  background: var(--paper);
   font-size: var(--type-scale, 100%);
   scroll-padding-top: 96px;
   scroll-behavior: smooth;
@@ -108,6 +114,7 @@ h3 {
   top: 10px;
 }
 header {
+  view-transition-name: site-header;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -124,7 +131,7 @@ nav,
 nav {
   height: 88px;
   gap: clamp(20px, 3vw, 46px);
-  font-weight: 500;
+  font-weight: var(--weight-book);
   font-size: 0.95rem;
 }
 .brand {
@@ -134,6 +141,24 @@ nav {
   font: var(--weight-bold) 1.09rem/1 var(--sans);
   letter-spacing: -0.045em;
   margin-right: auto;
+}
+/* Reserve the selected label width in both states. */
+nav .navlink {
+  display: grid;
+  justify-items: center;
+}
+nav .navlink span {
+  grid-area: 1 / 1;
+}
+nav .navlink [aria-hidden]::before {
+  content: attr(data-label);
+}
+nav .navlink [aria-hidden] {
+  visibility: hidden;
+}
+nav .navlink [aria-hidden],
+nav .navlink[aria-current] {
+  font-weight: var(--weight-bold);
 }
 .navlink {
   white-space: nowrap;
@@ -258,6 +283,7 @@ html[data-theme="dark"] #theme svg:last-child {
   translate: 3px -3px;
 }
 #progress {
+  transform: scaleX(0);
   position: fixed;
   inset: 0 0 auto;
   height: 3px;
@@ -461,15 +487,19 @@ details a {
 @view-transition {
   navigation: auto;
 }
-@keyframes arrive {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-  }
+/* Keep the sticky header at full opacity while page content crossfades. */
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-group(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.case h1, .sample, .article h1) {
-    animation: arrive var(--time-slow) var(--ease) both;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--time-fast);
   }
   ::view-transition-group(*) {
     animation-duration: var(--duration);

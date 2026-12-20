@@ -42,7 +42,7 @@ export const projects = [
     area: "Foundations",
     image: "c3-ai/grid/dashboard-dark.webp",
     intro:
-      "Aligning design tokens, Figma libraries and TypeScript layouts to reduce UI bug tickets by 70%.",
+      "We built a shared grid to keep layouts consistent across C3 AI applications. Moving to the new design token system cut UI bug tickets by 70%.",
   },
   {
     id: "documentation",
