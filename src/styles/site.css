@@ -124,7 +124,6 @@ nav,
 nav {
   height: 88px;
   gap: clamp(20px, 3vw, 46px);
-  border-bottom: var(--divider);
   font-weight: 500;
   font-size: 0.95rem;
 }
