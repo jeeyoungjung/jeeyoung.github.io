@@ -29,3 +29,11 @@ For browser tests, run `npx playwright install chromium` once, then `npm test`. 
 4. Use `/lab/` to try theme, text size, spacing and corners. Select a swatch to inspect its value. Preferences use local storage key `jds-v2`. Motion follows the operating system.
 
 The original Framer migration remains on the portfolio-framer branch.
+
+### Lab reference
+
+The Lab opens on the interactive playground. Link to a panel with `/lab/#foundations`, `#tokens`, `#themes`, `#components` or `#accessibility`. Arrow keys, Home and End move between tabs. The tab name determines the fragment, so keep links in sync if a tab changes.
+
+- **Token flow** — `tokens.json` defines raw values. In `theme.ts`, `themes` maps color roles, `roles` provides shared aliases and `overrides` maps settings to semantic values. The `components` object declares component properties. For example, `--button-bg` uses `--action`, which uses `--accent`. The Lab builds its searchable reference from these same exports.
+- **Adding examples** — Put a production component inside `Example.astro` in `src/pages/lab.astro`. Provide usage guidance, token names and a short code sample. Examples show the relevant markup and assume the site's CSS and handlers. The project filters are local to the example. Only the site preferences persist.
+- **Verification** — Run the build and browser tests after adding a panel. Check the new page at narrow and full widths. The contrast table calculates WCAG relative luminance from opaque six-digit hex colors. It covers the listed text pairs only. Test focus, images and overlays separately.

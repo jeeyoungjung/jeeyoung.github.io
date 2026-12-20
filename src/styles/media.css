@@ -161,7 +161,7 @@ img[role="button"] {
 }
 img:focus-visible {
   outline-offset: -4px;
-  outline: 3px solid #2780d9;
+  outline: var(--focus-ring);
 }
 html:has(dialog[open]) {
   overflow: hidden;

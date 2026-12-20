@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { Tabs } from "./Tabs";
+import tokens from "../system/tokens.json";
+import { Themes, Foundations, Tokens, Accessibility } from "./Reference";
+import { type ReactNode, useEffect, useState } from "react";
 import {
   defaults,
   options,
@@ -21,7 +24,7 @@ const swatches = {
   accent: "International Orange",
 };
 type Role = keyof typeof swatches;
-export default function Lab() {
+export default function Lab({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState(defaults);
   const [token, setToken] = useState<{ name: Role; value: string } | null>(
     null,
@@ -35,45 +38,41 @@ export default function Lab() {
     window.addEventListener("jds", refresh);
     return () => window.removeEventListener("jds", refresh);
   }, []);
-  return (
+  const overview = (
     <div className="bench">
-      <div className="controls">
-        {(Object.keys(labels) as (keyof Settings)[]).map((key) => (
-          <fieldset key={key}>
-            <legend>{labels[key]}</legend>
-            <div className="options">
-              {Object.entries(options[key]).map(([value, label]) => (
-                <button
-                  key={value}
-                  aria-pressed={prefs[key] === value}
-                  onClick={() => save({ ...prefs, [key]: value })}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        <button className="reset" onClick={() => save(defaults)}>
-          Reset
-        </button>
-      </div>
       <div className="sample">
         <div className="specimen">
-          <div className="type" aria-hidden="true">
-            Aa<span>.</span>
+          <div className="poster-title">
+            <strong>Inter Variable</strong>
+            <code>400 – 640</code>
           </div>
-          <h2>Inter</h2>
-          <p>
-            ABCDEFGHIJKLMNOPQRSTUVWXYZ
-            <br />
-            abcdefghijklmnopqrstuvwxyz
-            <br />
-            0123456789
-          </p>
-          <a className="button" href={url("#work")}>
-            View work
-          </a>
+          <svg
+            viewBox="0 0 500 210"
+            role="img"
+            aria-label="Inter letterforms, uppercase and lowercase A"
+          >
+            <path
+              d="M0 32H500 M0 71H500 M0 180H500 M118 0V210 M376 0V210"
+              stroke="currentColor"
+              opacity=".4"
+              strokeDasharray="3 3"
+            />
+            <text
+              x="240"
+              y="180"
+              fontSize="204"
+              fontWeight="500"
+              letterSpacing="-16"
+              textAnchor="middle"
+              fill="currentColor"
+            >
+              Aa
+            </text>
+          </svg>
+          <div className="poster-title">
+            <code>International Orange</code>
+            <code>{tokens.color["international-orange"]}</code>
+          </div>
         </div>
         <div className="swatches" role="group" aria-label="Color tokens">
           {(Object.keys(swatches) as Role[]).map((name) => (
@@ -92,6 +91,7 @@ export default function Lab() {
           ))}
         </div>
         <div className="inspect" aria-live="polite">
+          {!token && <span>Select a color to inspect its value</span>}
           {token && (
             <>
               <span>{swatches[token.name]}</span>
@@ -99,7 +99,49 @@ export default function Lab() {
             </>
           )}
         </div>
+        <a className="button" href={url("#work")}>
+          View work
+        </a>
+      </div>
+      <div className="controls">
+        <div className="control-head">
+          <h2>Playground</h2>
+          <button className="reset" onClick={() => save(defaults)}>
+            Reset
+          </button>
+        </div>
+        {(Object.keys(labels) as (keyof Settings)[]).map((key) => (
+          <fieldset key={key}>
+            <legend>{labels[key]}</legend>
+            <div className="options">
+              {Object.entries(options[key]).map(([value, label]) => (
+                <button
+                  key={value}
+                  aria-pressed={prefs[key] === value}
+                  onClick={() => save({ ...prefs, [key]: value })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <p>Changes apply across the portfolio and stay in this browser.</p>
       </div>
     </div>
+  );
+  return (
+    <Tabs
+      id="lab"
+      label="Design system"
+      panels={{
+        Overview: overview,
+        Foundations: <Foundations />,
+        Tokens: <Tokens prefs={prefs} />,
+        Themes: <Themes prefs={prefs} />,
+        Components: children,
+        Accessibility: <Accessibility />,
+      }}
+    />
   );
 }

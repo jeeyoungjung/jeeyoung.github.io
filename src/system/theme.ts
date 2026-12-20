@@ -1,3 +1,4 @@
+import type { Settings } from "./preferences";
 import tokens from "./tokens.json";
 
 // Primitive values are declared once. Theme roles reference primitive names.
@@ -25,7 +26,7 @@ const dark = {
 } as const satisfies Record<keyof typeof light, Color>;
 
 export const themes = { light, dark };
-const primitives = Object.fromEntries(
+export const primitives = Object.fromEntries(
   Object.entries(tokens).flatMap(([group, values]) =>
     Object.entries(values).map(([name, value]) => [group + "-" + name, value]),
   ),
@@ -51,7 +52,20 @@ function colors(selector: string, palette: Record<keyof typeof light, Color>) {
     ),
   );
 }
-const components = {
+export const roles = {
+  action: "var(--accent)",
+  "on-action": "var(--on-accent)",
+  "action-hover": "var(--accent-hover)",
+  "action-pressed": "var(--accent-pressed)",
+
+  gap: "var(--space-lg)",
+  section: "var(--space-3xl)",
+  control: "var(--control-md)",
+  radius: "var(--curve-medium)",
+  "type-scale": "100%",
+  "page-width": "var(--layout-wide)",
+  elevation: "var(--shadow-low)",
+  raised: "var(--shadow-high)",
   sans: "var(--font-sans)",
   mono: "var(--font-mono)",
   body: "var(--sans)",
@@ -59,13 +73,17 @@ const components = {
   ease: "var(--ease-standard)",
   "focus-ring": "var(--stroke-focus) solid var(--accent-text)",
   divider: "var(--stroke-thin) solid var(--line)",
+};
+export const components = {
+  "button-bg": "var(--action)",
+  "button-fg": "var(--on-action)",
+  "card-shadow": "var(--raised)",
+  "switch-shadow": "var(--elevation)",
+  "tooltip-bg": "var(--ink)",
+  "tooltip-fg": "var(--paper)",
   "card-radius": "var(--radius)",
   "button-radius": "calc(var(--radius) * 2)",
   "segment-radius": "min(var(--radius),var(--space-base))",
-  action: "var(--accent)",
-  "on-action": "var(--on-accent)",
-  "action-hover": "var(--accent-hover)",
-  "action-pressed": "var(--accent-pressed)",
   "selected-bg": "var(--ink)",
   "selected-fg": "var(--paper)",
   "field-bg": "var(--surface)",
@@ -73,29 +91,43 @@ const components = {
   "link-color": "var(--accent-text)",
   "progress-fill": "var(--accent)",
 };
+const overrides = [
+  [
+    "density",
+    "compact",
+    {
+      gap: "var(--space-md)",
+      section: "var(--space-2xl)",
+      control: "var(--control-sm)",
+    },
+  ],
+  [
+    "density",
+    "relaxed",
+    {
+      gap: "var(--space-xl)",
+      section: "var(--space-4xl)",
+      control: "var(--control-lg)",
+    },
+  ],
+  ["corners", "square", { radius: "var(--curve-none)" }],
+  ["corners", "round", { radius: "var(--curve-large)" }],
+  ["size", "small", { "type-scale": "93.75%" }],
+  ["size", "large", { "type-scale": "112.5%" }],
+] as const;
+export function activeRoles(settings: Settings) {
+  const result: Record<string, string> = { ...roles };
+  for (const [key, value, values] of overrides)
+    if (settings[key] === value) Object.assign(result, values);
+  return result;
+}
 export const tokenCSS = [
   rule(":root", primitives),
   colors(":root", light),
   colors(":root[data-theme=dark]", dark),
   rule(":root", components),
-  rule(":root", {
-    gap: "var(--space-lg)",
-    section: "var(--space-3xl)",
-    control: "var(--control-md)",
-    radius: "var(--curve-medium)",
-  }),
-  rule(":root[data-density=compact]", {
-    gap: "var(--space-md)",
-    section: "var(--space-2xl)",
-    control: "var(--control-sm)",
-  }),
-  rule(":root[data-density=relaxed]", {
-    gap: "var(--space-xl)",
-    section: "var(--space-4xl)",
-    control: "var(--control-lg)",
-  }),
-  rule(":root[data-corners=square]", { radius: "var(--curve-none)" }),
-  rule(":root[data-corners=round]", { radius: "var(--curve-large)" }),
-  rule(":root[data-size=small]", { "type-scale": "93.75%" }),
-  rule(":root[data-size=large]", { "type-scale": "112.5%" }),
+  rule(":root", roles),
+  ...overrides.map(([key, value, values]) =>
+    rule(":root[data-" + key + "=" + value + "]", values),
+  ),
 ].join("");

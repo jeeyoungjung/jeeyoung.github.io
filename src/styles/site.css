@@ -93,7 +93,7 @@ h3 {
   font-size: 1.45rem;
 }
 .wrap {
-  width: min(87%, 1320px);
+  width: min(87%, var(--page-width));
   margin-inline: auto;
 }
 .skip {
@@ -156,7 +156,7 @@ nav {
 .navlink[aria-current]:after {
   scale: 1;
 }
-#theme {
+:is(#theme, .icon-button) {
   width: var(--control);
   height: var(--control);
   border: var(--divider);
@@ -167,7 +167,7 @@ nav {
     rotate 0.45s,
     background 0.3s;
 }
-#theme:hover {
+:is(#theme, .icon-button):hover {
   background: var(--surface);
 }
 html:not([data-theme="dark"]) #theme svg:first-child,
@@ -220,8 +220,8 @@ html[data-theme="dark"] #theme svg:last-child {
 .button {
   padding: 0 22px;
   border-radius: var(--button-radius);
-  background: var(--action);
-  color: var(--on-action);
+  background: var(--button-bg);
+  color: var(--button-fg);
 }
 .button:hover {
   translate: 0 -2px;
@@ -267,7 +267,7 @@ html[data-theme="dark"] #theme svg:last-child {
 }
 @media (max-width: 760px) {
   .wrap {
-    width: calc(100% - 40px);
+    width: calc(100% - 2 * var(--layout-gutter));
   }
   nav {
     height: 68px;
@@ -398,11 +398,11 @@ details a {
   max-height: 64vh;
   object-fit: contain;
 }
-.case details {
+:is(.case, .demo) details {
   padding-block: var(--gap);
   border-bottom: var(--divider);
 }
-.case summary {
+:is(.case, .demo) summary {
   cursor: pointer;
   font-weight: 550;
 }
@@ -504,4 +504,48 @@ details a {
   nav {
     gap: 9px;
   }
+}
+.button.secondary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.button.secondary:hover {
+  background: var(--muted);
+}
+.button:disabled {
+  background: var(--line);
+  color: var(--ink);
+  cursor: not-allowed;
+  translate: none;
+}
+.field {
+  background: var(--field-bg);
+  color: var(--field-fg);
+  border: 1px solid var(--muted);
+  border-radius: var(--segment-radius);
+  padding: var(--space-sm) var(--space-base);
+  min-height: var(--control);
+  max-width: 100%;
+  min-width: 0;
+}
+.hint {
+  position: relative;
+  display: inline-flex;
+}
+.hint [role="tooltip"] {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border-radius: var(--segment-radius);
+  background: var(--tooltip-bg);
+  color: var(--tooltip-fg);
+  font-size: var(--size-caption);
+  white-space: nowrap;
+  visibility: hidden;
+}
+.hint:is(:hover, :focus-within):not([data-dismissed]) [role="tooltip"] {
+  visibility: visible;
 }

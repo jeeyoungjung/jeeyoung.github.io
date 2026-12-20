@@ -119,3 +119,61 @@ test("Narrow navigation and retired settings", async ({ page }) => {
     .analyze();
   expect(scan.violations.map((v) => v.id)).toEqual([]);
 });
+test("Lab panels, keyboard controls and shared media", async ({ page }) => {
+  await page.goto("lab/#tokens");
+  const tab = (name: string) => page.getByRole("tab", { name, exact: true });
+  await expect(tab("Tokens")).toHaveAttribute("aria-selected", "true");
+  const search = page.getByRole("searchbox", { name: "Search tokens" });
+  await search.fill("--button-bg");
+  await expect(page.locator(".token-row")).toHaveCount(1);
+  await expect(page.locator(".token-row")).toContainText("var(--action)");
+  await tab("Tokens").press("ArrowRight");
+  await expect(tab("Themes")).toBeFocused();
+  await page.getByRole("button", { name: "Apply dark theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await tab("Components").click();
+  await page.getByRole("button", { name: "Change theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#tip")).toBeHidden();
+  await page.locator("#filters select").selectOption("List");
+  await expect(page.locator("#results")).toHaveClass(/list/);
+  await page.locator("#filters input[type=search]").fill("webex");
+  await expect(page.locator("#results .project:visible")).toHaveCount(1);
+  await page.getByRole("checkbox", { name: "C3 AI only" }).check();
+  await expect(page.locator("#matches")).toContainText("No matches");
+  await page.locator("#viewer-demo").press("Enter");
+  await expect(page.locator("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#viewer-demo")).toBeFocused();
+  await tab("Components").press("End");
+  await expect(tab("Accessibility")).toBeFocused();
+  await expect(page.locator(".reference:visible .ratio")).toHaveCount(10);
+  await expect(page.locator(".reference:visible")).not.toContainText("Review");
+});
+test("Lab panels at narrow width", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("lab/");
+  await page.locator("astro-island:not([ssr])").waitFor();
+  await page.getByText("Large", { exact: true }).click();
+  await page.getByText("Loose", { exact: true }).click();
+  for (const tab of await page.getByRole("tab").all()) {
+    await tab.click();
+    const name = await tab.innerText();
+    expect
+      .soft(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        name,
+      )
+      .toBe(320);
+    const scan = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect
+      .soft(
+        scan.violations.map((v) => [v.id, v.nodes[0].target]),
+        name,
+      )
+      .toEqual([]);
+  }
+});
