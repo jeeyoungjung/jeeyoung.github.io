@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My journey from IC to design system manager — Jeeyoung Jung</title>
+    <meta
+      name="description"
+      content="Transitioning from an IC to a manager felt like moving from being a solo performer to orchestrating an entire symphony. Over the past three years, I’ve naviga"
+    />
+
+    <link rel="stylesheet" href="../../site.css" />
+    <script defer src="../../site.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../writing/">← Writing</a
+      ><button id="theme" aria-label="Toggle theme">☾</button>
+    </nav>
+    <main class="article">
+      <div class="meta"><p>December 2021 • Article • C3 AI</p></div>
+      <h1>My journey from IC to design system manager</h1>
+      <img
+        loading="lazy"
+        src="../../assets/nYNJe3DKGzfvmjfEvvW03yLwJSU.png"
+        width="2048"
+        height="2048"
+        alt="My journey from IC to design system manager"
+      />
+      <p>
+        Transitioning from an IC to a manager felt like moving from being a solo
+        performer to orchestrating an entire symphony. Over the past three
+        years, I’ve navigated complex challenges, balanced competing priorities,
+        and learned to lead both projects and people. In this reflection, I want
+        to share the lessons, strategies, and key wins that have shaped my
+        experience managing design systems.
+      </p>
+      <p>
+        Before I dive into my experience, let me provide some context on what
+        makes our design system unique and the challenges we faced in building
+        it.
+      </p>
+      <h3>Understanding the unique challenges at C3 AI</h3>
+      <p>
+        Taking on the challenge of managing the design system at C3 AI, I
+        quickly realized it wasn’t a standard design system. There were three
+        major hurdles to overcome:
+      </p>
+      <ul>
+        <li>
+          <strong>Complex component configuration</strong>: Our platform
+          supported low-code and no-code components, configured through a type
+          system that required precise definitions. Every component had to align
+          with multiple layers of configurations, making implementation far more
+          complex than a typical presentational component library.
+        </li>
+        <li>
+          <strong>Managing multiple versions and on-premise clients</strong>:
+          Unlike many SaaS companies, we supported multiple versions of our
+          platform, each requiring design documentation that reflected unique
+          setups. Even our Figma library had to account for these variations,
+          making version control a significant challenge.
+        </li>
+        <li>
+          <strong
+            >Service-oriented products with shifting priorities based on
+            customer requests:</strong
+          >
+          Because our products were highly customizable for different
+          industries, client needs often dictated roadmap shifts. This required
+          a high level of agility to balance immediate demands with long-term
+          goals.
+        </li>
+      </ul>
+      <h2>Bringing order to the chaos</h2>
+      <p>
+        When I stepped into the role, the design system was
+        disjointed—misaligned components, discrepancies between Figma and code,
+        missing documentation, and no clear strategic plan. Designers and
+        engineers worked in silos, leading to inefficiencies and wasted effort.
+      </p>
+      <p>
+        The first priority was to bring structure to the system and ensure
+        consistency. Instead of jumping straight to an idealized version, I
+        focused on understanding what we already had. Working closely with
+        designers and engineers, we documented the existing Figma library to
+        align with the latest code implementation.
+      </p>
+      <p>
+        To restore the design system in the shortest possible time, we needed to
+        ensure that other product designers did not create UI that was
+        misaligned with the system. I discussed this with the head of product
+        management and proposed a short-term effort to overhaul the entire
+        component library. We decided paused all product design work to
+        meticulously review implemented components and rebuild the UI library
+        from the ground up. We distributed tasks among seven product designers
+        and worked diligently to create uniform component documentation within a
+        short timeframe.
+      </p>
+      <p>
+        <strong>Results</strong>: In two months, we documented 32 key
+        components, mapping them to the current implementation. This
+        significantly reduced errors and misalignment. More importantly, it
+        established a foundation for scalable and maintainable improvements
+        moving forward.
+      </p>
+      <h2>Bridging the gap between designers and developers</h2>
+      <p>
+        For the first year, it often felt like designers and developers spoke
+        different languages, leading to misalignment and delays. Engineers were
+        primarily focused on functionality, while designers concentrated on the
+        specific details, which created a gap in understanding and expectations.
+        To bridge this gap, we set up joint workshops and design reviews
+        involving both teams, much like cooking classes where everyone learned
+        together step by step.
+      </p>
+      <p>
+        For example, developers needed to learn how to use design tools like Dev
+        Mode, while designers learned how engineers read the specs and which
+        information is valuable based on their workflow, rather than expecting
+        every design spec to be implemented without proper communication. We
+        documented how component configurations work, including specific
+        examples of design token usage, visual and interaction guidelines, and
+        provided interactive demos so engineers could easily reference and
+        verify during testing.
+      </p>
+      <p>
+        Often, after completing the design specs, the design team would lose
+        focus on the implementation process due to other competing priorities.
+        To address this, whenever designers created new components or enhanced
+        existing ones, we created support tickets to ensure they were involved
+        throughout the implementation process—from initial development to PR
+        reviews.
+      </p>
+      <p>
+        I hold regular retrospective meetings with the entire team to discuss
+        process challenges, celebrate successes, and find ways to improve team
+        dynamics. These retrospectives encourage honest input and empower team
+        members to share their ideas for improvement, rather than relying solely
+        on the manager to lead the efforts.
+      </p>
+      <p>
+        <strong>Results</strong>: We minimized misunderstandings and reduced
+        rework by establishing a shared language and tools. This fostered mutual
+        respect and understanding, improved cross-team communication, reduced
+        technical debt, and accelerated component rollouts. Ultimately, this led
+        to stronger cohesion between design and development.
+      </p>
+      <h2>Team growth didn&#x27;t come naturally</h2>
+      <p>
+        When I first joined C3 AI, the company aimed to expand the design
+        system, but there wasn&#x27;t much focus on the broader process. There
+        was high demand from various product teams, but no clear prioritization
+        of tasks. In a results-driven environment, the loudest voices—usually
+        PMs or specific teams—dictated which tasks took precedence, often
+        leaving the design system team in a secondary support role. How could we
+        grow and establish a more mature and structured team?
+      </p>
+      <p>
+        Rather than waiting for a dedicated PM for the design system team, I
+        took on the role myself. I help to managed both design and engineering
+        scrum teams, held bi-weekly meetings with other PMs to collaboratively
+        prioritize tasks, assess available resources, and triage tickets based
+        on impact.
+      </p>
+      <p>
+        Additionally, I had quarterly meetings with GMs and VPs to present our
+        progress and gather feedback on upcoming goals. All of this was done
+        while balancing my responsibilities as both a hands-on designer and
+        managing the product team, which naturally made everyone realize the
+        need for dedicated roles.
+      </p>
+      <p>
+        <strong>Results:</strong> Eight months later, the company approved
+        expanding the team. What started as a one-person effort grew into a
+        six-person team, including designers, a PM, and a design technologist.
+        The design system transitioned from a side project to a core function
+        within the company.
+      </p>
+      <h2>Staying adaptable in a fast-changing environment</h2>
+      <p>
+        When I started documenting quarterly planning, I wanted to create a
+        detailed master plan. Initially, I didn&#x27;t fully understand how to
+        allocate resources for risk management. As a manager, I wanted to show
+        stakeholders that we could achieve everything planned and take on
+        challenging tasks with a &quot;we can make it&quot; mindset. I felt that
+        if we failed to execute the plan, it would be a complete failure.
+      </p>
+      <p>
+        However, being a service-driven company, we had to be ready to change
+        direction quickly based on client needs. A major client request for a
+        feature enhancement tested our adaptability.
+      </p>
+      <p>
+        For instance, one client requested a critical functional feature for a
+        time series line chart. This required our designer to spend three weeks
+        understanding the requirements, documenting a proposal, validating it,
+        and creating the design specifications. Additionally, the designer
+        supported the engineer throughout the implementation process. Our
+        engineer dedicated five weeks to updating the current component
+        configuration and implementing new features. As a result, I had to
+        adjust our roadmap, reshuffle priorities, and communicate these changes
+        to stakeholders.
+      </p>
+      <p>
+        This experience highlighted the importance of flexibility—balancing
+        immediate client demands with long-term goals. Despite shifting
+        priorities, we demonstrated adaptability by delivering the requested
+        feature on time. This strengthened client trust and showcased our
+        team&#x27;s resilience and flexibility in meeting changing needs.
+      </p>
+      <p>
+        <strong>Results</strong>: Our design system team maintained a long-term
+        commitment while successfully delivering an ad-hoc feature based on
+        business needs. This outcome helped stakeholders understand our
+        capabilities and the value we provide. I managed to maintain team
+        morale, demonstrating our ability to adapt to unexpected challenges and
+        balance competing demands effectively.
+      </p>
+      <h2>Final thoughts</h2>
+      <p>
+        Being a manager isn’t just about overseeing projects—it’s about
+        empowering people, fostering collaboration, and guiding teams through
+        uncertainty.
+      </p>
+      <p>
+        The biggest lesson I’ve learned? Perspective. As an IC, I focused on
+        execution as a high-performer, but as a manager, I had to think
+        holistically—aligning our efforts with business goals and ensuring that
+        each team member had the support they needed. The challenges I’ve faced
+        have given me a new appreciation for leadership, and even if I return to
+        an IC role in the future, I know I’ll be more proactive in supporting my
+        team’s success.
+      </p>
+    </main>
+  </body>
+</html>

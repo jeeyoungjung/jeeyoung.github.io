@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Designing an accessible color palette for data visualization — Jeeyoung
+      Jung
+    </title>
+    <meta
+      name="description"
+      content="At Cisco Webex, our design philosophy is rooted in accessibility, vibrancy, and personalization, ensuring a modern and intuitive visual system that enhances c"
+    />
+
+    <link rel="stylesheet" href="../../site.css" />
+    <script defer src="../../site.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="../../writing/">← Writing</a
+      ><button id="theme" aria-label="Toggle theme">☾</button>
+    </nav>
+    <main class="article">
+      <div class="meta"><p>November 2020 • Article • Webex</p></div>
+      <h1>Designing an accessible color palette for data visualization</h1>
+      <img
+        loading="lazy"
+        src="../../assets/TKXBsBGddawZMSxr2A50QZhDhjg.png"
+        width="1920"
+        height="1080"
+        alt="Designing an accessible color palette for data visualization "
+      />
+      <p>Momentum CH Color Palettes</p>
+      <p><strong>Summary</strong></p>
+      <p>
+        The Webex Control Hub team needed a better color system for data
+        visualization that was accessible and visually appealing.
+      </p>
+      <ul>
+        <li>
+          We <strong>researched competitors</strong>, tested
+          <strong>multiple color palettes</strong>, and
+          <strong>conducted three rounds of user testing</strong> with
+          color-blind users.
+        </li>
+        <li>
+          The <strong>final color palette improved accessibility</strong>, with
+          a <strong>90%+ success rate</strong> in tests, outperforming
+          competitors.
+        </li>
+        <li>
+          Our work <strong>won the SF Design Award in 2021</strong> and set a
+          <strong>new standard for accessible data visualization</strong> in
+          Webex.
+        </li>
+      </ul>
+      <h2>Introduction</h2>
+      <p>
+        At Cisco Webex, our design philosophy is rooted in accessibility,
+        vibrancy, and personalization, ensuring a modern and intuitive visual
+        system that enhances collaboration without overwhelming users. When the
+        <strong>Webex Control Hub</strong> team approached us to
+        <strong>redefine the data visualization color palette</strong>, I faced
+        an exciting challenge: how do we improve accessibility while meeting
+        stakeholder requests for a more visually appealing UI that competes with
+        industry standards?
+      </p>
+      <p>
+        As a design lead, I collaborated with the Webex Control Hub team through
+        rigorous <strong>user testing, research, and iteration</strong> to
+        develop a
+        <strong>highly accessible, aesthetically refined color palette</strong
+        >—one that outperformed competitors.
+      </p>
+      <h3>Outcome (What’s included?)</h3>
+      <ul>
+        <li>
+          <strong>Qualitative (category) colors</strong>: Demonstrate
+          categorical differences in qualitative data with these color schemes
+          that use distinct hues.
+        </li>
+        <li>
+          <strong>Status (health) colors</strong>: Indicate standard value
+          states (such as good, bad, or warning). Each color maintains the same
+          basic meaning in all contexts.
+        </li>
+        <li>
+          <strong>Sequential (grouped) colors</strong>: Variations in lightness
+          make these schemes ideal for mapping orderable or numeric data that
+          progress from low to high, using colors that range from light to dark
+          (or vice versa).
+        </li>
+        <li>
+          <strong>Diverging (sorted) colors</strong>: Highlight values above and
+          below an interesting midpoint in quantitative data with these schemes.
+          The middle color is assigned to the critical value, with two
+          sequential palettes at either end assigned to values above or below.
+        </li>
+      </ul>
+      <img
+        loading="lazy"
+        src="../../assets/53chbe0mloK1cy620L81wwdwM.png"
+        width="1920"
+        height="1080"
+        alt="Outcome (What’s included?)"
+      />
+      <p>Webex Control Hub&#x27;s Data Visualization</p>
+      <h2>The challenge</h2>
+      <h3>Accessibility for color-blind users.</h3>
+      <p>
+        Normal vision means you have normal photopigments, or color-detecting
+        molecules, that allow you to see a full range of colors. Color
+        blindness, or color deficiency, occurs when your photopigments are
+        abnormal, limiting and distorting your color perception.
+      </p>
+      <p>
+        There are three main types of color blindness—take the test to find out
+        if you might be affected.
+      </p>
+      <p>
+        <a href="https://apps.apple.com/us/app/sim-daltonism/id693112260?mt=12"
+          >Sim Daltonism</a
+        >
+        is a software tool that displays filtered colors based on various types
+        of color blindness. It is certainly a useful and helpful tool for
+        verifying colors for accessibility. However, it is unclear how
+        accurately this tool represents the full range of color perception
+        experienced by individuals with color blindness.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/HCtKr580jpk0AwDU3ah9ABOvA.png"
+        width="1920"
+        height="1000"
+        alt="Accessibility for color-blind users."
+      />
+      <p>Example of Apple&#x27;s stacked bar chart in color blindness modes</p>
+      <p>
+        We focused on ensuring that all users, including those with visual
+        impairments, could accurately interpret data visualizations. This
+        involved selecting high-contrast color schemes and avoiding combinations
+        that could be easily confused.
+      </p>
+      <h3>Aesthetically appeal</h3>
+      <p>
+        One stakeholder advocated for adopting AppDynamics&#x27; color palettes,
+        which emphasized a more visually appealing UI. We balanced this request
+        with accessibility needs to ensure a polished yet functional design.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/ekFCr70RnC8uMpVRjEdOOQhLs.png"
+        width="2672"
+        height="1845"
+        alt="Aesthetically appeal"
+      />
+      <p>AppDynamic&#x27;s data visualization color palette</p>
+      <p>
+        Effective data visualization requires clear distinctions between
+        qualitative color values, which means carefully selecting hues,
+        saturation levels, and contrast to prevent ambiguity and maintain
+        readability.
+      </p>
+      <p>
+        However, adding delightfulness to the equation of an accessible product
+        makes it harder to find a clear answer. We often receive such requests.
+        There is a Korean proverb:
+        <em>What looks good also tastes good.</em> Another saying goes:
+        <em>Bitter taste is good for your health.</em>
+      </p>
+      <p>
+        When creating a product, should we focus on making something that is
+        &quot;healthy&quot; for users, or should we prioritize something that is
+        visually appealing and enjoyable? Or is there a way to achieve both?
+      </p>
+      <p>
+        Can we create a visually appealing UI while enhancing user
+        accessibility?
+      </p>
+      <p>We embarked on a short journey to find the answer.</p>
+      <h2>Approach</h2>
+      <h3>1. Research &amp; competitive analysis</h3>
+      <p>
+        I studied leading design systems (IBM, SAP, Facebook, AppDynamics) to
+        understand how they balance contrast, accessibility, and visual
+        aesthetics. Additionally, we reviewed research papers to explore better
+        ways to deliver a systematic color system across different charting
+        experiences, including sequential, qualitative, and diverging scenarios.
+      </p>
+      <p>
+        The examples illustrate two different approaches. AppDynamics chooses a
+        lighter pastel color palette, which is easier to view in light mode. On
+        the other hand, IBM prioritizes accessibility (a11y).
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/z9xWfdImFcympFBTCjaIJosg.png"
+        width="1920"
+        height="1000"
+        alt="1. Research &amp; competitive analysis"
+      />
+      <p>AppDynamic&#x27;s data visualization color palette</p>
+      <p>
+        When you look at the color contrast chart below, you can see the two
+        different approaches.
+      </p>
+      <ul>
+        <li>
+          <strong>IBM</strong> follows a clear pattern to ensure that all chart
+          colors meet a contrast ratio of 3.0, complying with accessibility
+          requirements.
+        </li>
+        <li>
+          <strong>AppDynamics</strong> uses a brighter color range with lower
+          saturation, often falling below the 3.0 color contrast ratio.
+        </li>
+      </ul>
+      <p>
+        However, does this approach effectively differentiate qualitative colors
+        for human perception? Which direction actually improves accessibility?
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/L56XPhE2kwlqrhAan5QdnASVF0.png"
+        width="1920"
+        height="1080"
+        alt="1. Research &amp; competitive analysis"
+      />
+      <p>Color density chart (AppDynamics vs. Carbon Design System)</p>
+      <p>
+        Secondly, I also tried to determine the ideal number of qualitative
+        values that can be effectively displayed in a chart. When gathering
+        requirements from the product team, we often heard radical requests,
+        such as using 100 different categorical colors in a single chart.
+      </p>
+      <p>
+        To address this, I found a<a
+          href="https://hub.jhu.edu/2015/06/02/color-perception-research/"
+        >
+          research article </a
+        >on how humans perceive color. I began with a strong assumption:
+        <em
+          >Users who need more than seven colors may struggle to distinguish
+          different categories within a single chart.</em
+        >
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/SYGYrTXBFd5OAI69NMVMuJmAi3w.png"
+        width="1920"
+        height="985"
+        alt="1. Research &amp; competitive analysis"
+      />
+      <p>
+        The brain processes and stores color information through a complex
+        interaction between the eyes, visual cortex, and memory-related
+        structures.
+      </p>
+      <p>
+        Based on this hypothesis, we decided to use a defined set of qualitative
+        colors:
+      </p>
+      <ul>
+        <li>
+          Each qualitative color set is limited to a maximum of seven colors,
+          with multiple sets of qualitative color palettes available.
+        </li>
+        <li>
+          If the product team must use more than seven colors, they can combine
+          different color sets. While this allows for some differentiation
+          between palettes, it does not guarantee that users will be able to
+          clearly distinguish all colors.
+        </li>
+      </ul>
+      <h3>2. Generating color palette</h3>
+      <p>
+        I read just about every web article on the topic and attended meetups at
+        the time to create a color palette. I put a lot of effort into
+        understanding each company’s approach and tried to identify common
+        patterns.
+      </p>
+      <p>
+        The most important question was: on what principles should the palette
+        be built? While I focused on accessibility (particularly
+        <strong>color contrast</strong>), I also spent a lot of time thinking
+        about whether there was a better way to address
+        <strong>color blindness</strong>.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/A5JA55K9bjhMLBGyTq8oWtKhY.png"
+        width="1920"
+        height="2594"
+        alt="1. Research &amp; competitive analysis"
+      />
+      <h3>3. Initial prototyping &amp; feedback</h3>
+      <p>
+        Now that we have a set of qualitative color palettes, it’s still unclear
+        whether they are truly effective. To validate this, I worked closely
+        with the Control Hub design team to generate multiple color palette
+        variations within their application.
+      </p>
+      <p>
+        I then gathered feedback from the product team to evaluate our approach.
+      </p>
+      <p>
+        The results were disastrous. The first round of feedback was primarily
+        based on personal preferences, making it difficult to reach a consensus.
+        Everyone expressed their thoughts, but it was hard to get exact
+        feedback. There was not enough data to simply improve based on feelings.
+      </p>
+      <p>
+        Our approach might be slightly more accessible, but we are unsure to
+        what extent. Most people don’t have difficulty distinguishing different
+        colors. Instead, their feedback focused more on how the colors felt;
+        whether they were visually appealing or aligned with their personal
+        style.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/MfsMmWh5fWm68tZk4pPS4RhZMg.png"
+        width="3866"
+        height="2734"
+        alt="1. Research &amp; competitive analysis"
+      />
+      <p>Review session for the first draft of the color palettes.</p>
+      <p>
+        We needed more reliable data. While discussing possible solutions with
+        another designer, I received the idea of
+        <strong>&quot;testing our actual users.&quot;</strong> So, we decided to
+        target users with color blindness.
+      </p>
+      <p>
+        Surprisingly, there were quite a few color-blind users around. It&#x27;s
+        said that about 9% of adult men have some degree of color blindness. We
+        eventually reached out to some internal employees who were color blind
+        and asked them directly. Testing with just one or two of them revealed
+        certain limitations they experienced.
+      </p>
+      <p>
+        Then the question arose: could we gather even more data? Suddenly, a
+        sense of ambition took hold.
+      </p>
+      <h2>Iterations (user testing)</h2>
+      <ul>
+        <li>Setting the user testing for visual perception</li>
+      </ul>
+      <p>
+        To address this need, we planned to expand our testing efforts by
+        recruiting participants through the <strong>usertesting.com</strong>.
+        Since the platform allows up to 15 participants per trial, we decided to
+        replicate the test 3-5 times to achieve a significant sample size, with
+        test frequency carefully monitored throughout the process. We targeted
+        people with any level of color vision deficiency or impairment.
+      </p>
+      <p>
+        Participants would be asked to complete a few
+        <strong>color vision test (</strong
+        ><a href="https://www.colorlitelens.com/ishihara-test.html"
+          ><strong>Ishihara Test</strong></a
+        ><strong>)</strong> in addition to self-reporting their condition as
+        part of the screener questions. Our demographic focus was on adults aged
+        18~60.
+      </p>
+      <ul>
+        <li>
+          Recruit users via usertesting.com with 1 screening questions. (Max 15
+          participants per test)
+        </li>
+      </ul>
+      <img
+        loading="lazy"
+        src="../../assets/soDpeFVFEdy77QDxL2IXWLAfo.png"
+        width="1076"
+        height="672"
+        alt="Iterations (user testing)"
+      />
+      <ul>
+        <li>
+          We used 10 color blindness test (<a
+            href="https://www.colorlitelens.com/ishihara-test.html"
+            >Ishihara Test</a
+          >) questions to verify users. After 3 rounds of testing, we screened
+          out one user who answered all 10 questions correctly.
+        </li>
+      </ul>
+      <img
+        loading="lazy"
+        src="../../assets/pMWN0t0BDRR8cXcT01q61kWLwfY.png"
+        width="1472"
+        height="1048"
+        alt="Iterations (user testing)"
+      />
+      <ul>
+        <li>
+          Test starts with 56 questions. (28 Line Charts, 28 Donut Charts / 4
+          set of 7 colors applied)
+        </li>
+      </ul>
+      <img
+        loading="lazy"
+        src="../../assets/GUG866xVPdgjdTjBdfqgooOXrI.png"
+        width="1652"
+        height="1373"
+        alt="Iterations (user testing)"
+      />
+      <img
+        loading="lazy"
+        src="../../assets/zMktK4ebM2HesuJOdI9gcs3K0.png"
+        width="1176"
+        height="688"
+        alt="Iterations (user testing)"
+      />
+      <ul>
+        <li>
+          We tested 30 participants per test round (with 2 test orders via
+          usertesting.com). Over the course of 3 test rounds, we engaged more
+          than 90 participants. The number of valid participants was 31 for the
+          1st round, 30 for the 2nd round, and 29 for the 3rd round.
+        </li>
+      </ul>
+      <ul>
+        <li>First user testing (Review the first draft of color palettes)</li>
+      </ul>
+      <p>
+        After we submitted the user testing request, I took half a day to
+        generate the results. Here are the findings below.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/Wpj7BFYR5OmEgOJLuUr2e1ZyePA.png"
+        width="3032"
+        height="1832"
+        alt="Iterations (user testing)"
+      />
+      <img
+        loading="lazy"
+        src="../../assets/5K8G6Wtpgcpqcf2oTpyXR1Uv4.png"
+        width="2586"
+        height="688"
+        alt="Iterations (user testing)"
+      />
+      <p>
+        <strong>First user testing result</strong> Showing an average success
+        rate (%) and sort by higher number
+      </p>
+      <p>
+        The <strong>average success rate</strong> ranges from
+        <strong>82.00% to 87.50%</strong>, with
+        <strong>Momentum A</strong> performing the best and
+        <strong>Momentum B</strong> the lowest.
+      </p>
+      <p>
+        <strong>Momentum B</strong> has the highest standard error in both chart
+        types, suggesting more inconsistency in how users perceived the colors.
+      </p>
+      <p>
+        The goal is not simply to select the color palette with the highest
+        success rate. Instead, we should investigate why users were confused by
+        certain colors and improve the palette based on the findings.
+      </p>
+      <p>
+        I reviewed the entire raw data and analyzed how users selected the
+        correct colors versus other colors, labeling instances where confusion
+        occurred.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/fiPDzBgmIm8MLsFbBjvHRDAREyM.png"
+        width="3878"
+        height="2209"
+        alt="Iterations (user testing)"
+      />
+      <p>Raw data of first user testing result</p>
+      <p>
+        Based on the study, the examples below show cases where people struggled
+        to distinguish certain color sets. For example, <em>Pink-40</em> and
+        <em>Lime-40</em> had the highest failure rate compared to other colors.
+        I shouldn’t apply the same color contrast value to hues in the red and
+        green range.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/TflBoWx3C2gtqYSzR3lR79Xo.png"
+        width="1920"
+        height="1080"
+        alt="Iterations (user testing)"
+      />
+      <p>Understanding specific failure</p>
+      <p>
+        Additionally, even when there were subtle differences between colors,
+        some users still struggled to perceive them.
+      </p>
+      <p>
+        Based on this study, we gathered plenty of data, but it is not enough. I
+        became curious about how color palettes from other companies would
+        perform in comparison.
+      </p>
+      <ul>
+        <li>
+          Second user testing (Comparing color palettes with competitors&#x27;
+          palettes)
+        </li>
+      </ul>
+      <p>
+        The second user testing followed the same methodology. However, the key
+        difference was that the four color palettes were not our but were
+        created by internal and external competitors.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/2MBEVd5JI9NKYjyUhnq6srY3xI.png"
+        width="1790"
+        height="551"
+        alt="Iterations (user testing)"
+      />
+      <p>
+        Other internal &amp; external companies&#x27; qualitative color palettes
+      </p>
+      <p>
+        Each of these palettes was designed with different approaches and
+        rationales. I was curious to see how they would perform for color-blind
+        users and how their results would compare to the palette we initially
+        created.
+      </p>
+      <div>
+        Of course, other companies provide more than seven colors in their
+        palettes. However, since most companies offer qualitative colors
+        sequentially, I selected only the first seven colors from each palette
+        for testing to ensure a fair comparison.
+      </div>
+      <p>
+        Before reviewing the results, I assumed that IBM’s color palette would
+        naturally rank among the top. However, there was an unexpected twist.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/y25Mig7kWi5TCmGDl80MJj66i24.png"
+        width="3032"
+        height="1832"
+        alt="Iterations (user testing)"
+      />
+      <img
+        loading="lazy"
+        src="../../assets/eAMqbQVOViXXgsji4vti9kpyw.png"
+        width="2586"
+        height="1072"
+        alt="Iterations (user testing)"
+      />
+      <p>
+        <strong>Second user testing result</strong> Showing an average success
+        rate (%) and sort by higher number
+      </p>
+      <p>
+        <strong>IBM</strong>’s palette had the lowest average success rate
+        (<strong>80.20%</strong>) and one of the highest standard errors
+        (<strong>5.14</strong>). This suggests that IBM&#x27;s qualitative color
+        choices might not be as distinguishable as expected, particularly for
+        color-blind users.
+      </p>
+      <p>
+        One possible reason is that IBM’s approach may prioritize contrast
+        ratios based on WCAG guidelines but fail to account for how users
+        perceive categorical differences.
+      </p>
+      <p>
+        <strong>Particle (86.90%)</strong> and
+        <strong>Momentum A (87.50%)</strong> had the highest success rates,
+        indicating that their color differentiation was more effective. These
+        palettes likely have better perceptual contrast and hue variation,
+        making them easier to distinguish.
+      </p>
+      <p>
+        While IBM&#x27;s color palette follows accessibility standards, it may
+        not be the most effective for users who need to differentiate multiple
+        categories quickly. In contrast,
+        <strong>Particle and Momentum A</strong> performed better, likely due to
+        better hue separation and optimized contrast.
+      </p>
+      <p>
+        This study highlights the need to balance
+        <strong>accessibility compliance</strong> with
+        <strong>real-world usability</strong>, ensuring that colors are not only
+        technically compliant but also intuitively distinguishable for diverse
+        users.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/Xa4oVsYYDvgaDWW7GZtMf7A1WM.png"
+        width="1920"
+        height="1080"
+        alt="Iterations (user testing)"
+      />
+      <p>Understanding specific failure from other competitors</p>
+      <p>
+        I start to begin to check the raw data again and understand which colors
+        cause to fail the testing and identify the issue. also with combine the
+        first and second user testing, I start to update the current first draft
+        of color palette with this step in include lighter color (value-30) and
+        try to select more diver color range to avoid the error.
+      </p>
+      <p><strong>Key Observations</strong></p>
+      <ul>
+        <li>
+          High failure rates were observed in certain color pairs, such as
+          <strong
+            >Pink &amp; Plum (Cohesion), Blue &amp; Light Blue (SAP), and Green
+            &amp; Dark Green (IBM)</strong
+          >.
+        </li>
+        <li>
+          Many failures occurred due to
+          <strong>insufficient contrast</strong> or
+          <strong>hue similarities</strong>, making it difficult for users to
+          distinguish between colors.
+        </li>
+      </ul>
+      <img
+        loading="lazy"
+        src="../../assets/TNHfDm2E74hQ6NbQgKTzfAU6BI.png"
+        width="1920"
+        height="1080"
+        alt="Iterations (user testing)"
+      />
+      <p>Raw data of first user testing result</p>
+      <p>
+        After reviewing the raw data again, I analyzed which colors caused
+        failures in testing and identified key issues. By combining insights
+        from the first and second rounds of user testing, I refined the color
+        selection process to improve differentiation and accessibility.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/OZqOMPI5OgpDBhqTlxwn2ACsYDg.png"
+        width="1920"
+        height="1080"
+        alt="Iterations (user testing)"
+      />
+      <p>Refining the color palette based on the user testing results</p>
+      <p>
+        Since <strong>Momentum B</strong> had the lowest success rate, I
+        replaced it with a new palette, <strong>Momentum E</strong>, while also
+        refining the other palettes to address previously identified failure
+        cases.
+      </p>
+      <p>
+        By analyzing both the
+        <strong>first and second user testing results</strong>, I made targeted
+        adjustments to improve color differentiation. Although I cannot
+        guarantee the updated palettes will perform significantly better, I
+        trust that the data-driven refinements will lead to clearer and more
+        distinguishable color sets.
+      </p>
+      <p>
+        Would you like a deeper breakdown of the specific changes made to each
+        palette?
+      </p>
+      <ul>
+        <li>Third user testing</li>
+      </ul>
+      <p>
+        <strong>It’s a moment of truth.</strong> We conducted the third round of
+        user testing using the same methodology as before, comparing the updated
+        color palettes with the previous data to measure improvements in color
+        differentiation and accessibility.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/RpuArf3PD0cILhcEaHh241DYCnE.png"
+        width="3032"
+        height="1832"
+        alt="Iterations (user testing)"
+      />
+      <img
+        loading="lazy"
+        src="../../assets/pcQAa3bdcv3wviAByhmOCbGgPk.png"
+        width="2586"
+        height="1460"
+        alt="Iterations (user testing)"
+      />
+      <p>
+        <strong>Third user testing result</strong> Showing an average success
+        rate (%) and sort by higher number
+      </p>
+      <p>
+        The updated color palettes showed
+        <strong>significant improvements</strong> in average success rates
+        across all tested categories. Below are the key insights from the
+        results:
+      </p>
+      <p><strong>Updated palettes outperformed previous versions</strong></p>
+      <ul>
+        <li>
+          <strong>Momentum D (Updated)</strong> achieved the
+          <strong>highest success rate (93.60%)</strong>, demonstrating
+          substantial improvement over the original Momentum D
+          (<strong>85.00%</strong>).
+        </li>
+        <li>
+          <strong>Momentum C (Updated) (93.35%)</strong> and
+          <strong>Momentum A (Updated) (91.63%)</strong> also performed
+          significantly better than their original versions.
+        </li>
+        <li>
+          <strong>Momentum E (New) (89.90%)</strong>, which replaced the
+          previously lowest-performing <strong>Momentum B (82.00%)</strong>,
+          showed
+          <strong
+            >a meaningful increase in differentiation and success rate</strong
+          >.
+        </li>
+        <li>
+          <strong>Lower standard errors</strong> indicate more consistent
+          differentiation
+        </li>
+        <li>
+          The updated palettes had <strong>lower standard errors</strong>,
+          meaning users had <strong>more consistent success rates</strong> in
+          identifying colors correctly.
+        </li>
+        <li>
+          For example, <strong>Momentum C (Updated)</strong> had a standard
+          error of only <strong>1.11</strong>, significantly lower than other
+          palettes, indicating greater reliability.
+        </li>
+      </ul>
+      <p><strong>Final Analysis &amp; Takeaways</strong></p>
+      <ul>
+        <li>
+          <strong>Refining color differentiation works</strong> – The strategic
+          updates to hues, contrast levels, and categorical separation led to
+          <strong>higher success rates</strong> across the board.
+        </li>
+        <li>
+          <strong>Momentum B was effectively replaced</strong> – The newly
+          designed <strong>Momentum E (New)</strong> performed significantly
+          better, showing that carefully selecting diverse hues improves
+          accessibility.
+        </li>
+        <li>
+          <strong>Competitor palettes still struggle</strong> – IBM and SAP
+          continue to rank lower, reinforcing the need for further refinements
+          in enterprise color systems.
+        </li>
+      </ul>
+      <p>
+        These findings confirm that
+        <strong
+          >data-driven iterations improve usability and accessibility</strong
+        >, leading to more effective color differentiation.
+      </p>
+      <h2>Results</h2>
+      <p>
+        Based on the user testing result, we selected the
+        <strong>top three qualitative</strong> color palettes and categorized
+        them into <strong>primary</strong>, <strong>secondary</strong>, and
+        <strong>tertiary</strong> palettes for structured usage.
+      </p>
+      <ul>
+        <li>
+          Coordinated qualitative and sequential colors to maintain color
+          harmony and consistency across different product interfaces.
+        </li>
+        <li>
+          Expanded flexibility for additional color needs – If a product
+          requires more than seven colors, designers can select from other
+          palettes to maintain usability and accessibility.
+        </li>
+        <li>
+          Defined best practices for qualitative color usage – We recommend
+          using qualitative colors for two or more unrelated data categories,
+          ensuring clear visual differentiation.
+        </li>
+      </ul>
+      <h3>Introducing the new color palette for data viz.</h3>
+      <p>
+        We applied these refined color palettes to Cisco Webex data
+        visualization, ensuring
+        <strong>better accessibility, differentiation, and scalability</strong>
+        in real-world applications. Below are the details of the new color
+        system.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/XLOMkSedhGz0J0CF9r6yB85B9oA.png"
+        width="1696"
+        height="1080"
+        alt="Introducing the new color palette for data viz."
+      />
+      <img
+        loading="lazy"
+        src="../../assets/ILgsb96TBxXtoFtMCeZpsFtEcc.png"
+        width="1696"
+        height="1080"
+        alt="Introducing the new color palette for data viz."
+      />
+      <img
+        loading="lazy"
+        src="../../assets/eyaT8MyKeq99jwmk7ehYfRer0rs.png"
+        width="1696"
+        height="1080"
+        alt="Introducing the new color palette for data viz."
+      />
+      <p>Webex Control Hub&#x27;s Data Visualization</p>
+      <p>
+        I documented design specification for qualitative color palettes. The
+        documentation serves as a reference for designers and developers,
+        providing structured design tokens for implementation.
+      </p>
+      <img
+        loading="lazy"
+        src="../../assets/4Eox13nx3pYNvAMUpsErBZwgZE.png"
+        width="1443"
+        height="1240"
+        alt="Introducing the new color palette for data viz."
+      />
+      <p>Document qualitative color palette spec</p>
+      <h3>Conclusion and what I learn</h3>
+      <p>
+        Do you remember that, originally, one of our stakeholders preferred to
+        choose <strong>AppDynamics&#x27;</strong> color palettes? We shared our
+        research and presented <strong>data proof</strong> new color palette
+        achieved a <strong>higher success rate</strong> for color-blind users.
+        This was a <strong>huge success</strong>, aligning with our goal of
+        making data visualization more accessible. As a result, our solution was
+        <strong>adopted as the new Webex color palette</strong>—a clear and
+        impactful outcome.
+      </p>
+      <p>
+        What started as a small request from the Control Hub team could have
+        been completed in just a week. But our curiosity and commitment to
+        detail pushed us further. Instead of stopping at a quick fix, we dug
+        deeper, refining our approach and making a bigger impact.
+      </p>
+      <p>
+        Before receiving the third round of user testing results, I felt
+        anxious.
+        <em
+          >What if the results were worse? What if our refinements made things
+          more confusing instead of clearer?</em
+        >
+      </p>
+      <p>
+        In the end, our research and testing paid off. This project became a
+        defining moment for the company, proving the power of a thoughtful,
+        data-driven approach to design.
+      </p>
+      <h2>One more thing</h2>
+      <h3>Recognition &amp; Industry Impact</h3>
+      <p>
+        Our discovery and research didn&#x27;t just stay within our team—it made
+        an industry-wide impact. In 2021, our work won the
+        <a
+          href="https://sfdesignweek.org/awards/accessible-colors-for-data-visualization/"
+          >SF Design Week Award for Accessible Colors for Data Visualization</a
+        >.
+      </p>
+      <p>
+        The company proudly shared this achievement on the
+        <a
+          href="https://blog.webex.com/collaboration/video-conferencing/control-hub-wins-the-sf-design-week-award-for-accessible-data-visualization-colors/"
+          >Webex blog, recognizing the importance of accessible data
+          visualization</a
+        >
+        and the role we played in defining a new industry standard.
+      </p>
+    </main>
+  </body>
+</html>

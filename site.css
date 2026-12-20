@@ -1,0 +1,397 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap");
+* {
+  box-sizing: border-box;
+}
+:root {
+  --paper: #fbfaf9;
+  --ink: #47413d;
+  --muted: #615953;
+  --line: #c2bab4;
+  scroll-padding-top: 84px;
+}
+[data-theme="dark"] {
+  --paper: #262221;
+  --ink: #e0d1c8;
+  --muted: #a1948c;
+  --line: #3b3734;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 14px/1.8 system-ui,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+nav {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 8px 8px 24px;
+  z-index: 10;
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: blur(5px);
+  font-size: 16px;
+  font-weight: 500;
+  transition: transform 0.35s;
+}
+nav.away:not(:focus-within) {
+  transform: translateY(-105%);
+}
+nav a {
+  text-decoration: none;
+}
+nav a:first-child {
+  margin-right: auto;
+  font-weight: 700;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+#theme {
+  font: 26px/1 Arial;
+  width: 48px;
+  height: 48px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+a:hover,
+button:hover {
+  opacity: 0.7;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: Satoshi, Arial, sans-serif;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 34px;
+}
+h2 {
+  font-size: 24px;
+}
+h3 {
+  font-size: 20px;
+}
+h4 {
+  font-size: 16px;
+  line-height: 1.4;
+}
+h2,
+h3,
+h4 {
+  font-weight: 700;
+}
+li + li {
+  margin-top: 10px;
+}
+img,
+iframe {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+[hidden] {
+  display: none;
+}
+iframe {
+  aspect-ratio: 1.55;
+}
+.home {
+  padding: 80px 80px 120px;
+  max-width: 1960px;
+  margin: auto;
+}
+.intro {
+  min-height: 75vh;
+  max-width: 680px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  font:
+    500 24px/1.3 Satoshi,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.jump {
+  display: block;
+  text-align: center;
+  margin: 80px auto;
+  width: max-content;
+  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 2.13fr);
+  gap: 40px;
+  padding-block: 48px;
+}
+.company {
+  padding-top: 80px;
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+}
+.side > * + * {
+  margin-top: 10px;
+}
+.side {
+  align-self: start;
+  position: sticky;
+  top: 84px;
+}
+.body,
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.body h4:not(:first-child) {
+  margin-top: 10px;
+}
+.body h4 + * {
+  margin-top: -16px;
+}
+.body > figure,
+.body > iframe,
+.body > img {
+  margin-top: 12px;
+}
+.meta,
+.side p,
+.entry small {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.article {
+  max-width: 728px;
+  padding: 128px 24px;
+  margin: auto;
+}
+.article h2 {
+  margin-top: 48px;
+}
+.article h3,
+.article h4,
+.article img {
+  margin-top: 16px;
+}
+.article img.portrait {
+  width: 112px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.entry {
+  display: grid;
+  gap: 6px;
+  position: relative;
+  padding: 24px 36px 24px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.entry:after {
+  content: "↗";
+  position: absolute;
+  right: 4px;
+  top: 26px;
+}
+.gallery,
+.compare {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gallery img {
+  height: 100%;
+  object-fit: contain;
+}
+.gallery > button,
+.dots {
+  position: absolute;
+  background: #0005;
+  color: white;
+  border-radius: 30px;
+}
+.gallery > button {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+.prev {
+  left: 12px;
+}
+.next {
+  right: 12px;
+}
+.dots {
+  display: flex;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+}
+.dots button {
+  border: 5px solid transparent;
+  background: white;
+  background-clip: padding-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.dots button[aria-current="true"] {
+  opacity: 1;
+}
+.compare {
+  --split: 50%;
+}
+.compare img + img,
+.compare input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+.compare img + img {
+  clip-path: inset(0 0 0 var(--split));
+}
+.compare input {
+  opacity: 0;
+  cursor: ew-resize;
+}
+.compare:focus-within {
+  outline: 3px solid currentColor;
+}
+.compare:before,
+.compare:after {
+  position: absolute;
+  left: var(--split);
+  z-index: 1;
+  pointer-events: none;
+  background: #fff;
+}
+.compare:before {
+  content: "";
+  height: 100%;
+  width: 2px;
+}
+.compare:after {
+  content: "↔";
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  border-radius: 50%;
+  width: 40px;
+  line-height: 40px;
+  color: #333;
+}
+@media (max-width: 1000px) {
+  .home {
+    padding: 72px 36px;
+  }
+  .row {
+    gap: 24px;
+    grid-template-columns: 1fr 2fr;
+  }
+}
+@media (max-width: 720px) {
+  body {
+    font-size: 14px;
+  }
+  nav {
+    gap: 14px;
+    font-size: 14px;
+    padding: 8px 8px 8px 16px;
+  }
+  #theme {
+    width: 32px;
+  }
+  .home {
+    padding: 64px 20px;
+  }
+  .intro {
+    font-size: 21px;
+    min-height: 69svh;
+  }
+  .jump {
+    margin: 44px auto;
+  }
+  .row {
+    display: flex;
+    flex-direction: column;
+    padding-block: 32px;
+  }
+  .side {
+    position: static;
+  }
+  .article {
+    padding: 98px 20px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .body,
+  .article {
+    gap: 20px;
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    gap: 9px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav {
+    transition: none;
+  }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
