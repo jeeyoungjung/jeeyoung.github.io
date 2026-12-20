@@ -4,7 +4,7 @@ The static introduction and large project cards give visitors a clear starting p
 
 ## Completed
 
-Removed the shared navigation border in [site.css](../src/styles/site.css). Bold text marks the current page. The footer contains social links and a return to top link.
+Removed the shared navigation border in [site.css](../src/styles/site.css). A slightly heavier label marks the current page. The footer contains social links and a return to top link.
 
 ## First priority
 

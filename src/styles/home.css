@@ -15,7 +15,7 @@
 .hero :is(h1, h3) {
   font-size: var(--size-display);
   font-weight: var(--weight-medium);
-  letter-spacing: -0.065em;
+  letter-spacing: -0.055em;
   line-height: 1.06;
   text-wrap: balance;
 }

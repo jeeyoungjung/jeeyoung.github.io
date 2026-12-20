@@ -78,7 +78,7 @@ export default function SettingsPanel({
         <div className="specimen">
           <div className="poster-title">
             <strong>Inter Variable</strong>
-            <code>400 – 640</code>
+            <code>{tokens.weight.book} – {tokens.weight.bold}</code>
           </div>
           <svg
             viewBox="0 0 500 210"
@@ -95,7 +95,7 @@ export default function SettingsPanel({
               x="240"
               y="180"
               fontSize="204"
-              fontWeight="500"
+              fontWeight={tokens.weight.medium}
               letterSpacing="-16"
               textAnchor="middle"
               fill="currentColor"

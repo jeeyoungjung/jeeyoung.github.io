@@ -88,6 +88,13 @@ h4 {
   font-weight: var(--weight-heading);
   text-wrap: balance;
 }
+strong,
+b {
+  font-weight: var(--weight-bold);
+}
+:is(h1, h2, h3, h4) strong {
+  font-weight: inherit;
+}
 h1 {
   font-size: var(--size-title);
 }
@@ -255,7 +262,7 @@ html[data-theme="dark"] #theme svg:last-child {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  font: 520 var(--size-label)/1.4 var(--sans);
+  font: var(--weight-medium) var(--size-label)/1.4 var(--sans);
   min-height: calc(var(--control) + 6px);
 }
 .button {
@@ -431,7 +438,7 @@ details a {
 }
 :is(.case, .demo) summary {
   cursor: pointer;
-  font-weight: 550;
+  font-weight: var(--weight-heading);
 }
 .case .row {
   display: grid;

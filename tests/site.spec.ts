@@ -35,6 +35,8 @@ test("Navigation, theme persistence and inspector", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText(
     "As AI reshapes interfaces, what should design systems keep consistent?",
   );
+  await expect(page.locator(".hero h1")).toHaveCSS("font-weight", "450");
+  await expect(page.locator("#work h2")).toHaveCSS("font-weight", "500");
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(
     page.locator(':is(#work, .more-work) a[href*="/work/"]'),
@@ -228,7 +230,7 @@ for (const width of [320, 1440]) {
         await expect(nav.locator("[aria-current]")).toHaveText(name);
         await expect(nav.locator("[aria-current]")).toHaveCSS(
           "font-weight",
-          "640",
+          "560",
         );
         await expect(
           nav.locator(".navlink:not([aria-current])").first(),

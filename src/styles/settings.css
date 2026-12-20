@@ -129,7 +129,7 @@ legend {
   border-bottom: var(--divider);
 }
 .tabs button {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--muted);
   padding: 14px 0;
   border-bottom: 3px solid transparent;
@@ -178,7 +178,7 @@ legend {
 .poster-title strong {
   font-size: 1.2rem;
   letter-spacing: -0.04em;
-  font-weight: 560;
+  font-weight: var(--weight-heading);
 }
 .specimen svg {
   display: block;
