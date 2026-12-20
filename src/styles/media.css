@@ -149,7 +149,8 @@
   color: white;
   padding: 6px 12px;
   border-radius: 30px;
-  font: 500 13px/1.5 system-ui;
+  font: 500 13px/1.5 var(--sans);
+  font-stretch: var(--type-width);
   text-decoration: none;
 }
 .video button {

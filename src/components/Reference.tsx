@@ -56,8 +56,8 @@ export function Foundations({ icons }: { icons: ReactNode }) {
       <section>
         <h2>Type</h2>
         <p>
-          Inter carries headings and body copy. Geist Mono distinguishes values
-          and labels.
+          Headings, body copy and controls use Futuriora at {tokens.type.width}{" "}
+          width. Geist Mono distinguishes values and labels.
         </p>
         {entries(tokens.font).map(([k, v]) => (
           <div key={k} className="scale">
@@ -79,7 +79,12 @@ export function Foundations({ icons }: { icons: ReactNode }) {
               <span
                 style={{
                   fontSize: value,
-                  letterSpacing: "-.04em",
+                  letterSpacing:
+                    name === "display"
+                      ? "var(--type-tracking-display)"
+                      : name === "heading" || name === "title"
+                        ? "var(--type-tracking-heading)"
+                        : "normal",
                   lineHeight: 1.12,
                 }}
               >
