@@ -251,7 +251,7 @@ html[data-theme="dark"] #theme svg:last-child {
 }
 .heading {
   justify-content: space-between;
-  margin-bottom: var(--gap);
+  margin-bottom: var(--heading-gap);
 }
 
 .button,
@@ -288,13 +288,20 @@ html[data-theme="dark"] #theme svg:last-child {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-block: var(--gap);
-  font-size: 1.25rem;
+  min-height: 44px;
+  font-size: var(--size-entry);
+  line-height: var(--leading-compact);
   letter-spacing: -0.035em;
+}
+.entry > div {
+  text-wrap: balance;
+}
+.entry + .entry {
+  margin-top: var(--row-gap);
 }
 .entry small {
   display: block;
-  margin-top: 6px;
+  margin-top: var(--space-xs);
 }
 .entry svg {
   transition: translate 0.3s;
@@ -323,9 +330,6 @@ html[data-theme="dark"] #theme svg:last-child {
   }
   .heading {
     gap: var(--space-sm);
-  }
-  .heading h2 {
-    font-size: 1.5rem;
   }
 }
 @media (max-width: 360px) {
@@ -359,13 +363,13 @@ html[data-theme="dark"] #theme svg:last-child {
   font-size: clamp(2.1rem, 4vw, 3.4rem);
 }
 .article :is(h2, h3, h4) {
-  margin-top: calc(var(--section) * 0.65);
+  margin-top: var(--section);
 }
 .article :is(h2, h3) + :is(h3, h4) {
   margin-top: var(--space-md);
 }
 .article h2 {
-  font-size: 1.9rem;
+  font-size: clamp(1.65rem, 3vw, 1.9rem);
 }
 .article > * + *,
 .summary > * + *,
@@ -441,15 +445,18 @@ details a {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
   gap: 5%;
-  margin-block: calc(var(--section) * 0.75);
+  margin-block: var(--section);
 }
 .side {
   position: sticky;
   top: 105px;
   align-self: start;
 }
+.summary > * + h2 {
+  margin-top: calc(var(--row-gap) + var(--space-sm));
+}
 .summary h2 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   letter-spacing: -0.025em;
 }
 .summary ul {

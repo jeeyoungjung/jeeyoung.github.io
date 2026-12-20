@@ -60,6 +60,11 @@ export const roles = {
 
   gap: "var(--space-lg)",
   section: "clamp(56px, 6vw, 80px)",
+  "section-break": "calc(var(--section) + var(--space-md))",
+  "heading-gap":
+    "clamp(var(--space-md), calc(var(--gap) * 0.9), var(--space-lg))",
+  "row-gap":
+    "clamp(var(--space-lg), calc(var(--gap) + var(--space-xs)), var(--space-xl))",
   control: "var(--control-md)",
   radius: "var(--curve-medium)",
   "type-scale": "100%",

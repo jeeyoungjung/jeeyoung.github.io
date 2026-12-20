@@ -487,3 +487,30 @@ test("Hero typography scales smoothly across the mobile layout change", async ({
   expect(sizes[3]).toBeLessThan(72);
   expect(sizes[3]).toBeGreaterThan(64);
 });
+
+test("Section gaps separate lists clearly without rules", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const gaps = await page.evaluate(() => {
+      const box = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      const title = box(".more-work .heading");
+      const first = box(".more-work .entry");
+      const next = box(".more-work .entry + .entry");
+      const last = box(".more-work .entry:last-child");
+      return {
+        before: title.top - box("#work").bottom,
+        after: first.top - title.bottom,
+        row: next.top - first.bottom,
+        section: box(".writing .heading").top - last.bottom,
+      };
+    });
+    expect(gaps.after).toBeGreaterThanOrEqual(16);
+    expect(gaps.after).toBeLessThan(gaps.row);
+    expect(Math.min(gaps.before, gaps.section)).toBeGreaterThanOrEqual(
+      gaps.row * 2,
+    );
+  }
+});
