@@ -40,9 +40,9 @@ test("Navigation, theme persistence and inspector", async ({ page }) => {
     page.locator(':is(#work, .more-work) a[href*="/work/"]'),
   ).toHaveCount(8);
   await page
-    .getByRole("link", { name: "How we cut UI bug tickets by 70%" })
+    .getByRole("link", { name: "70% fewer P3/P4 bug tickets" })
     .click();
-  await expect(page.getByText("70% fewer UI bug tickets")).toBeVisible();
+  await expect(page.getByText("70% fewer P3/P4 bug tickets")).toBeVisible();
   await page.goBack();
   await page.getByLabel("List view").click();
   await expect(page.locator(".projects")).toHaveClass(/list/);
@@ -191,7 +191,9 @@ for (const width of [320, 1440]) {
       await page.emulateMedia({ reducedMotion: "no-preference" });
       await page.setViewportSize({ width, height: 840 });
       await page.goto("work/grid/");
-      await expect(page.locator("h1")).toHaveText("Grid layout system");
+      await expect(page.locator(".project-name")).toHaveText(
+        "Grid layout system",
+      );
       const nav = page.locator("header nav");
       const positions = async () => {
         await page.evaluate(() => document.fonts.ready);
@@ -240,7 +242,10 @@ test("Project titles match the original Framer headings throughout the portfolio
   }
   for (const [id, title] of Object.entries(originals)) {
     await page.goto("work/" + id + "/");
-    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator(".project-name")).toHaveText(title);
+    const headline = await page.locator("h1").innerText();
+    expect(headline).not.toBe(title);
+    expect(await page.title()).toContain(headline);
     const next = page.locator(".case .entry");
     const slug = (await next.getAttribute("href"))!
       .split("/")

@@ -1,30 +1,33 @@
 <section class="row">
   <div class="side">
     <div class="summary">
-      <h2>Summary</h2>
-      <ul>
-        <li>Improved layout quality and consistency across applications</li>
-        <li>Reduced reliance on custom CSS</li>
-      </ul>
-      <h2>Key features</h2>
-      <ul>
-        <li>Aligned component heights within rows</li>
-        <li>Supported nested cards, spacing, margins, background handling</li>
-        <li>
-          Enforced design tokens (color, spacing, typography, sizing, borders)
-        </li>
-      </ul>
-      <h2>Impact</h2>
-      <ul>
-        <li>
-          Migrated to new design token system →
-          <strong>70% fewer UI bug tickets</strong>
-        </li>
-        <li>
-          Synced Figma libraries with TypeScript configs for code/design
-          alignment
-        </li>
-      </ul>
+      <h2>Why we kept the library</h2>
+      <p>
+        Fixing components one at a time could break local CSS overrides.
+        Replacing the entire library would force every team to migrate. We
+        reviewed recurring tickets, interviewed teams and chose a smaller set of
+        changes.
+      </p>
+      <h2>What changed</h2>
+      <p>
+        The grid aligned cards within each row and handled nested layouts,
+        margins and backgrounds. We updated existing components to use shared
+        tokens for spacing, color and type, then matched Figma libraries to
+        TypeScript settings.
+      </p>
+      <h2>What we measured</h2>
+      <p>
+        We recorded <strong>70% fewer P3/P4 bug tickets</strong> than in the
+        same quarter a year earlier. In a follow-up survey one quarter after
+        launch, the System Usability Scale score rose 37% from the previous
+        survey.
+      </p>
+      <p>
+        <a
+          href="@base/writing/elevating-design-systems:-ensuring-quality-while-minimizing-regressions/"
+          >Read the full study on UI regressions</a
+        >
+      </p>
     </div>
   </div>
   <div class="body media">

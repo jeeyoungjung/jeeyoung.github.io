@@ -410,8 +410,12 @@ details a {
 .case {
   max-width: 1160px;
 }
+.case .project-name {
+  margin-top: var(--space-lg);
+}
 .case h1 {
-  margin-top: 28px;
+  margin-top: var(--space-sm);
+  max-width: 28ch;
 }
 .facts {
   display: flex;

@@ -7,8 +7,9 @@ export const projects = [
     image: "c3-ai/vision/dark-map-console.webp",
     width: 2800,
     height: 1840,
+    headline: "Tracking live assets on one 3D map",
     intro:
-      "We brought live data into a single interactive 3D map so teams could track assets, locations and events in real time.",
+      "Teams had to piece together data from several sources. We brought assets, events and time controls into one map so teams could follow changes as they happened.",
   },
   {
     id: "webex",
@@ -18,8 +19,9 @@ export const projects = [
     image: "webex/brand/meeting-window.webp",
     width: 3840,
     height: 2204,
+    headline: "Bringing one Webex brand to five platforms",
     intro:
-      "I led the visual overhaul of the Webex brand. We worked with five platform teams and a design agency to deliver 500+ icons and eight light and dark themes.",
+      "I led the Webex visual redesign across mobile, web, desktop, devices and Control Hub. We gave each team a shared set of icons, themes and patterns they could adopt within their existing products.",
   },
   {
     id: "agent",
@@ -29,8 +31,9 @@ export const projects = [
     image: "c3-ai/agent/video-preview.jpg",
     width: 1280,
     height: 825,
+    headline: "Designing AI agent interactions in six weeks",
     intro:
-      "I led a six-week project to define AI Agent interface patterns ahead of C3 AI’s annual conference. We released seven new components.",
+      "I led the effort to define how an AI agent could help people act on insights. Ahead of C3 AI’s annual conference, we tested prototypes and agreed on patterns for the first release.",
   },
   {
     id: "accessibility",
@@ -40,8 +43,9 @@ export const projects = [
     image: "webex/accessibility/chart-types.png",
     width: 1920,
     height: 1080,
+    headline: "Making Webex chart colors easier to tell apart",
     intro:
-      "Three rounds of testing with color-blind users helped us refine three chart palettes for Webex. Success rates ranged from 91.6% to 94.6%.",
+      "After three rounds of testing with color-blind participants, we chose new palettes for Webex charts. I documented the color tokens so designers and developers could apply them consistently.",
   },
   {
     id: "grid",
@@ -51,8 +55,9 @@ export const projects = [
     image: "c3-ai/grid/dashboard-dark.webp",
     width: 3776,
     height: 2096,
+    headline: "Reducing UI bugs without rebuilding the component library",
     intro:
-      "We built a shared grid to keep layouts consistent across C3 AI applications. Moving to the new design token system cut UI bug tickets by 70%.",
+      "Custom CSS had pushed production screens away from their Figma designs. We paired a shared grid with updated design tokens for existing components. P3/P4 bug tickets fell 70% year over year.",
   },
   {
     id: "documentation",
@@ -62,8 +67,9 @@ export const projects = [
     image: "c3-ai/design-system/dark-mode-screens.webp",
     width: 3840,
     height: 2160,
+    headline: "Helping teams find the right component settings",
     intro:
-      "We connected component documentation with API details and trained designers to maintain Markdown pages in GitHub.",
+      "Designers and engineers struggled to check which options a component supported. We connected design guidance to API documentation and taught designers to maintain it in GitHub.",
   },
   {
     id: "mineral",
@@ -73,8 +79,9 @@ export const projects = [
     image: "mineral-ui/website.jpg",
     width: 4032,
     height: 2268,
+    headline: "Building one design system for 100+ products",
     intro:
-      "We built Mineral UI from scratch to unify 100+ products, with accessibility, usability and internationalization as priorities.",
+      "We built Mineral UI from the ground up at CA Technologies. Shared components and color rules gave teams a common starting point for accessibility and internationalization.",
   },
   {
     id: "uwp",
@@ -84,7 +91,8 @@ export const projects = [
     image: "microsoft-uwp/tablet-field-use.webp",
     width: 1920,
     height: 1080,
+    headline: "Helping partners adapt Windows apps across devices",
     intro:
-      "I published a guide and led workshops to help partners adapt their apps to the Universal Windows Platform across devices.",
+      "I wrote a guide and led workshops for third-party developers moving to the Universal Windows Platform. I also reviewed partner apps and gave teams feedback before launch.",
   },
 ];

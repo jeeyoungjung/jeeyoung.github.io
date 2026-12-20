@@ -28,12 +28,13 @@ const period = c3
       : "2017 – 2018";
 ---
 
-<Layout title={p.title} description={p.intro} reading>
+<Layout title={p.headline} description={p.intro} reading>
   <div class="case">
     <a class="textlink" href={url("#work")}>
       ← All work
     </a>
-    <h1>{p.title}</h1>
+    <p class="label project-name">{p.title}</p>
+    <h1>{p.headline}</h1>
     <p class="lead">{p.intro}</p>
     <div class="facts">
       {(c3 || webex) && (
