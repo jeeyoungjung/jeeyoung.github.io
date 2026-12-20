@@ -116,8 +116,7 @@ header {
 }
 nav,
 .foot,
-.heading,
-.actions {
+.heading {
   display: flex;
   align-items: center;
   gap: var(--gap);
@@ -158,8 +157,7 @@ nav {
 .navlink[aria-current]:after {
   scale: 1;
 }
-#theme,
-.circle {
+#theme {
   width: var(--control);
   height: var(--control);
   border: var(--divider);
@@ -170,8 +168,7 @@ nav {
     rotate 0.45s,
     background 0.3s;
 }
-#theme:hover,
-.circle:hover {
+#theme:hover {
   background: var(--surface);
 }
 html:not([data-theme="dark"]) #theme svg:first-child,
@@ -300,10 +297,6 @@ html[data-theme="dark"] #theme svg:last-child {
   }
   .heading h2 {
     font-size: 1.5rem;
-  }
-  .actions {
-    gap: 18px;
-    flex-wrap: wrap;
   }
 }
 @media (max-width: 360px) {
@@ -476,7 +469,7 @@ details a {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.bio, .case h1, .sample, .article h1) {
+  :is(.case h1, .sample, .article h1) {
     animation: arrive var(--time-slow) var(--ease) both;
   }
   ::view-transition-group(*) {
@@ -511,11 +504,5 @@ details a {
 @media (max-width: 390px) {
   nav {
     gap: 9px;
-  }
-  .hero .actions {
-    gap: 14px;
-  }
-  .actions .button {
-    padding: 0 16px;
   }
 }

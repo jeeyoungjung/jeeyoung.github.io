@@ -32,6 +32,11 @@ for (const width of [390, 1440]) {
 }
 test("Navigation, theme persistence and inspector", async ({ page }) => {
   await page.goto("./");
+  await expect(page.locator("h1")).toHaveText(
+    "I design AI products and build design systems.",
+  );
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator('main a[href*="/work/"]')).toHaveCount(8);
   await page.getByLabel("List view").click();
   await expect(page.locator(".projects")).toHaveClass(/list/);
   await page.getByRole("link", { name: "Lab", exact: true }).click();
