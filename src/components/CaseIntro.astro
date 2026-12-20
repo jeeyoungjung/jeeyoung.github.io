@@ -15,7 +15,7 @@ const role = c3
     ? "Product Designer, Developer Experience"
     : "Senior Product Designer, Design Systems";
 const period = c3
-  ? "2021 – Current"
+  ? null
   : webex
     ? "2018 – 2021"
     : p.id === "uwp"
@@ -31,7 +31,7 @@ const period = c3
     <span>{webex ? "Cisco Webex: Momentum Design Systems" : p.company}</span>
   )}
   <span>{role}</span>
-  <span>{period}</span>
+  {period && <span>{period}</span>}
 </div>
 <div class="case-cover">
   <img

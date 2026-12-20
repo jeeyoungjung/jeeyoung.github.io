@@ -1,21 +1,67 @@
 ---
+import Layout from "../components/Layout.astro";
+import Heading from "../components/Heading.astro";
+import Content from "../components/Content.astro";
+import Icon from "../components/Icon.astro";
 import { url } from "../system/routes";
-const target = url("settings/");
----
+import "../styles/home.css";
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Settings</title>
-    <meta name="robots" content="noindex" />
-    <script define:vars={{ target }}>
-      location.replace(target + location.search + location.hash);
-    </script>
-  </head>
-  <body>
-    <h1>
-      <a href={target}>Settings</a>
-    </h1>
-  </body>
-</html>
+const settings = url("settings/");
+const patterns = [
+  ["Agent conversations", "C3 AI Agent", "projects/c3-ai/agent/conversation-flows.png", "work/agent/#conversation-flows"],
+  ["Map controls and 3D assets", "AI Vision", "projects/c3-ai/vision/component-library.png", "work/vision/#map-library"],
+];
+const presentations = [
+  ["Who makes design decisions?", "C3 AI · Governance model", "writing/product-manager/component-patterns.png", "writing/the-journey-to-hiring-a-dedicated-product-manager-for-our-design-system/#governance-model"],
+  ["Introducing a shared color system", "Cisco Webex · Color system", "writing/webex-color-system/component-inventory.png", "writing/building-a-new-color-system-to-unify-the-webex-experience/#color-introduction"],
+];
+const groups = [
+  {title: "Patterns", items: patterns},
+  {title: "Prototypes", items: null},
+  {title: "Case study presentations", items: presentations},
+];
+---
+<Layout title="Lab" description="Explore Jeeyoung Jung’s design system patterns, interactive prototypes and case study slides.">
+  <script define:vars={{settings}}>
+    if (/^#(overview|foundations|tokens|themes|components|accessibility)$/.test(location.hash))
+      location.replace(settings + location.search + location.hash);
+  </script>
+  <div class="lab">
+    <h1>Lab</h1>
+    <p class="lead">Design system patterns, interactive prototypes and slides from my case studies.</p>
+    {groups.map(({title, items}) => (
+      <section>
+        <Heading title={title} />
+        <div class="projects">
+          {items ? items.map(([name, caption, image, path]) => (
+            <a class="project" href={url(path)}>
+              <div class="cover"><img src={url("assets/" + image)} loading="lazy" alt="" /></div>
+              <div class="caption">
+                <div><h3>{name}</h3><p>{caption}</p></div>
+                <Icon name="arrow" />
+              </div>
+            </a>
+          )) : (
+            <>
+              <div>
+                <Content name="work/grid" sample="comparison" />
+                <div class="caption"><div><h3>Grid alignment</h3><p>Drag the divider to compare the old and new layouts.</p></div></div>
+              </div>
+              <div>
+                <Content name="work/grid" sample="gallery" />
+                <div class="caption"><div><h3>Dashboard themes</h3><p>Switch between light and dark to compare chart contrast.</p></div></div>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
+<style>
+  .lab { padding-top: var(--section); }
+  section { margin-top: var(--section); }
+  .lab :global(.gallery) { aspect-ratio: 1.6; background: var(--surface); display: grid; align-items: center; grid-template-columns: minmax(0, 1fr); }
+  .cover { padding: 5%; grid-template-rows: minmax(0, 1fr); }
+  .cover img { width: 100%; height: 100%; object-fit: contain; box-shadow: none; }
+</style>

@@ -187,22 +187,8 @@ nav .navlink[aria-current] {
   position: relative;
   line-height: 44px;
 }
-.navlink:after {
-  content: "";
-  height: 2px;
-  background: var(--accent);
-  position: absolute;
-  bottom: 4px;
-  left: 0;
-  right: 0;
-  scale: 0 1;
-  transition: scale var(--duration);
-}
 .navlink:not([aria-current]):hover {
   color: var(--link-color);
-}
-.navlink[aria-current]:after {
-  scale: 1;
 }
 :is(#theme, .icon-button) {
   width: var(--control);
@@ -233,28 +219,32 @@ html[data-theme="dark"] #theme svg:last-child {
   nav {
     --nav-inset: clamp(14px, 5vw, 20px);
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: auto auto auto auto auto;
     gap: 0;
     padding-top: 8px;
     padding-bottom: 4px;
-    font-size: 0.9rem;
+    font-size: min(0.9rem, 4.15vw);
   }
   nav .brand {
-    grid-column: 1 / 4;
+    grid-column: 1 / 5;
   }
   nav #theme {
-    grid-area: 1 / 4;
+    grid-area: 1 / 5;
     justify-self: end;
-  }
-  nav .navlink:after {
-    inset-inline: 20%;
   }
 }
 .foot {
   margin-top: var(--section);
-  border-top: var(--divider);
-  padding: 36px 0 56px;
+  padding-bottom: 48px;
   font-size: 0.9rem;
+}
+.foot a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.foot a:last-child {
+  margin-left: auto;
 }
 .foot a:hover,
 .textlink:hover,
@@ -336,9 +326,6 @@ html[data-theme="dark"] #theme svg:last-child {
   .foot {
     flex-wrap: wrap;
     gap: 16px;
-  }
-  .foot .brand {
-    width: 100%;
   }
   .heading {
     padding-top: 22px;

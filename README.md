@@ -44,6 +44,6 @@ Settings opens on the appearance controls. Link to a panel with `/settings/#foun
 
 ### Settings coverage
 
-Light is the default and Reset restores it. An explicit choice in `jds-v2` persists across pages. The former `/lab/` address forwards to `/settings/` with the original search parameters and tab fragment.
+Light is the default and Reset restores it. An explicit choice in `jds-v2` persists across pages. `/lab/` collects design patterns, interactive prototypes and case study slides. Legacy Settings tab fragments on that route still forward to `/settings/`.
 
 The Components panel shares Astro components with the home, project and writing pages. Gallery, comparison, video and summary examples read the corresponding HTML between paired `<!--sample:name-->` markers in the original project fragments. Keep both markers around the intended block when editing those fragments. The build checks each marked example. The example video waits for Load video before contacting Vimeo.

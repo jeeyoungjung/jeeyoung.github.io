@@ -15,12 +15,13 @@ interface Props {
 }
 const {
   title,
-  description = "Jeeyoung Jung designs enterprise design systems and AI experiences. Selected work, writing and interactive experiments.",
+  description = "Jeeyoung Jung is a Principal Designer leading design systems on the Microsoft AI Monetization team. Explore selected work, prototypes and writing.",
   reading,
 } = Astro.props;
 const current = Astro.url.pathname.slice(url().length).split("/")[0] || "work";
 const links = [
   ["Work", "#work"],
+  ["Lab", "lab/"],
   ["Writing", "writing/"],
   ["About", "about/"],
   ["Settings", "settings/"],

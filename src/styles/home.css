@@ -2,22 +2,15 @@
   padding-block: clamp(40px, 4.5vw, var(--section));
 }
 .hero a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  margin-top: var(--space-md);
+  display: inline-block;
+  padding-block: 12px;
+  margin-top: var(--space-sm);
   font-size: clamp(1rem, 1.45vw, var(--size-lead));
-  font-weight: var(--weight-medium);
-  text-decoration: underline var(--accent) 2px;
-  text-underline-offset: 6px;
+  color: var(--muted);
+  text-wrap: balance;
 }
 .hero a:hover {
   color: var(--link-color);
-}
-.hero a svg {
-  flex: none;
-  width: 1em;
 }
 .hero :is(h1, h3) {
   font-size: var(--size-display);
@@ -172,9 +165,6 @@
   }
   .hero :is(h1, h3) {
     font-size: clamp(2rem, 8.6vw, 3rem);
-  }
-  .hero br {
-    display: none;
   }
   .more-work,
   .writing {

@@ -78,13 +78,19 @@ test("Futuriora loads from the site and responds to both variable axes", async (
 test("Navigation, theme persistence and inspector", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("h1")).toHaveText(
-    "I led the team behind C3 AI’s design system for 60+ apps.",
+    "As AI reshapes interfaces, what should design systems keep consistent?",
   );
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(
     page.locator(':is(#work, .more-work) a[href*="/work/"]'),
   ).toHaveCount(8);
-  await page.getByRole("link", { name: "70% fewer P3/P4 bug tickets" }).click();
+  await page.locator(".hero a").click();
+  await expect(page.locator(".article")).toContainText("November 2025");
+  await expect(page.locator(".article")).toContainText(
+    "promoted to Principal Designer",
+  );
+  await page.goBack();
+  await page.locator('a[href$="/work/grid/"]').first().click();
   await expect(
     page.locator(".case").getByText("70% fewer P3/P4 bug tickets"),
   ).toBeVisible();
@@ -132,6 +138,7 @@ test("Project media controls", async ({ page }) => {
 test("Accessibility checks", async ({ page }) => {
   for (const path of [
     "./",
+    "lab/",
     "settings/",
     "work/vision/",
     "writing/",
@@ -261,7 +268,7 @@ for (const width of [320, 1440]) {
       const baseline = await positions();
       const originalNav = await nav.elementHandle();
       await nav.locator("#theme").click();
-      for (const name of ["Writing", "About", "Settings", "Work"]) {
+      for (const name of ["Lab", "Writing", "About", "Settings", "Work"]) {
         await nav.getByRole("link", { name, exact: true }).click();
         await expect(nav.locator("[aria-current]")).toHaveText(name);
         await expect(nav.locator("[aria-current]")).toHaveCSS(
@@ -418,4 +425,37 @@ test("Settings includes working portfolio examples", async ({ page }) => {
   await page.locator("nav").getByText("Settings").click();
   await page.getByRole("tab", { name: "Components" }).click();
   await expect(page.locator("#component-index option")).toHaveCount(20);
+});
+
+test("Lab previews and links to individual artifacts", async ({ page }) => {
+  await page.goto("./");
+  const lab = page.locator("nav").getByText("Lab", { exact: true });
+  await lab.click();
+  await expect(page.locator("h1")).toHaveText("Lab");
+  await expect(page.locator("footer")).not.toContainText("Jeeyoung Jung");
+  await expect(page.locator("footer .foot")).toHaveCSS(
+    "border-top-width",
+    "0px",
+  );
+  expect(
+    await lab.evaluate(
+      (el) => getComputedStyle(el.closest("a")!, "::after").content,
+    ),
+  ).toBe("none");
+  await page.getByRole("slider").press("ArrowRight");
+  await expect(page.getByRole("slider")).toHaveValue("51");
+  await page.getByLabel("Next slide").click();
+  await expect(page.getByLabel("Slide 2")).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  const links = page.locator(".lab a.project");
+  await expect(links).toHaveCount(4);
+  for (const link of await links.all()) {
+    const href = await link.getAttribute("href");
+    await link.click();
+    await expect(page.locator("#" + href!.split("#")[1])).toBeInViewport();
+    await lab.click();
+    await expect(page.locator("h1")).toHaveText("Lab");
+  }
 });

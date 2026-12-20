@@ -1,5 +1,5 @@
 function initMedia() {
-  if (!document.querySelector(".case,.article,#viewer-demo,.reader")) return;
+  if (!document.querySelector(".case,.article,#viewer-demo,.reader,.lab")) return;
   const listeners = new AbortController();
   for (const slider of document.querySelectorAll(".compare input")) {
     slider.oninput = () =>
