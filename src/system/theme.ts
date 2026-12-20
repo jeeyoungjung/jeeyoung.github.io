@@ -59,7 +59,7 @@ export const roles = {
   "action-pressed": "var(--accent-pressed)",
 
   gap: "var(--space-lg)",
-  section: "var(--space-3xl)",
+  section: "clamp(56px, 6vw, 80px)",
   control: "var(--control-md)",
   radius: "var(--curve-medium)",
   "type-scale": "100%",
@@ -97,7 +97,7 @@ const overrides = [
     "compact",
     {
       gap: "var(--space-md)",
-      section: "var(--space-2xl)",
+      section: "clamp(var(--space-xl), 5vw, var(--space-2xl))",
       control: "var(--control-sm)",
     },
   ],
@@ -106,7 +106,7 @@ const overrides = [
     "relaxed",
     {
       gap: "var(--space-xl)",
-      section: "var(--space-4xl)",
+      section: "clamp(var(--space-2xl), 7vw, var(--space-3xl))",
       control: "var(--control-lg)",
     },
   ],

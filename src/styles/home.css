@@ -1,9 +1,10 @@
 .hero {
-  padding-block: clamp(40px, 4.5vw, var(--section));
+  padding-block: calc(var(--section) * 0.7) calc(var(--section) * 0.6);
 }
 .hero a {
   display: inline-block;
-  padding-block: 12px;
+  padding-block: var(--space-sm);
+  min-height: 44px;
   margin-top: var(--space-sm);
   font-size: clamp(1rem, 1.45vw, var(--size-lead));
   color: var(--muted);
@@ -16,7 +17,7 @@
   font-size: var(--size-display);
   font-weight: var(--weight-medium);
   letter-spacing: -0.055em;
-  line-height: 1.06;
+  line-height: var(--leading-display);
   text-wrap: balance;
 }
 .hero span {
@@ -117,14 +118,14 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 18px;
+  margin-top: var(--space-md);
 }
 .caption h3 {
   font-size: clamp(1.2rem, 1.7vw, 1.55rem);
   letter-spacing: -0.042em;
 }
 .caption p {
-  margin-top: 5px;
+  margin-top: var(--space-xs);
   font-size: 0.95rem;
   color: var(--muted);
 }
@@ -161,16 +162,6 @@
   margin: 0;
 }
 @media (max-width: 700px) {
-  .hero {
-    padding-block: 36px;
-  }
-  .hero :is(h1, h3) {
-    font-size: clamp(2rem, 8.6vw, 3rem);
-  }
-  .more-work,
-  .writing {
-    margin-top: var(--space-2xl);
-  }
   .projects {
     grid-template-columns: 1fr;
     row-gap: 32px;
@@ -189,8 +180,5 @@
   }
   .list .project {
     gap: 12px;
-  }
-  .caption {
-    margin-top: 14px;
   }
 }

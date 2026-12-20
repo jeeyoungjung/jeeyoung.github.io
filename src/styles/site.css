@@ -253,7 +253,7 @@ html[data-theme="dark"] #theme svg:last-child {
   justify-content: space-between;
   margin-bottom: var(--gap);
   border-top: var(--divider);
-  padding-top: 30px;
+  padding-top: var(--space-lg);
 }
 
 .button,
@@ -325,8 +325,8 @@ html[data-theme="dark"] #theme svg:last-child {
     gap: 16px;
   }
   .heading {
-    padding-top: 22px;
-    gap: 8px;
+    padding-top: var(--space-md);
+    gap: var(--space-sm);
   }
   .heading h2 {
     font-size: 1.5rem;
@@ -363,7 +363,10 @@ html[data-theme="dark"] #theme svg:last-child {
   font-size: clamp(2.1rem, 4vw, 3.4rem);
 }
 .article :is(h2, h3, h4) {
-  margin-top: 2em;
+  margin-top: calc(var(--section) * 0.65);
+}
+.article :is(h2, h3) + :is(h3, h4) {
+  margin-top: var(--space-md);
 }
 .article h2 {
   font-size: 1.9rem;
@@ -371,7 +374,7 @@ html[data-theme="dark"] #theme svg:last-child {
 .article > * + *,
 .summary > * + *,
 details .body > * {
-  margin-top: 1.2em;
+  margin-top: 1em;
 }
 .article img,
 .case img,
@@ -399,7 +402,7 @@ details a {
 .lead {
   font-size: clamp(1.18rem, 2vw, 1.5rem);
   max-width: 44rem;
-  line-height: 1.5;
+  line-height: var(--leading-normal);
   color: var(--muted);
   margin: var(--gap) 0 var(--space-xl);
   letter-spacing: -0.03em;

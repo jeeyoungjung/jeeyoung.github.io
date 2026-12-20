@@ -451,3 +451,23 @@ test("Inter is the primary font across the portfolio and Settings", async ({
     ),
   ).toBe(false);
 });
+
+test("Hero typography scales smoothly across the mobile layout change", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await page.evaluate(() => document.fonts.ready);
+  const sizes = [];
+  for (const width of [390, 700, 701, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const heading = page.locator(".hero h1");
+    sizes.push(
+      await heading.evaluate((el) => parseFloat(getComputedStyle(el).fontSize)),
+    );
+    await expect(page.locator(".project").first()).toBeInViewport();
+  }
+  expect(sizes[0]).toBeLessThan(33);
+  expect(Math.abs(sizes[2] - sizes[1])).toBeLessThan(1);
+  expect(sizes[3]).toBeLessThan(72);
+  expect(sizes[3]).toBeGreaterThan(64);
+});
