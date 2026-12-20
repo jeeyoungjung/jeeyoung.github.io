@@ -128,8 +128,12 @@ nav,
   gap: var(--gap);
 }
 nav {
-  height: 88px;
-  gap: clamp(20px, 3vw, 46px);
+  --nav-inset: clamp(20px, 3vw, 48px);
+  width: 100%;
+  padding-left: max(var(--nav-inset), env(safe-area-inset-left));
+  padding-right: max(var(--nav-inset), env(safe-area-inset-right));
+  min-height: clamp(68px, 8vw, 88px);
+  gap: clamp(12px, 2.5vw, 40px);
   font-weight: var(--weight-book);
   font-size: 0.95rem;
 }
@@ -141,8 +145,18 @@ nav {
   letter-spacing: -0.045em;
   margin-right: auto;
 }
+nav .brand {
+  min-height: 44px;
+  white-space: nowrap;
+}
+nav #theme {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+}
 /* Reserve the selected label width in both states. */
 nav .navlink {
+  min-width: 44px;
   display: grid;
   justify-items: center;
 }
@@ -202,16 +216,28 @@ html[data-theme="dark"] #theme svg:last-child {
   background: var(--action-pressed);
   translate: 0;
 }
-@media (max-width: 480px) {
-  nav.wrap {
-    font-size: clamp(12px, 3.3vw, 14px);
-    gap: clamp(7px, 2.5vw, 14px);
+@media (max-width: 620px) {
+  :root {
+    scroll-padding-top: 112px;
+  }
+  nav {
+    --nav-inset: clamp(14px, 5vw, 20px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding-top: 8px;
+    padding-bottom: 4px;
+    font-size: 0.9rem;
   }
   nav .brand {
-    max-width: 6em;
+    grid-column: 1 / 4;
   }
   nav #theme {
-    flex: none;
+    grid-area: 1 / 4;
+    justify-self: end;
+  }
+  nav .navlink:after {
+    inset-inline: 20%;
   }
 }
 .foot {
@@ -294,20 +320,6 @@ html[data-theme="dark"] #theme svg:last-child {
   .wrap {
     width: calc(100% - 2 * var(--layout-gutter));
   }
-  nav {
-    height: 68px;
-    gap: clamp(10px, 3.4vw, 25px);
-    font-size: 0.86rem;
-  }
-  nav .brand {
-    font-size: clamp(13px, 3.6vw, 16px);
-    line-height: 1.1;
-    max-width: 7.6em;
-  }
-  #theme {
-    width: 34px;
-    height: 34px;
-  }
   .foot {
     flex-wrap: wrap;
     gap: 16px;
@@ -324,10 +336,6 @@ html[data-theme="dark"] #theme svg:last-child {
   }
 }
 @media (max-width: 360px) {
-  nav {
-    gap: 8px;
-    font-size: 0.77rem;
-  }
   .wrap {
     width: calc(100% - 28px);
   }
@@ -535,11 +543,6 @@ details a {
 }
 .media > img {
   object-fit: contain;
-}
-@media (max-width: 390px) {
-  nav {
-    gap: 9px;
-  }
 }
 .button.secondary {
   background: var(--ink);

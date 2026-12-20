@@ -248,3 +248,56 @@ test("Project titles match the original Framer headings throughout the portfolio
     await expect(next.locator("h2")).toHaveText(originals[slug]);
   }
 });
+
+test("Primary navigation spans the viewport and supports touch", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "reduce",
+    baseURL: test.info().project.use.baseURL,
+  });
+  try {
+    await page.goto("work/vision/");
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [1920, 768, 621, 620, 390, 320]) {
+      await page.setViewportSize({ width, height: 840 });
+      expect(
+        await nav.evaluate(
+          (n) => n.clientWidth === document.documentElement.clientWidth,
+        ),
+      ).toBeTruthy();
+      const boxes = await nav
+        .locator("a,button")
+        .evaluateAll((items) =>
+          items.map((el) => el.getBoundingClientRect().toJSON()),
+        );
+      for (const box of boxes) {
+        expect(box.width).toBeGreaterThanOrEqual(44);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.right).toBeLessThanOrEqual(width);
+      }
+      if (width <= 620)
+        expect(boxes[1].top).toBeGreaterThanOrEqual(boxes[0].bottom);
+    }
+    await nav.getByRole("button").tap();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await nav.getByRole("link", { name: "Writing" }).tap();
+    await expect(page.locator("h1")).toHaveText("Writing");
+    await nav.getByRole("link", { name: "Work" }).tap();
+    await expect(page.locator("#work")).toBeInViewport();
+    expect(
+      await page
+        .locator("#work")
+        .evaluate(
+          (el) =>
+            el.getBoundingClientRect().top >=
+            document.querySelector("header")!.getBoundingClientRect().bottom,
+        ),
+    ).toBeTruthy();
+  } finally {
+    await page.close();
+  }
+});
