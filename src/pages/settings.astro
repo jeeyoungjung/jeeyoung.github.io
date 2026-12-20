@@ -162,7 +162,7 @@ const image = url("assets/projects/" + projects[0].image);
       <Example
         title="Accordion"
         note="Keep essential facts visible. Group supporting details so only one opens at a time."
-        tokens="--gap · --divider"
+        tokens="--gap"
         code={
           '<details name="context">\n  <summary>My role</summary>\n  Design systems lead\n</details>'
         }
@@ -193,7 +193,7 @@ const image = url("assets/projects/" + projects[0].image);
       <Example
         title="Project row"
         note="More work uses a text link and a short label for each project."
-        tokens="--gap · --divider · --mono"
+        tokens="--gap · --mono"
         code={"<ProjectRow project={projects[4]} />"}
       >
         <ProjectRow project={projects[4]} />
@@ -227,7 +227,7 @@ const image = url("assets/projects/" + projects[0].image);
       <Example
         title="Next project"
         note="Connect the end of one case study to the next project."
-        tokens="--divider · --gap"
+        tokens="--gap"
         code={"<NextProject project={projects[1]} />"}
       >
         <div class="case">

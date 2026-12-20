@@ -20,6 +20,22 @@ for (const width of [390, 1440]) {
       const response = await page.goto(path);
       expect(response?.ok(), path).toBeTruthy();
       await expect(page.locator("h1")).toHaveCount(1);
+      const dividers = await page
+        .locator(
+          ".heading, .entry, .project, .facts, .case details, .tabs, .token-row, .scale, .panel section, .ratio",
+        )
+        .evaluateAll((items) =>
+          items
+            .filter((item) => {
+              const style = getComputedStyle(item);
+              return (
+                style.borderTopWidth !== "0px" ||
+                style.borderBottomWidth !== "0px"
+              );
+            })
+            .map((item) => item.className),
+        );
+      expect(dividers, path).toEqual([]);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

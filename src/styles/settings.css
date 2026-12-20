@@ -78,7 +78,7 @@ legend {
   border-radius: var(--segment-radius);
 }
 .swatches button:nth-child(4) {
-  border: var(--divider);
+  border: var(--control-border);
 }
 .swatches button:last-child {
   flex: 1.8;
@@ -125,19 +125,21 @@ legend {
 }
 .tabs {
   margin: clamp(20px, 3vw, 40px) 0;
-  gap: 0 clamp(16px, 3vw, 42px);
-  border-bottom: var(--divider);
+  gap: var(--space-xs) var(--space-sm);
 }
 .tabs button {
   font-weight: var(--weight-medium);
   color: var(--muted);
-  padding: 14px 0;
-  border-bottom: 3px solid transparent;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-base);
 }
 .tabs button[aria-selected="true"],
 .tabs button:hover {
   color: var(--ink);
-  border-color: var(--accent);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--surface);
+  border-radius: var(--segment-radius);
 }
 .panel {
   min-width: 0;
@@ -200,9 +202,7 @@ legend {
   margin: 12px 0 24px;
 }
 .panel section + section {
-  margin-top: var(--space-xl);
-  border-top: var(--divider);
-  padding-top: var(--space-xl);
+  margin-top: var(--section);
 }
 .panel h3 {
   margin-bottom: var(--space-md);
@@ -216,7 +216,7 @@ legend {
 .strip div div {
   height: 80px;
   border-radius: var(--segment-radius);
-  border: var(--divider);
+  border: var(--control-border);
   margin-bottom: 6px;
 }
 .scale,
@@ -227,7 +227,6 @@ legend {
   gap: var(--gap);
   align-items: center;
   padding-block: 16px;
-  border-bottom: var(--divider);
 }
 .scale code,
 .token-row code + code,
@@ -252,7 +251,7 @@ legend {
   padding: 26px;
   background: var(--paper);
   box-shadow: var(--card-shadow);
-  border: var(--divider);
+  border: var(--control-border);
 }
 .timing i {
   width: 20%;
@@ -281,7 +280,7 @@ legend {
 .token-row b {
   display: inline-block;
   vertical-align: middle;
-  border: var(--divider);
+  border: var(--control-border);
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -291,20 +290,18 @@ legend {
   font-size: var(--size-caption);
 }
 .ratio {
-  border-bottom: var(--divider);
   padding: var(--space-base) 0;
 }
 .ratio strong {
   padding: 12px 20px;
   font-size: 1.35rem;
-  border: var(--divider);
+  border: var(--control-border);
   border-radius: var(--segment-radius);
 }
 .ratio span {
   margin-left: auto;
 }
 .example {
-  border: 0;
   align-items: start;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 6%;
@@ -330,7 +327,7 @@ legend {
   justify-content: center;
   gap: var(--gap);
   padding: 32px 12px;
-  border: var(--divider);
+  background: var(--surface);
   border-radius: var(--card-radius);
 }
 .examples label {
@@ -387,7 +384,7 @@ legend {
   gap: var(--gap);
 }
 .preview {
-  border: var(--divider);
+  border: var(--control-border);
   border-radius: var(--card-radius);
   padding: clamp(14px, 2.4vw, 36px);
 }

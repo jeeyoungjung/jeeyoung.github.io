@@ -25,7 +25,7 @@ For browser tests, run `npx playwright install chromium` once, then `npm test`. 
 
 1. Define primitive colors, typography, spacing, corners, timing and control sizes in `src/system/tokens.json`.
 2. Map primitives to Light and Dark roles in `src/system/theme.ts`. Use International Orange (`#FF4F00`) for the primary action with dark text. Links and focus rings use a shade selected for each background.
-3. Reuse component tokens for buttons, cards, dividers, selection and focus. Add shared variants to `src/system/preferences.ts` and test both themes.
+3. Reuse component tokens for buttons, cards, control borders, selection and focus. Separate sections and list items with whitespace. Add shared variants to `src/system/preferences.ts` and test both themes.
 4. Use `/settings/` to try theme, text size, spacing and corners. Select a swatch to inspect its value. Preferences use local storage key `jds-v2`. Motion follows the operating system.
 
 The original Framer migration remains on the portfolio-framer branch.

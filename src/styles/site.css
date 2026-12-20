@@ -191,7 +191,7 @@ nav .navlink[aria-current] {
 :is(#theme, .icon-button) {
   width: var(--control);
   height: var(--control);
-  border: var(--divider);
+  border: var(--control-border);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -252,8 +252,6 @@ html[data-theme="dark"] #theme svg:last-child {
 .heading {
   justify-content: space-between;
   margin-bottom: var(--gap);
-  border-top: var(--divider);
-  padding-top: var(--space-lg);
 }
 
 .button,
@@ -291,7 +289,6 @@ html[data-theme="dark"] #theme svg:last-child {
   align-items: center;
   gap: 16px;
   padding-block: var(--gap);
-  border-bottom: var(--divider);
   font-size: 1.25rem;
   letter-spacing: -0.035em;
 }
@@ -325,7 +322,6 @@ html[data-theme="dark"] #theme svg:last-child {
     gap: 16px;
   }
   .heading {
-    padding-top: var(--space-md);
     gap: var(--space-sm);
   }
   .heading h2 {
@@ -423,7 +419,6 @@ details a {
   flex-wrap: wrap;
   justify-content: space-between;
   font-size: 0.94rem;
-  border-top: var(--divider);
   padding-block: var(--gap);
 }
 .case-cover {
@@ -437,7 +432,6 @@ details a {
 }
 :is(.case, .demo) details {
   padding-block: var(--gap);
-  border-bottom: var(--divider);
 }
 :is(.case, .demo) summary {
   cursor: pointer;
@@ -477,10 +471,6 @@ details a {
 }
 .media iframe {
   aspect-ratio: 1.55;
-}
-.case .entry {
-  border-top: var(--divider);
-  border-bottom: 0;
 }
 @media (max-width: 950px) {
   .case .row {

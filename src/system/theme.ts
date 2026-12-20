@@ -72,7 +72,7 @@ export const roles = {
   duration: "var(--time-normal)",
   ease: "var(--ease-standard)",
   "focus-ring": "var(--stroke-focus) solid var(--accent-text)",
-  divider: "var(--stroke-thin) solid var(--line)",
+  "control-border": "var(--stroke-thin) solid var(--line)",
 };
 export const components = {
   "button-bg": "var(--action)",

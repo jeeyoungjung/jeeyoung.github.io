@@ -31,9 +31,6 @@
 .writing .heading {
   margin-bottom: 0;
 }
-.more-work .entry:last-child {
-  border-bottom: none;
-}
 .views {
   display: flex;
   background: var(--surface);
@@ -149,7 +146,6 @@
   display: flex;
   align-items: center;
   gap: var(--gap);
-  border-bottom: 1px solid var(--line);
   padding-block: var(--space-md);
 }
 .list .cover {
