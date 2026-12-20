@@ -1,0 +1,29 @@
+---
+import type { projects } from "../projects";
+import { url } from "../system/routes";
+import Icon from "./Icon.astro";
+interface Props {
+  project: (typeof projects)[number];
+  index: number;
+}
+const { project: p, index } = Astro.props;
+---
+
+<a class="project" href={url("work/" + p.id + "/")}>
+  <div class={"cover " + p.id} style={"view-transition-name:cover-" + p.id}>
+    <img
+      loading={index < 2 ? "eager" : "lazy"}
+      src={url("assets/projects/" + p.image)}
+      alt=""
+    />
+  </div>
+  <div class="caption">
+    <div>
+      <h3>{p.title}</h3>
+      <p>
+        {p.company} · {p.area}
+      </p>
+    </div>
+    <Icon name="arrow" />
+  </div>
+</a>

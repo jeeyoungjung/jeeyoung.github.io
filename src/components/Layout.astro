@@ -1,0 +1,112 @@
+---
+import "../styles/site.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/geist-mono";
+import { url } from "../system/routes";
+import { tokenCSS } from "../system/theme";
+import Icon from "./Icon.astro";
+interface Props {
+  title: string;
+  description?: string;
+  reading?: boolean;
+}
+const {
+  title,
+  description = "Jeeyoung Jung designs enterprise design systems and AI experiences. Selected work, writing and interactive experiments.",
+  reading,
+} = Astro.props;
+const links = [
+  ["Work", "#work"],
+  ["Writing", "writing/"],
+  ["About", "about/"],
+  ["Lab", "lab/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — Jeeyoung Jung</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={url("mark.svg")} />
+    <style is:inline set:html={tokenCSS}></style>
+    <script is:inline>
+      try {
+        const options = JSON.parse(localStorage.getItem("jds-v1") || "{}");
+        const root = document.documentElement;
+        for (const k of ["theme", "density", "motion", "accent", "font"])
+          if (options[k]) root.dataset[k] = options[k];
+        if (options.size) root.style.fontSize = options.size + "%";
+        if (options.radius != null)
+          root.style.setProperty("--radius", options.radius + "px");
+      } catch {}
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    {reading && <div id="progress"></div>}
+    <header>
+      <nav class="wrap">
+        <a class="brand" href={url()} aria-label="Jeeyoung Jung home">
+          <svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true">
+            <path
+              d="M10 2h8v15Q18 30 1 30v-7Q10 23 10 17ZM29 2h8v15Q37 30 20 30v-7Q29 23 29 17Z"
+              fill="currentColor"
+              transform="translate(3) skewX(-10)"
+            />
+          </svg>
+          <span>Jeeyoung Jung</span>
+        </a>
+        {links.map(([name, path]) => (
+          <a
+            class="navlink"
+            href={url(path)}
+            aria-current={
+              Astro.url.pathname.startsWith(url(path)) ? "page" : undefined
+            }
+          >
+            {name}
+          </a>
+        ))}
+        <button id="theme" aria-label="Toggle dark mode">
+          <Icon name="sun" />
+        </button>
+      </nav>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div class="foot">
+        <a href={url()} class="brand">
+          Jeeyoung Jung
+        </a>
+        <a href="https://www.linkedin.com/in/jeeyoungjung/">LinkedIn ↗</a>
+        <a href="https://github.com/jeeyoungjung">GitHub ↗</a>
+        <a href="#top">Top ↑</a>
+      </div>
+    </footer>
+    <script>
+      import { read, save } from "../system/theme";
+      document.querySelector("#theme")!.addEventListener("click", () => {
+        const p = read();
+        save({ ...p, theme: p.theme === "dark" ? "light" : "dark" });
+      });
+      const bar = document.querySelector<HTMLElement>("#progress");
+      if (bar) {
+        const update = () =>
+          (bar.style.transform =
+            "scaleX(" +
+            scrollY /
+              Math.max(1, document.documentElement.scrollHeight - innerHeight) +
+            ")");
+        addEventListener("scroll", update, { passive: true });
+        update();
+      }
+    </script>
+  </body>
+</html>

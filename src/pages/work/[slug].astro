@@ -1,0 +1,61 @@
+---
+import { projects } from "../../projects";
+import Layout from "../../components/Layout.astro";
+import Content from "../../components/Content.astro";
+import Icon from "../../components/Icon.astro";
+import { url } from "../../system/routes";
+export function getStaticPaths() {
+  return projects.map((p, index) => ({
+    params: { slug: p.id },
+    props: { p, index },
+  }));
+}
+const { p, index } = Astro.props;
+const next = projects[(index + 1) % projects.length];
+const c3 = p.company === "C3 AI";
+const webex = p.company.startsWith("Cisco");
+const role = c3
+  ? "Senior Design Manager, Design Systems"
+  : p.id === "uwp"
+    ? "Product Designer, Developer Experience"
+    : "Senior Product Designer, Design Systems";
+const period = c3
+  ? "From 2021"
+  : webex
+    ? "2018 – 2021"
+    : p.id === "uwp"
+      ? "2014 – 2015"
+      : "2017 – 2018";
+---
+
+<Layout title={p.title} description={p.intro} reading>
+  <div class="case">
+    <a class="textlink" href={url("#work")}>
+      ← All work
+    </a>
+    <h1>{p.title}</h1>
+    <p class="lead">{p.intro}</p>
+    <div class="facts">
+      <span>{p.company}</span>
+      <span>{role}</span>
+      <span>{period}</span>
+    </div>
+    <div class="case-cover" style={"view-transition-name:cover-" + p.id}>
+      <img src={url("assets/projects/" + p.image)} alt={p.title} />
+    </div>
+    {(c3 || webex) && (
+      <details>
+        <summary>My role at {c3 ? "C3 AI" : "Cisco Webex"}</summary>
+        <Content name={c3 ? "c3-ai" : "webex"} />
+      </details>
+    )}
+    <Content name={"work/" + p.id} />
+    <a class="entry" href={url("work/" + next.id + "/")}>
+      <div>
+        <small class="label">Next project</small>
+        <h2>{next.title}</h2>
+      </div>
+      <Icon name="arrow" />
+    </a>
+  </div>
+</Layout>

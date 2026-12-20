@@ -1,0 +1,144 @@
+.lab {
+  max-width: 1120px;
+  margin: auto;
+  padding-top: calc(0.7 * var(--section));
+}
+.lab h1 {
+  margin-top: 14px;
+}
+.lab h1 span,
+.sample h2 span {
+  color: var(--signal);
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(335px, 2fr) 3fr;
+  gap: clamp(20px, 5vw, 80px);
+  align-items: start;
+}
+.controls,
+.sample {
+  padding: clamp(18px, 2.3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.controls,
+.examples {
+  display: grid;
+  gap: var(--gap);
+}
+.bar,
+.options,
+.swatches {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.controls h2,
+.examples > h2 {
+  font-size: 1.5rem;
+}
+.controls .bar button {
+  color: var(--accent);
+  text-decoration: underline;
+  min-height: 40px;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend,
+.controls label {
+  font-weight: 550;
+  font-size: 0.92rem;
+  text-transform: capitalize;
+  padding: 0;
+}
+legend {
+  margin-bottom: 8px;
+}
+.options {
+  flex-wrap: wrap;
+}
+.options button {
+  flex: 1;
+  padding: 6px 8px;
+  font: 500 0.84rem var(--sans);
+  min-height: var(--control);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.7);
+}
+.options button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on-action);
+  border-color: var(--action);
+}
+.controls input {
+  display: block;
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: var(--accent);
+}
+output {
+  float: right;
+  font: 400 0.85rem var(--mono);
+  text-transform: none;
+}
+.sample {
+  background: var(--surface);
+  border: 0;
+  margin-bottom: 12px;
+  padding: clamp(20px, 4vw, 58px);
+}
+.sample > * + * {
+  margin-top: var(--gap);
+}
+.sample h2 {
+  font-size: clamp(2rem, 3vw, 3.4rem);
+}
+.sample p,
+.examples > p,
+.inspect small {
+  color: var(--muted);
+}
+.swatches {
+  gap: 10px;
+}
+.swatches button {
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) * 0.68);
+  flex: 1;
+  height: 64px;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.swatches button:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--signal);
+}
+.inspect .bar {
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.inspect code {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+@media (max-width: 840px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .swatches {
+    gap: 6px;
+  }
+  .options {
+    gap: 4px;
+  }
+  .options button {
+    padding: 5px;
+  }
+}

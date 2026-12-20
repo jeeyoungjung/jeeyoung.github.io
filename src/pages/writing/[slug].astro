@@ -1,0 +1,19 @@
+---
+import Layout from "../../components/Layout.astro";
+import Content from "../../components/Content.astro";
+import articles from "../../content/writing.json";
+import { url } from "../../system/routes";
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: a }));
+}
+const { title, slug, date } = Astro.props;
+---
+
+<Layout title={title} description={title + " — " + date} reading>
+  <div class="reader">
+    <a class="textlink" href={url("writing/")}>
+      ← All writing
+    </a>
+    <Content name={"writing/" + slug} />
+  </div>
+</Layout>

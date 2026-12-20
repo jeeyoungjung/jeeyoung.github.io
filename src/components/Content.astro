@@ -1,0 +1,19 @@
+---
+import "../styles/media.css";
+import { base } from "../system/routes";
+interface Props {
+  name: string;
+}
+const html = import.meta.glob<string>("../content/**/*.html", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+});
+const text = html["../content/" + Astro.props.name + ".html"];
+if (!text) throw Error("Missing content: " + Astro.props.name);
+---
+
+<Fragment set:html={text.replaceAll("@base/", base)} />
+<script>
+  import "../media.js";
+</script>

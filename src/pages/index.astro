@@ -1,0 +1,91 @@
+---
+import Layout from "../components/Layout.astro";
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import Sculpture from "../components/Sculpture.astro";
+import Card from "../components/ProjectCard.astro";
+import Entries from "../components/Entries.astro";
+import { projects } from "../projects";
+import { url } from "../system/routes";
+import "../styles/home.css";
+---
+
+<Layout title="Design systems and AI">
+  <section class="hero">
+    <div class="bio">
+      <h1>
+        Jeeyoung Jung<span>.</span>
+      </h1>
+      <p>I build design systems and shape how people work with AI.</p>
+      <div class="actions">
+        <a class="button" href="#work">
+          View work <Icon name="down" />
+        </a>
+        <a class="textlink" href={url("about/")}>
+          About me <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+    <Sculpture />
+  </section>
+  <section id="work">
+    <Heading title="Selected work" count={projects.length}>
+      <div class="views" role="group" aria-label="Work layout">
+        {(["grid", "list"] as const).map((mode) => (
+          <button
+            data-mode={mode}
+            aria-label={mode === "grid" ? "Grid view" : "List view"}
+            aria-pressed={mode === "grid"}
+          >
+            <Icon name={mode} />
+          </button>
+        ))}
+      </div>
+    </Heading>
+    <div class="projects">
+      {projects.map((project, index) => (
+        <Card {project} {index} />
+      ))}
+    </div>
+  </section>
+  <a class="lab-call" href={url("lab/")}>
+    <div>
+      <span class="label">Interactive lab</span>
+      <h2>Jeeyoung Design System</h2>
+      <p>Change the colors, type and motion of this portfolio.</p>
+    </div>
+    <div class="palette">
+      {["ink", "muted", "paper", "signal"].map((c) => (
+        <i style={"background:var(--" + c + ")"} />
+      ))}
+    </div>
+    <Icon name="arrow" />
+  </a>
+  <section>
+    <Heading title="Writing">
+      <a class="textlink" href={url("writing/")}>
+        All writing <Icon name="arrow" />
+      </a>
+    </Heading>
+    <Entries limit={3} />
+  </section>
+</Layout>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
+  function layout(mode: string) {
+    document
+      .querySelector(".projects")!
+      .classList.toggle("list", mode === "list");
+    buttons.forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode)),
+    );
+  }
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        layout(b.dataset.mode!);
+        sessionStorage.setItem("layout", b.dataset.mode!);
+      }),
+  );
+  layout(sessionStorage.getItem("layout") || "grid");
+</script>

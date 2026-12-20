@@ -1,0 +1,16 @@
+---
+import articles from "../content/writing.json";
+import { url } from "../system/routes";
+import Icon from "./Icon.astro";
+const { limit } = Astro.props;
+---
+
+{articles.slice(0, limit).map((a) => (
+  <a class="entry" href={url("writing/" + a.slug + "/")}>
+    <div>
+      {a.title}
+      <small class="label">{a.date}</small>
+    </div>
+    <Icon name="arrow" />
+  </a>
+))}

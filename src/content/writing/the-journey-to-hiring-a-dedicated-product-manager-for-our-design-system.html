@@ -1,0 +1,621 @@
+<article class="article">
+  <div class="meta"><p>April 2023 • Case study • C3 AI</p></div>
+  <h1>
+    The journey to hiring a dedicated product manager for our design system
+  </h1>
+  <p><strong>Summary</strong></p>
+  <ul>
+    <li>
+      Took on a product manager role while continuing as a design system
+      manager.
+    </li>
+    <li>
+      Worked in this dual role for six months, putting in significant effort to
+      balance both responsibilities.
+    </li>
+    <li>
+      Leadership team acknowledged the need for dedicated PM support and hired a
+      full-time product manager for design systems.
+    </li>
+  </ul>
+  <ul>
+    <li>Overview</li>
+  </ul>
+  <p>
+    Imagine if we all worked at the same company, aligned toward a single goal,
+    and moving in the same direction—but spoke entirely different languages.
+    Building a design system in such a scenario would be a chaotic and
+    frustrating challenge.
+  </p>
+  <p>
+    To run a design system effectively, it requires more than just resources; a
+    structured framework is essential for successful implementation. I’ll share
+    how I worked to foster smooth communication and collaboration across teams,
+    ensuring alignment and clarity throughout the process.
+  </p>
+  <img
+    alt="Product Manager — Design portal"
+    height="2700"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/design-portal.png"
+    width="4800"
+  />
+  <p>C3 AI's design system website</p>
+  <h3>My role</h3>
+  <p>
+    As the manager of the design systems team, my role is to standardize and
+    optimize the entire design and development process, creating an environment
+    that supports faster, more cohesive product quality.
+  </p>
+  <p>
+    Unlike my design systems experience at Webex or CA Technologies (Broadcom),
+    I thought working at C3 AI would be a bit easier. C3 AI was smaller, and
+    since most of the work involved creating web applications, I assumed that
+    building a single, unified design system would be sufficient. However, C3 AI
+    turned out to be the most challenging role I’ve had so far.
+  </p>
+  <p>Here’s why:</p>
+  <img
+    alt="Product Manager — Dashboard"
+    height="2700"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/dashboard.png"
+    width="4800"
+  />
+  <p>C3 AI Base Application</p>
+  <h3>Challenges</h3>
+  <ul>
+    <li>
+      <strong>Low-code components:</strong> Without a well-established design
+      system, low-code components were a nightmare. Over 70 components had
+      already been created with highly complex configurations, but no designer
+      knew what options each component offered. Most engineers had to refer
+      directly to the type system documentation to verify component
+      configurations, and there was no environment where designers could
+      directly access and use the components while building products.
+    </li>
+    <li>
+      <strong>Low design system maturity</strong>: Everyone was so focused on
+      their own tasks that no one considered how to work together to manage the
+      overall system efficiently. The design, engineering, product management,
+      and documentation teams all knew their individual responsibilities, but
+      there was little attention to harmonizing efforts for maximum efficiency.
+      Each team was solely focused on achieving its own objectives, with minimal
+      willingness to help or collaborate with others. In such a situation, this
+      lack of communication and collaboration between teams can lead to
+      inefficiencies and hinder the smooth progress of the project as a whole
+    </li>
+    <li>
+      <strong>.No one maintaining the design systems in Figm</strong>a: Before I
+      joined, there was no well-organized component library. Figma contained
+      over 40 separate component libraries because designers would create their
+      own for each product to avoid affecting other products.
+    </li>
+  </ul>
+  <h3>Other challenges</h3>
+  <ul>
+    <li>
+      <strong>Focus on Speed to Market:</strong> Like many startups, no company
+      builds a near-perfect design system before developing its products. With
+      the release of ChatGPT, an AI boom began, and the company’s primary goal
+      was to make an early impact in the market. This focus on speed often meant
+      that design took a back seat; no one expected a well-thought-out product
+      that addressed user needs.
+    </li>
+    <li>
+      <strong>Lack of Resources:</strong> When I joined, the design team had
+      fewer than ten members, which was very different from my experience at
+      Webex. Initially, I had one other designer on the team, but they left
+      within six months for another company. In 2021, hiring was challenging due
+      to the company’s no-WFH policy and a sharp decline in stock value, which
+      fell from $100 to single digits within two years.
+    </li>
+  </ul>
+  <ul>
+    <li>Identify the main issue and status of design systems</li>
+  </ul>
+  <p>
+    When we experience physical health issues, we often try to identify the root
+    cause behind the symptoms. The cause could be external, like environmental
+    changes or stress, or internal, such as recent shifts in habits, sleep
+    quality, or exercise. To truly understand the problem, it’s essential to
+    examine these underlying factors.
+  </p>
+  <p>
+    This process can be seen as a kind of
+    <strong>health checkup for the design system</strong>.
+  </p>
+  <img
+    alt="Product Manager — Chart library"
+    height="1770"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/chart-library.png"
+    width="3093"
+  />
+  <p>SUS survey form</p>
+  <p>
+    We used two methods to conduct our assessment: the <strong>SUS</strong>
+    <strong>survey</strong> and <strong>direct</strong>
+    <strong>interviews</strong>. I collaborated with a UX researcher to gather
+    feedback from employees across various roles who use the design system.
+  </p>
+  <p>As a result, we identified the following issues.</p>
+  <img
+    alt="Product Manager — Satisfaction score"
+    height="2160"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/satisfaction-score.png"
+    width="3840"
+  />
+  <p>SUS survey result (2021)</p>
+  <p>
+    SUS score was "45". The audience's sentiment was worse than I expected. Our
+    design system, SDL (Standard Design Language), has become associated with
+    negative feelings.
+  </p>
+  <p>Here is a summary of the overall feedback:</p>
+  <ul>
+    <li>
+      SDL is helpful, but also
+      <strong>limited especially when it comes to customization.</strong> 
+    </li>
+    <li>
+      In term of consistency, when the SDL perform well, it is supposed to keep
+      things consistent, but it is not always the case, especially from the
+      development perspective, there are many cases where
+      <strong>they are not able to keep up with the design.</strong>
+    </li>
+    <li>
+      The <strong>initial learning curve for SDL could be steep</strong> and
+      although it is not too hard to get to understand SDL, utilizing it
+      efficiently still take time.
+    </li>
+    <li>
+      The abundance of bugs, lack of support, and
+      <strong>slow improvement</strong> is frustrating 
+    </li>
+    <li>
+      The <strong>different versions</strong> and updates of the SDL could be
+      confusing 
+    </li>
+  </ul>
+  <p>
+    Based on the feedback I received, I created a clear list of specific problem
+    areas:
+  </p>
+  <ul>
+    <li>
+      <strong>Governance model:</strong> The decision-making process is unclear,
+      making it difficult to prioritize tasks.
+    </li>
+    <li>
+      <strong>Design Kit:</strong> The component library is misaligned between
+      design and code, with no one clearly managing the system.
+    </li>
+    <li>
+      <strong>Documentation:</strong> Documentation is scattered across multiple
+      teams, leading to confusion.
+    </li>
+  </ul>
+  <p>
+    The three items above reflect our design team’s perspective. Naturally,
+    everyone working with the design system should collaborate to address these
+    issues. However, some of the work requires a clear strategy that aligns
+    everyone, including our sprint planning, quarterly objectives, and long-term
+    vision.
+  </p>
+  <p>
+    I believe that change starts with us, and others will gradually follow. We
+    needed to be the starting point for this change; otherwise, we risk falling
+    into a cycle of blame, making communication with cross-functional teams even
+    more challenging.
+  </p>
+  <ul>
+    <li>Actions</li>
+  </ul>
+  <p>
+    A governance model for design systems provides structure and guidelines to
+    manage, maintain, and evolve the system effectively.
+  </p>
+  <h3>3-A Discover the root cause</h3>
+  <p>
+    In the governance model for the design system, there were three key points
+    we needed to clarify:
+  </p>
+  <ul>
+    <li>
+      <strong>Team’s scope of responsibilities</strong> — What is each team
+      responsible for? What defines "done" for a task or project?
+    </li>
+    <li>
+      <strong>Alignment of processes and task triaging</strong> — How do we
+      prioritize tasks? What process should we follow to ensure alignment across
+      teams?
+    </li>
+    <li>
+      <strong>Governance model</strong> — Who makes the final decisions? What is
+      the decision-making process or decision tree?
+    </li>
+  </ul>
+  <img
+    alt="Product Manager — Component patterns"
+    height="2094"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/component-patterns.png"
+    width="3162"
+  />
+  <p>Design system governance model presentation</p>
+  <p>
+    Before I start, the first question was about awareness of our current design
+    system governance model at C3 AI. Our current design system model is close
+    to the centralized model, in which SDL could serve a wide range of products.
+    However, the current model couldn’t shape a typical design system team.
+  </p>
+  <img
+    alt="Product Manager — Team orbit"
+    height="2160"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/team-orbit.png"
+    width="3840"
+  />
+  <p>Design system governance model - centralized and bit choas</p>
+  <p>
+    Our design team is centralized, with each designer having their own focus
+    area. Our SDL engineering team is part of the Platform organization, where
+    they focus on maintaining a low-code component library.
+  </p>
+  <p>
+    Our SDL engineering team primarily focused on component migration in
+    <a
+      href="https://c3.ai/c3-ai-version-8-to-accelerate-the-development-of-enterprise-ai-applications/"
+      >version 8</a
+    >, a re-architecture of the C3 AI Platform and its prebuilt AI applications,
+    which was the top initiative aligned with the company’s #1 objective.
+  </p>
+  <p>
+    After the V8 component migration work was completed, the team lacked a
+    vision of what to focus on next. Otherwise, the rest of the Platform
+    organization might try to use our engineering resources to meet their own
+    needs.
+  </p>
+  <p>
+    Much of their time has been spent responding to ad-hoc requests from the
+    product team, such as P0 or P1 bug fixes, often prioritizing component
+    enhancement tasks based on the most immediate needs voiced by the PM team.
+    When there aren’t specific urgent requests, they turn to a backlog; an
+    extensive "cookie jar" of hundreds of Jira tickets from previous tasks.
+    Triaging decisions were made by the engineering team, and we don’t regularly
+    communicate unless there is an initiative from the design team.
+  </p>
+  <p>
+    Why does this happen? The simple answer(or excuse) is, “We’re too busy
+    carrying our own burdens.”
+  </p>
+  <p>Actually that's not true.</p>
+  <p>
+    The primary reason is that we don't have a dedicated product manager for
+    design systems. In most of my previous design system experience, they also
+    didn’t have a dedicated PM solely focused on the design system.
+  </p>
+  <p>Running a design system without a PM. Is this ideal?</p>
+  <p>If not, what would a PM typically handle?</p>
+  <p>
+    I interviewed several former colleagues who managed design systems team with
+    a product manager. Additionally, I reviewed open job descriptions for PM
+    roles specific to design systems. Here are the key areas a PM should focus
+    on.
+  </p>
+  <ul>
+    <li>
+      <strong>Define and prioritize the roadmap</strong> Set clear goals and
+      priorities for the design system that align with team and company needs
+    </li>
+    <li>
+      <strong>.Manage requests and backlo</strong>g Organize requests (new
+      components, updates, bugs), and prioritize based on impact and urgenc
+    </li>
+    <li>
+      <strong>y.Collaborate with cross-functional tea</strong>ms Regularly meet
+      with product, engineering, and design teams to keep everyone aligned and
+      address dependenci
+    </li>
+    <li>
+      <strong>es.Document component standa</strong>rds Create clear
+      specifications for each component to ensure consistency and ease of use.
+    </li>
+  </ul>
+  <ul>
+    <li>
+      <strong>Lead sprint cycles</strong> Run sprints for the design system
+      team, including planning, reviews, and retrospectives
+    </li>
+    <li>
+      <strong>.Track impact with metric</strong>s Measure adoption, efficiency,
+      and overall impact to guide improvement
+    </li>
+    <li>
+      <strong>s.Support quarterly planni</strong>ng Set quarterly goals that
+      align with company objectives and share progress with leadersh
+    </li>
+    <li>
+      <strong>ip.Manage third-party to</strong>ols Oversee any external design
+      tools or libraries and handle vendor relationsh
+    </li>
+    <li>
+      <strong>ips.Promote design system adop</strong>tion Develop resources and
+      training to help teams effectively use the design system.
+    </li>
+  </ul>
+  <img
+    alt="Product Manager — Collaboration map"
+    height="2160"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/collaboration-map.png"
+    width="3840"
+  />
+  <p>
+    <em
+      >I shouldn't say that I will cover the PM role. Now every PMs work with
+      me.</em
+    >
+  </p>
+  <p>Ok, what's next? The solution is simple:</p>
+  <p>
+    <strong
+      >"Hire a capable person to handle all of these design system PM tasks or
+      find someone who can take on the role internally."
+    </strong>
+  </p>
+  <p>
+    The reality is that our leadership hasn’t seen the need to hire someone
+    dedicated solely to the design system, and no one has expressed interest in
+    taking this role.
+  </p>
+  <p>Bummer.</p>
+  <p>
+    So, what should I do? Should I just keep playing the blame game and focus
+    only on the design area?
+  </p>
+  <p>
+    Long story short,
+    <strong>I’ve tried to take on this PM responsibility</strong> in addition to
+    managing the design team.
+  </p>
+  <h3>3-B Define process &amp; decision tree</h3>
+  <p>
+    We have a lot of tickets, and everyone insists their ticket is a priority.
+    However, the reality is that we have limited people and time, so we need to
+    achieve the best results possible within those constraints.
+  </p>
+  <p>
+    To do that, proper categorization was essential. After several trials and
+    errors, we classified the tickets as shown in the diagram below.
+  </p>
+  <img
+    alt="Product Manager — Responsibilities"
+    height="1672"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/responsibilities.png"
+    width="3840"
+  />
+  <p><em>Design systems backlogs</em></p>
+  <p>
+    The diagram above shows the structure of Jira tickets organized to align
+    with the design system framework. All tickets automatically enter as
+    “uncategorized tasks.” These tickets are then sorted into categories such as
+    bugs, new components, or component enhancements.
+  </p>
+  <p>The categorized tasks have the following characteristics:</p>
+  <ul>
+    <li>
+      <strong>New Component</strong>: This is for components not yet in the
+      design system or when an existing component can't easily be improved. The
+      PM collects basic requirements from other teams and drafts a document for
+      review.
+    </li>
+    <li>
+      <strong>Component Enhancement</strong>: This involves adding new
+      functionality or changing options in an existing component. Enhancements
+      are either minor or major, based on their impact. The PM oversees all
+      decisions.
+    </li>
+    <li>
+      <strong>Bugs</strong>: Bugs are prioritized as P0 or P1 for critical
+      functional issues. Non-critical issues, such as cosmetic changes that
+      don’t impact functionality, are generally ranked as P2 or P3.
+    </li>
+  </ul>
+  <p>
+    A well-organized backlog serves as the foundation for planning and
+    determining which tasks to prioritize. However, Jira tickets are not simply
+    addressed in the order they were created or solely based on their priority
+    levels. If that were the case, everyone would label their tickets as P0 or
+    P1 to ensure they get done first. This is why a systematic approach is
+    essential to determine which tasks should take precedence.
+  </p>
+  <img
+    alt="Product Manager — Workflow"
+    height="1080"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/workflow.png"
+    width="1920"
+  />
+  <p><em>Triaging task flow</em></p>
+  <p>
+    The flow diagram above underwent several iterations. The initial version was
+    too complex, as it tried to address every possible scenario, which led to
+    confusion. The updated version focuses on simplifying decision-making by
+    clarifying who is responsible for each decision and at what stage. The three
+    highlighted sections represent the most critical decision points.
+  </p>
+  <p>
+    <strong>[1] SDL design review</strong> Before sharing a design with the
+    engineering team, the product designer meets with the design system
+    team—usually during Officehours or a similar session. Together, they review
+    any limitations in the current system. The design system team offers
+    recommendations and alternative solutions, helping the designer choose the
+    best approach within the given constraints
+  </p>
+  <p>
+    <strong>.[2] Department head revie</strong>w The product designer then
+    presents their proposal to the department head. This review focuses on
+    exploring different options and aligning the final design with the project’s
+    strategic goals and prioritie
+  </p>
+  <p>
+    <strong>s.[3] Custom compone</strong>nt When a customer needs a unique
+    component that isn’t scalable or requires significant effort from the design
+    system team, creating a custom component can be an effective solution. These
+    components are usually managed by the product team. However, if a custom
+    component becomes widely used, the design system team may take over its
+    development to enhance scalability and efficiency.
+  </p>
+  <p>
+    All the tasks (Jira tickets) that go through the triaging process are first
+    categorized and stored within the appropriate backlog theme. These tickets
+    help define the scope of major initiatives, such as new components, major
+    component enhancements, and other epic-level tasks.
+  </p>
+  <p>
+    Once stored, the tickets are further organized based on the corresponding
+    version, as shown below.
+  </p>
+  <img
+    alt="Product Manager — Planning"
+    height="3336"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/planning.png"
+    width="3840"
+  />
+  <p><em>Design systems release plan (e.g., v8.4)</em></p>
+  <p>
+    Large-scale short- and long-term projects are prioritized during quarterly
+    planning, where discussions focus on how each project aligns with the
+    company’s business goals. Typically, I gather the necessary information,
+    compile the findings into a proposal, and present it in a structured format.
+    Most decisions are made during this presentation.
+  </p>
+  <p>
+    Quarterly planning usually includes setting 3 to 4 key team objectives. One
+    critical consideration during this process is avoiding overpromising or
+    displaying overconfidence. To achieve this, it’s important to build in a
+    buffer. For instance, allocating time in advance for essential operational
+    tasks—such as regular sprint team meetings, office hours, PR reviews, and
+    unforeseen high-priority tasks—helps maintain balance and ensures smoother
+    execution.
+  </p>
+  <img
+    alt="Product Manager — Roadmap"
+    height="2474"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/roadmap.png"
+    width="4638"
+  />
+  <p><em>An example of a failed planing doc</em></p>
+  <p>
+    The Excel sheet above is a chart I created when I first started working as a
+    PM. It outlined tasks for each sprint, estimated predefined hours based on
+    project size, and detailed what could be accomplished each month and
+    quarter. While I initially put a lot of effort into perfecting it, I later
+    realized this approach was often inefficient.
+  </p>
+  <p>
+    Overly detailed plans often didn’t align with actual outcomes, especially
+    with the unpredictable nature of ad-hoc projects. Simplifying the process by
+    focusing on high-level, practical objectives made planning more effective.
+    This approach not only made it easier to remember key goals but also
+    simplified project tracking and helped the team maintain focus.
+  </p>
+  <img
+    alt="Product Manager — Requirements"
+    height="1014"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/requirements.png"
+    width="1600"
+  />
+  <p><em>An example of a failed planing doc</em></p>
+  <p>
+    Since then, the objectives have been condensed into a single presentation
+    slide with an OKR format. This format is intended to provide a clearer and
+    more concise overview, removing the need for a detailed plan in every
+    instance.
+  </p>
+  <p>
+    By simplifying the presentation, the OKR slide can make it easier for
+    stakeholders to quickly understand high-level goals and key results without
+    getting lost in specifics.
+  </p>
+  <ul>
+    <li>Results</li>
+  </ul>
+  <p>
+    The six months were more challenging than I had anticipated. While most case
+    studies often focus on positive outcomes, this project was far from a
+    straightforward design task. Taking on responsibilities beyond my primary
+    role proved to be exhausting, resulting in severe burnout and even health
+    issues that required a weekend hospitalization. Despite the hardships, the
+    effort ultimately led to significant and rewarding outcomes.
+  </p>
+  <p>
+    First, everyone began to notice the design system running smoothly.
+    Achieving this required consistent effort at every level—weekly,
+    sprint-based, monthly, and quarterly. I also realized the importance of
+    building strong relationships with other teams to foster collaboration and
+    alignment.
+  </p>
+  <img
+    alt="Product Manager — Score change"
+    height="2160"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/score-change.png"
+    width="3840"
+  />
+  <p><em>SUS survey result (2023): 37% increase.</em></p>
+  <p>
+    Second, the relationship between the design and engineering teams improved
+    considerably. Communication became more active, with meaningful input and
+    output exchanged regularly. Through consistent sprint planning and
+    retrospective meetings, team sentiment improved, and members gained a
+    clearer understanding of how their work contributed to the company’s larger
+    goals.
+  </p>
+  <img
+    alt="Product Manager — Outcomes"
+    height="568"
+    loading="lazy"
+    src="@base/assets/writing/product-manager/outcomes.png"
+    width="1920"
+  />
+  <p><em>Recurring meeting during sprint cycle</em></p>
+  <p>
+    Lastly, we secured a dedicated PM for our team. Discussions about hiring a
+    dedicated PM began around the four-month mark and gained traction as it
+    became evident how much efficiency and alignment such a role could bring to
+    the company. It became a compelling case to present to leadership,
+    highlighting the tangible benefits of having someone fully focused on the
+    design system.
+  </p>
+  <p>This is a short story about how I hired a dedicated PM.</p>
+  <ul>
+    <li>What I learn</li>
+  </ul>
+  <p>
+    Communication is only truly effective when it flows in both directions, but
+    someone has to take the first step. The PM role was no exception. Instead of
+    thinking, “We can’t do this because we don’t have one right now,” it
+    required the courage to take initiative, even if the result wouldn’t
+    directly impact my immediate responsibilities. Whether the outcome is
+    positive or not, effort always leads to rewards eventually.
+  </p>
+  <p>
+    Some challenges can’t be solved in the short term, which is why resilience
+    is essential. Through my experience with the design system, I’ve learned
+    that long-term efforts often yield meaningful results.
+  </p>
+  <p>
+    Lastly, it’s important to trust the power of the system itself. To do so, we
+    must identify problems through open communication and continuously evolve
+    the system by exploring different approaches. Start small, learn from the
+    process, and build on those learnings. That’s how growth happens.
+  </p>
+</article>

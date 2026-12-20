@@ -1,0 +1,227 @@
+.gallery,
+.compare {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.gallery img {
+  height: 100%;
+  object-fit: contain;
+}
+.gallery > button,
+.dots {
+  position: absolute;
+  background: #0005;
+  color: white;
+  border-radius: 30px;
+}
+.gallery > button {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+.prev {
+  left: 12px;
+}
+.next {
+  right: 12px;
+}
+.dots {
+  display: flex;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px;
+}
+.dots button {
+  border: 5px solid transparent;
+  background: white;
+  background-clip: padding-box;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.dots button[aria-current="true"] {
+  opacity: 1;
+}
+.compare {
+  --split: 50%;
+}
+.compare img + img,
+.compare input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+.compare img + img {
+  clip-path: inset(0 0 0 var(--split));
+}
+.compare input {
+  opacity: 0;
+  cursor: ew-resize;
+}
+.compare:focus-within {
+  outline: 3px solid currentColor;
+}
+.compare:before,
+.compare:after {
+  position: absolute;
+  left: var(--split);
+  z-index: 1;
+  pointer-events: none;
+  background: #fff;
+}
+.compare:before {
+  content: "";
+  height: 100%;
+  width: 2px;
+}
+.compare:after {
+  content: "↔";
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  border-radius: 50%;
+  width: 40px;
+  line-height: 40px;
+  color: #333;
+}
+.gallery .track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.track.dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+.track.dragging img {
+  pointer-events: none;
+}
+.track img {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: auto;
+  scroll-snap-align: center;
+  object-fit: contain;
+  user-select: none;
+  margin: 0;
+}
+.gallery > button,
+.dots,
+.video a,
+.video button {
+  background: #19181885;
+  backdrop-filter: blur(6px);
+}
+.gallery > button:hover,
+.video a:hover,
+.video button:hover {
+  opacity: 1;
+  background: #191818be;
+}
+.compare:before,
+.compare:after {
+  box-shadow: 0 1px 6px #0003;
+}
+.compare input {
+  touch-action: pan-y;
+}
+.compare img {
+  margin: 0;
+}
+.video {
+  position: relative;
+}
+.video a,
+.video button {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 30px;
+  font: 500 13px/1.5 system-ui;
+  text-decoration: none;
+}
+.video button {
+  left: 12px;
+  right: auto;
+}
+img[role="button"] {
+  cursor: zoom-in;
+}
+img:focus-visible {
+  outline-offset: -4px;
+  outline: 3px solid #2780d9;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 96vw;
+  max-height: 96dvh;
+  overflow: visible;
+}
+dialog::backdrop {
+  background: #120f0df0;
+}
+dialog img {
+  width: auto;
+  max-width: 96vw;
+  max-height: 93dvh;
+  cursor: zoom-out;
+}
+dialog button {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  background: #222c;
+  color: white;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  font-size: 26px;
+}
+.video {
+  background: center/cover url("/assets/projects/c3-ai/agent/video-preview.jpg");
+  border-radius: var(--radius);
+}
+.video:has(iframe[src*="1070948431"]) {
+  background-image: url("/assets/projects/webex/brand/video-preview.jpg");
+}
+.video iframe[src*="1070948431"] {
+  aspect-ratio: 1280/717;
+}
+.video iframe:not(.ready) {
+  opacity: 0;
+  pointer-events: none;
+}
+.compare span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 1;
+  background: #0009;
+  color: white;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+.compare span + span {
+  right: 8px;
+  left: auto;
+}
