@@ -1,144 +1,153 @@
 .lab {
-  max-width: 1120px;
+  max-width: 1080px;
   margin: auto;
-  padding-top: calc(0.7 * var(--section));
+  padding-top: clamp(44px, 6vw, 90px);
 }
 .lab h1 {
-  margin-top: 14px;
+  font-size: clamp(2.25rem, 4.4vw, 3.8rem);
+  letter-spacing: -0.065em;
 }
 .lab h1 span,
-.sample h2 span {
-  color: var(--signal);
+.type span {
+  color: var(--accent);
 }
 .bench {
   display: grid;
-  grid-template-columns: minmax(335px, 2fr) 3fr;
-  gap: clamp(20px, 5vw, 80px);
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  gap: clamp(32px, 7vw, 108px);
   align-items: start;
+  margin-top: clamp(36px, 4vw, 64px);
 }
-.controls,
-.sample {
-  padding: clamp(18px, 2.3vw, 36px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.controls,
-.examples {
+.controls {
   display: grid;
-  gap: var(--gap);
-}
-.bar,
-.options,
-.swatches {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-}
-.controls h2,
-.examples > h2 {
-  font-size: 1.5rem;
-}
-.controls .bar button {
-  color: var(--accent);
-  text-decoration: underline;
-  min-height: 40px;
+  gap: 28px;
 }
 fieldset {
-  border: 0;
-  margin: 0;
+  border: none;
   padding: 0;
+  margin: 0;
   min-width: 0;
 }
-legend,
-.controls label {
-  font-weight: 550;
-  font-size: 0.92rem;
-  text-transform: capitalize;
-  padding: 0;
-}
 legend {
-  margin-bottom: 8px;
+  font-weight: var(--weight-medium);
+  padding: 0;
+  margin-bottom: var(--space-sm);
 }
 .options {
-  flex-wrap: wrap;
+  display: flex;
+  gap: var(--space-xs);
+  border-radius: var(--segment-radius);
+  padding: var(--space-xs);
+  background: var(--field-bg);
 }
 .options button {
+  font-size: 0.88rem;
   flex: 1;
-  padding: 6px 8px;
-  font: 500 0.84rem var(--sans);
   min-height: var(--control);
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) * 0.7);
+  border-radius: calc(0.75 * var(--segment-radius));
+  color: var(--field-fg);
+}
+.options button:hover {
+  background: var(--line);
 }
 .options button[aria-pressed="true"] {
-  background: var(--action);
-  color: var(--on-action);
-  border-color: var(--action);
+  background: var(--selected-bg);
+  color: var(--selected-fg);
 }
-.controls input {
-  display: block;
-  width: 100%;
-  margin: 10px 0 0;
-  accent-color: var(--accent);
+.reset {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--muted);
+  min-height: 40px;
 }
-output {
-  float: right;
-  font: 400 0.85rem var(--mono);
-  text-transform: none;
+.reset:hover {
+  color: var(--link-color);
 }
 .sample {
-  background: var(--surface);
-  border: 0;
-  margin-bottom: 12px;
-  padding: clamp(20px, 4vw, 58px);
+  min-width: 0;
 }
-.sample > * + * {
+.specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(26px, 3.2vw, 48px);
+  background: var(--surface);
+  border-radius: var(--card-radius);
+}
+.type {
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.085em;
+  line-height: 0.9;
+  font-size: clamp(6rem, 10vw, 9rem);
+  margin: 0 0 var(--gap) -0.055em;
+}
+.specimen h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+.specimen p {
+  margin-top: var(--space-sm);
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+  letter-spacing: 0.01em;
+  line-height: var(--leading-normal);
+}
+.specimen .button {
   margin-top: var(--gap);
 }
-.sample h2 {
-  font-size: clamp(2rem, 3vw, 3.4rem);
-}
-.sample p,
-.examples > p,
-.inspect small {
-  color: var(--muted);
-}
 .swatches {
-  gap: 10px;
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
 }
 .swatches button {
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) * 0.68);
   flex: 1;
-  height: 64px;
+  height: 56px;
+  border-radius: var(--segment-radius);
 }
-.swatches button[aria-pressed="true"] {
+.swatches button:nth-child(4) {
+  border: var(--divider);
+}
+.swatches button:last-child {
+  flex: 1.8;
+}
+.swatches button:is(:hover, [aria-pressed="true"]) {
   outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 .swatches button:focus-visible {
-  box-shadow: inset 0 0 0 3px var(--signal);
+  outline: var(--focus-ring);
+  outline-offset: 3px;
 }
-.inspect .bar {
-  padding-block: 12px;
-  border-top: 1px solid var(--line);
+.inspect {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: var(--space-base);
+  min-height: 1.6rem;
+  color: var(--muted);
+  font-size: var(--size-label);
 }
 .inspect code {
   font-family: var(--mono);
-  font-size: 0.88rem;
 }
-@media (max-width: 840px) {
+@media (max-width: 800px) {
   .bench {
     grid-template-columns: 1fr;
+    gap: var(--space-lg);
   }
-  .swatches {
-    gap: 6px;
+  .controls {
+    gap: var(--space-md);
   }
-  .options {
-    gap: 4px;
+  .lab {
+    max-width: 540px;
   }
-  .options button {
-    padding: 5px;
+  .specimen p {
+    font-size: clamp(0.68rem, 3.1vw, 1rem);
+    letter-spacing: 0;
+  }
+  .specimen {
+    padding: var(--space-lg);
   }
 }

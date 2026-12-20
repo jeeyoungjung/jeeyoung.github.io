@@ -29,7 +29,7 @@ import "../styles/home.css";
     <Sculpture />
   </section>
   <section id="work">
-    <Heading title="Selected work" count={projects.length}>
+    <Heading title="Selected work">
       <div class="views" role="group" aria-label="Work layout">
         {(["grid", "list"] as const).map((mode) => (
           <button
@@ -50,12 +50,10 @@ import "../styles/home.css";
   </section>
   <a class="lab-call" href={url("lab/")}>
     <div>
-      <span class="label">Interactive lab</span>
       <h2>Jeeyoung Design System</h2>
-      <p>Change the colors, type and motion of this portfolio.</p>
     </div>
     <div class="palette">
-      {["ink", "muted", "paper", "signal"].map((c) => (
+      {["ink", "muted", "paper", "accent"].map((c) => (
         <i style={"background:var(--" + c + ")"} />
       ))}
     </div>

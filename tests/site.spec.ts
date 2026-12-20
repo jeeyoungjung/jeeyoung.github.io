@@ -36,12 +36,22 @@ test("Navigation, theme persistence and inspector", async ({ page }) => {
   await expect(page.locator(".projects")).toHaveClass(/list/);
   await page.getByRole("link", { name: "Lab", exact: true }).click();
   await page.locator("astro-island:not([ssr])").waitFor();
-  await page.getByRole("button", { name: "Warm", exact: true }).click();
-  await page.getByText("Pine", { exact: true }).click();
-  await page.getByRole("button", { name: "accent", exact: true }).click();
-  await expect(page.locator(".inspect")).toContainText("#00624A");
-  await page.getByText("Explore project", { exact: false }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "warm");
+  await expect(page.locator("nav .brand svg")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: /Warm|Contrast|Pine|Cobalt/ }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.getByRole("button", { name: "International Orange" }).click();
+  await expect(page.locator(".inspect")).toContainText("#FF4F00");
+  await expect(page.locator(".sample .button")).toHaveCSS(
+    "background-color",
+    "rgb(255, 79, 0)",
+  );
+  await page.getByText("Square", { exact: true }).click();
+  await expect(page.locator(".specimen")).toHaveCSS("border-radius", "0px");
+  await page.getByText("View work", { exact: false }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-corners", "square");
   await page.goBack();
   await page.locator("astro-island:not([ssr])").waitFor();
   await page.getByText("Reset", { exact: true }).click();
@@ -74,4 +84,33 @@ test("Accessibility checks", async ({ page }) => {
       )
       .toEqual([]);
   }
+});
+test("Narrow navigation and retired settings", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "jds-v1",
+      JSON.stringify({ theme: "warm", accent: "green" }),
+    ),
+  );
+  await page.goto("lab/");
+  await page.locator("astro-island:not([ssr])").waitFor();
+  await expect(
+    page.getByRole("button", { name: "Light", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByText("Large", { exact: true }).click();
+  await page.getByText("Loose", { exact: true }).click();
+  for (const link of await page.locator("nav .navlink").all()) {
+    expect(await link.evaluate((el) => el.clientHeight)).toBeLessThanOrEqual(
+      44,
+    );
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  const scan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(scan.violations.map((v) => v.id)).toEqual([]);
 });

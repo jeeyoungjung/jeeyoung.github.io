@@ -57,7 +57,7 @@ import Icon from "./Icon.astro";
   function draw() {
     const css = getComputedStyle(root);
     const ink = css.getPropertyValue("--ink"),
-      accent = css.getPropertyValue("--signal");
+      accent = css.getPropertyValue("--accent");
     ctx.clearRect(0, 0, 1200, 900);
     const rings = [];
     const { sin, cos, PI } = Math;
@@ -109,9 +109,8 @@ import Icon from "./Icon.astro";
   }
   function sync() {
     cancelAnimationFrame(frame);
-    const still =
-      stopped || preference.matches || root.dataset.motion === "reduced";
-    pause.hidden = preference.matches || root.dataset.motion === "reduced";
+    const still = stopped || preference.matches;
+    pause.hidden = preference.matches;
     pause.dataset.still = String(still);
     pause.ariaLabel = still ? "Play sculpture" : "Pause sculpture";
     draw();

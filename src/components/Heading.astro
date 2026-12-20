@@ -1,15 +1,10 @@
 ---
 interface Props {
   title: string;
-  count?: number;
 }
-const { title, count } = Astro.props;
 ---
 
 <div class="heading">
-  <h2>
-    {title}
-    {count && <sup>{String(count).padStart(2, "0")}</sup>}
-  </h2>
+  <h2>{Astro.props.title}</h2>
   <slot />
 </div>

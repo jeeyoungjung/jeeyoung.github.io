@@ -23,9 +23,9 @@ For browser tests, run `npx playwright install chromium` once, then `npm test`. 
 
 ## Design system
 
-1. Set shared spacing, radius and timing values in `src/system/tokens.json` using DTCG dimension and duration values.
-2. Map semantic colors for every theme in `src/system/theme.ts`. Use ink for text, muted for secondary text, accent for links and signal for non-text highlights.
-3. Use the component aliases in `src/styles/site.css` for buttons, cards and interactive states. Extend the shared Layout, Heading, ProjectCard, Icon and Entries components before adding page-specific variants.
-4. Check the live preview and contrast inspector at `/lab/`. Preferences use local storage key `jds-v1`. Reset returns to defaults. Operating-system reduced motion takes priority.
+1. Define primitive colors, typography, spacing, corners, timing and control sizes in `src/system/tokens.json`.
+2. Map primitives to Light and Dark roles in `src/system/theme.ts`. Use International Orange (`#FF4F00`) for the primary action with dark text. Links and focus rings use a shade selected for each background.
+3. Reuse component tokens for buttons, cards, dividers, selection and focus. Add shared variants to `src/system/preferences.ts` and test both themes.
+4. Use `/lab/` to try theme, text size, spacing and corners. Select a swatch to inspect its value. Preferences use local storage key `jds-v2`. Motion follows the operating system.
 
 The original Framer migration remains on the portfolio-framer branch.

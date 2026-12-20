@@ -2,14 +2,7 @@ for (const slider of document.querySelectorAll(".compare input")) {
   slider.oninput = () =>
     slider.parentElement.style.setProperty("--split", slider.value + "%");
 }
-const reduced = {
-  get matches() {
-    return (
-      document.documentElement.dataset.motion === "reduced" ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    );
-  },
-};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const viewer = document.createElement("dialog");
 viewer.setAttribute("aria-label", "Image preview");
 viewer.innerHTML = '<button aria-label="Close image">×</button><img alt="">';

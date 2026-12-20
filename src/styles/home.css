@@ -12,7 +12,7 @@
   line-height: 1;
 }
 .hero h1 span {
-  color: var(--signal);
+  color: var(--accent);
 }
 .bio p {
   font-size: clamp(1.25rem, 1.95vw, 1.9rem);
@@ -161,12 +161,6 @@
   background: var(--surface);
   border-radius: var(--card-radius);
   padding: clamp(24px, 5vw, 64px);
-}
-.lab-call h2 {
-  margin: 12px 0;
-}
-.lab-call p {
-  color: var(--muted);
 }
 .palette {
   margin-left: auto;
